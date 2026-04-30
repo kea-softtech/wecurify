@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    <Box as="header" bg="white" boxShadow="sm" py={3}>
+    <Box bg="white" boxShadow="sm" py={3}>
       <Container maxW="container.xl">
         <Link href="/">
           <Image
