@@ -1,7 +1,7 @@
+import { crud } from "@/src/lib/crud";
+import { prisma } from "@/src/lib/dbconnection";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "../../lib/dbconnection";
-import { crud } from "../../lib/crud";
 
 const allowedModels = [""];
 
