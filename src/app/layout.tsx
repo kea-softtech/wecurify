@@ -1,19 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 
 import { Box, ChakraProvider } from "@chakra-ui/react";
-import theme from "./theme/theme";
-import Footer from "./component/ui/footer";
-import Navbar from "./component/navbar";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import theme from "../theme/theme";
+import Navbar from "../component/ui/navbar";
+import Footer from "../component/ui/footer";
 
 export const metadata: Metadata = {
   title: "wecurify",
