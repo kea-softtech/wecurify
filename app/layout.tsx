@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { ChakraProvider } from "@chakra-ui/react";
+import { Box, ChakraProvider } from "@chakra-ui/react";
+import theme from "./theme/theme";
+import Footer from "./component/ui/footer";
+import Navbar from "./component/navbar";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,12 +26,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <ChakraProvider>{children}</ChakraProvider>
+    <html lang="en">
+      <body>
+        {" "}
+        <ChakraProvider theme={theme}>
+          <Box minH="100vh" bg="app.primary">
+            <Navbar />
+            {children}
+            <Footer />
+          </Box>
+        </ChakraProvider>
       </body>
     </html>
   );
