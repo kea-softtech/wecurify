@@ -1,20 +1,6 @@
-// app/login/page.tsx
-"use client";
-
-import {
-  Box,
-  Flex,
-  Heading,
-  Input,
-  Button,
-  Text,
-  VStack,
-  FormControl,
-  FormLabel,
-  Link as ChakraLink,
-} from "@chakra-ui/react";
-import { useState, FormEvent } from "react";
-import NextLink from "next/link";
+import Image from "next/image";
+import Footer from "./component/ui/footer";
+import Header from "./component/ui/header";
 
 export default function LoginPage() {
   const [mobile, setMobile] = useState("");
