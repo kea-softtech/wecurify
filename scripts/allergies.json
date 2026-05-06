@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "60fe868eae60d798885982ff"
+  },
+  "allergy": "animal dander"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d79888598302"
+  },
+  "allergy": "insect bites and stings"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d798885982fd"
+  },
+  "allergy": "grass and tree pollen"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d79888598303"
+  },
+  "allergy": "medicines"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d79888598301"
+  },
+  "allergy": "food"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d79888598300"
+  },
+  "allergy": "tiny flakes of skin or hair"
+},
+{
+  "_id": {
+    "$oid": "60fe868eae60d798885982fe"
+  },
+  "allergy": "dust mites"
+}]

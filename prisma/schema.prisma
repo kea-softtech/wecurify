@@ -1,15 +1,99 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model DoctorDegree {
+  id   String @id @default(cuid())
+  name String @unique @db.VarChar(255)
+
+  @@map("doctor_degrees")
+}
+
+model LabTest {
+  id              String    @id @default(cuid())
+  lab_test_id     Int?
+  lab_id          Int?
+  category        String?   @db.VarChar(100)
+  test_name       String    @db.VarChar(255)
+  test_code       String?   @db.VarChar(100)
+  test_method     String?   @db.VarChar(100)
+  specimen_type   String?   @db.VarChar(100)
+  test_price      Decimal?  @db.Decimal(10, 2)
+  actual_amount   Decimal?  @db.Decimal(10, 2)
+  increased_by_10 Decimal?  @db.Decimal(10, 2)
+  age             String?   @db.VarChar(50)
+  test_img        String?   @db.Text
+  about_test      String?   @db.Text
+  status          Int?      @db.TinyInt
+  created         DateTime?
+  modified        DateTime?
+
+  @@map("lab_tests")
+}
+
+model Allergy {
+  id        String   @id @default(cuid())
+  allergy   String
+  createdAt DateTime @default(now())
+}
+
+model Medicine {
+  id           String   @id @default(cuid())
+  medicineName String   @unique
+  createdAt    DateTime @default(now())
+}
+
+model Symptom {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("symptoms")
+}
+
+model Service {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+   clinics   ClinicService[]
+  @@map("services")
+}
+model Clinic {
+  id             String           @id @default(cuid())
+  clinicName     String
+  address        String?
+  clinicNumber   String?
+  accountNumber  String?
+  IFSCcode       String?
+
+  services       ClinicService[] 
+
+  createdAt      DateTime         @default(now())
+
+  @@map("clinics")
+}
+
+model ClinicService {
+  id         String  @id @default(cuid())
+
+  clinicId   String
+  serviceId  String
+
+  clinic     Clinic  @relation(fields: [clinicId], references: [id], onDelete:Cascade)
+  service    Service @relation(fields: [serviceId], references: [id],onDelete:Cascade)
+
+  @@unique([clinicId, serviceId]) 
+  @@map("clinnic_services")
+}
+model doctors {
+  id        String   @id
+  mobile    String   @unique
+  mpin      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime
 }

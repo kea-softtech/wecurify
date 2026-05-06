@@ -3,7 +3,7 @@ import { prisma } from "@/src/lib/dbconnection";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
 
-const allowedModels = [""];
+const allowedModels = ["DoctorDegree"];
 
 function validateModel(model: string) {
   if (!allowedModels.includes(model)) {
@@ -26,10 +26,7 @@ export async function POST(
     return NextResponse.json({ data: created });
   } catch (error) {
     console.error("POST error:", error);
-    return NextResponse.json(
-      { message: "Missing 'id' in request body" },
-      { status: 400 },
-    );
+    return NextResponse.json({ message: "server error" }, { status: 500 });
   }
 }
 
@@ -172,29 +169,29 @@ export async function DELETE(
       // },
     };
 
-    if (entityMap[validModel]) {
-      const { field, folder } = entityMap[validModel];
+    // if (entityMap[validModel]) {
+    //   const { field, folder } = entityMap[validModel];
 
-      const docs = await prisma.document.findMany({
-        where: { [field]: where.id },
-      });
+    //   const docs = await prisma.document.findMany({
+    //     where: { [field]: where.id },
+    //   });
 
-      for (const doc of docs) {
-        try {
-          await imagekit.deleteFile(doc.fileId);
-          await imagekit.purgeCache(doc.fileUrl);
-          //  console.log("Deleted file:", doc.fileId);
-        } catch (err) {
-          console.error("Failed to delete ImageKit file:", doc.fileId);
-        }
-      }
+    //   for (const doc of docs) {
+    //     try {
+    //       await imagekit.deleteFile(doc.fileId);
+    //       await imagekit.purgeCache(doc.fileUrl);
+    //       //  console.log("Deleted file:", doc.fileId);
+    //     } catch (err) {
+    //       console.error("Failed to delete ImageKit file:", doc.fileId);
+    //     }
+    //   }
 
-      try {
-        //  await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
-      } catch (err) {
-        console.error("Failed to delete folder");
-      }
-    }
+    //   try {
+    //     //  await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
+    //   } catch (err) {
+    //     console.error("Failed to delete folder");
+    //   }
+    // }
 
     const deleted = await crud.remove(validModel as any, where);
 
