@@ -1,5 +1,6 @@
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL; // relative path (Next.js handles it)
 async function apiRequest(model: string, method: string, body?: any) {
+  console.log("API request-------", { model, method, body });
   // Build URL
   const url =
     body && method === "GET"
@@ -14,7 +15,7 @@ async function apiRequest(model: string, method: string, body?: any) {
     body: method !== "GET" && body ? JSON.stringify(body) : undefined,
     credentials: "include",
   });
-
+  console.log("API response status:", res);
   if (!res.ok) {
     const text = await res.text();
     console.error("API request failed:", text);

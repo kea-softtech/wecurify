@@ -35,7 +35,7 @@ export default function Footer() {
 
           {/* About */}
           <GridItem>
-            <Text fontWeight="bold" mb={3}>
+            <Text color="app.gray" fontWeight="bold" mb={3}>
               About
             </Text>
             <Stack spacing={2}>
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* Contact */}
           <GridItem>
-            <Text fontWeight="bold" mb={3}>
+            <Text color="app.gray" fontWeight="bold" mb={3}>
               Contact with Us
             </Text>
 
@@ -58,14 +58,14 @@ export default function Footer() {
               <Link href="tel:+919021783274">
                 <HStack spacing={2}>
                   <Icon as={CiMobile3} boxSize={5} />
-                  <Text>+91 9021783274</Text>
+                  <Text color="app.gray">+91 9021783274</Text>
                 </HStack>
               </Link>
 
               <Link href="mailto:info@wecurify.com">
-                <HStack spacing={2}>
+                <HStack color="app.gray" spacing={2}>
                   <Icon as={MdOutlineEmail} boxSize={5} />
-                  <Text>info@wecurify.com</Text>
+                  <Text >info@wecurify.com</Text>
                 </HStack>
               </Link>
             </Stack>
@@ -73,7 +73,7 @@ export default function Footer() {
 
           {/* Social */}
           <GridItem>
-            <Text fontWeight="bold" mb={3}>
+            <Text color="app.gray" fontWeight="bold" mb={3}>
               Follow us
             </Text>
             <Stack direction="row" spacing={4}>

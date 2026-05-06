@@ -1,12 +1,11 @@
-import Footer from "../component/ui/footer";
-import Header from "../component/ui/header";
+// app/login/page.tsx
+"use client";
 
-export default function Home() {
+import LoginPage from "../component/ui/login";
+
+export default function APP() {
+
   return (
-    <>
-      <Header />
-      This is home page!!!!
-      <Footer />
-    </>
+  <LoginPage />
   );
 }
