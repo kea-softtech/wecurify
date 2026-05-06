@@ -1,6 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "./dbconnection";
 
-const prisma = new PrismaClient();
+//const prisma = new PrismaClient();
 type ModelName = keyof typeof prisma;
 
 export const crud = {

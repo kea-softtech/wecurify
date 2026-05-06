@@ -94,10 +94,10 @@ export default function LoginPage() {
           </Button>
 
           <Flex justify="space-between" w="full" fontSize="sm">
-            <ChakraLink as={NextLink} href="creatempin" color="#1a3c8b">
+            <ChakraLink as={NextLink} href="auth/creatempin" color="#1a3c8b">
               Create Account
             </ChakraLink>
-            <ChakraLink as={NextLink} href="forgotmpin" color="#1a3c8b">
+            <ChakraLink as={NextLink} href="auth/forgotmpin" color="#1a3c8b">
               Forget MPIN
             </ChakraLink>
           </Flex>

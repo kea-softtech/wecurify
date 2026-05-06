@@ -1,15 +1,68 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model doctor {
+  id        String      @id @default(cuid())
+  mobile    String   @unique
+  mpin      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("doctors")
+}
+
+
+model Allergy {
+  id        String   @id
+  allergy   String
+  createdAt DateTime @default(now())
+}
+
+model Medicine {
+  id           String   @id
+  medicineName String   @unique
+  createdAt    DateTime @default(now())
+}
+
+model doctor_degrees {
+  id   String @id
+  name String @unique @db.VarChar(255)
+}
+
+model lab_tests {
+  id              String    @id
+  lab_test_id     Int?
+  lab_id          Int?
+  category        String?   @db.VarChar(100)
+  test_name       String    @db.VarChar(255)
+  test_code       String?   @db.VarChar(100)
+  test_method     String?   @db.VarChar(100)
+  specimen_type   String?   @db.VarChar(100)
+  test_price      Decimal?  @db.Decimal(10, 2)
+  actual_amount   Decimal?  @db.Decimal(10, 2)
+  increased_by_10 Decimal?  @db.Decimal(10, 2)
+  age             String?   @db.VarChar(50)
+  test_img        String?   @db.Text
+  about_test      String?   @db.Text
+  status          Int?      @db.TinyInt
+  created         DateTime?
+  modified        DateTime?
+}
+
+model symptoms {
+  id        String   @id
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model services {
+  id        String   @id
+  name      String   @unique
+  createdAt DateTime @default(now())
 }

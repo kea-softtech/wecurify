@@ -13,6 +13,7 @@ import {
   FormLabel,
 } from "@chakra-ui/react";
 import { useState, FormEvent } from "react";
+import { registerDoctor } from "../../api/doctorapi";
 
 export default function CreateMpinPage() {
   const [mobile, setMobile] = useState<string>("");
@@ -20,27 +21,34 @@ export default function CreateMpinPage() {
   const [confirmMpin, setConfirmMpin] = useState<string>("");
   const [error, setError] = useState<string>("");
 
-  const handleCreateMpin = (e: FormEvent) => {
+  const handleCreateMpin = async (e: FormEvent) => {
     e.preventDefault();
 
     if (mobile.length !== 10) {
       setError("Mobile number must be 10 digits.");
       return;
     }
-
-    if (mpin.length !== 4) {
-      setError("MPIN must be 4 digits.");
+    if (mpin.length !== 6) {
+      setError("MPIN must be 6 digits.");
       return;
     }
-
     if (mpin !== confirmMpin) {
       setError("MPIN and Confirm MPIN do not match.");
       return;
     }
 
     setError("");
-    alert("MPIN created successfully!");
-    // TODO: call backend API here
+
+    try {
+      const res = await registerDoctor({ mobile, mpin });
+      if (res.error) {
+        setError(res.error);
+      } else {
+        alert("Doctor registered successfully!");
+      }
+    } catch {
+      setError("Network error");
+    }
   };
 
   return (
@@ -75,6 +83,7 @@ export default function CreateMpinPage() {
               placeholder="Enter your mobile number"
               type="tel"
               value={mobile}
+              maxLength={10}
               onChange={(e) => setMobile(e.target.value)}
             />
           </FormControl>
@@ -82,9 +91,10 @@ export default function CreateMpinPage() {
           <FormControl>
             <FormLabel color="app.gray ">MPIN</FormLabel>
             <Input
-              placeholder="Enter 4-digit MPIN"
+              placeholder="Enter 6-digit MPIN"
               type="password"
               value={mpin}
+              maxLength={6}
               onChange={(e) => setMpin(e.target.value)}
             />
           </FormControl>
@@ -94,6 +104,7 @@ export default function CreateMpinPage() {
             <Input
               placeholder="Re-enter MPIN"
               type="password"
+              maxLength={6}
               value={confirmMpin}
               onChange={(e) => setConfirmMpin(e.target.value)}
             />
