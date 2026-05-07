@@ -18,9 +18,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {" "}
         <ChakraProvider theme={theme}>
-          <Box minH="100vh" bg="app.primary">
+          <Box minH="100vh" bg="gray.50">
             <Navbar />
             {children}
             <Footer />

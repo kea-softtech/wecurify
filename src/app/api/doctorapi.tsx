@@ -6,5 +6,5 @@ export const registerDoctor = async (data: {
 }) => {
   console.log("Registering doctor with data:", data);
   const { mobile, mpin } = data;
-  return apiRequest("doctor", "POST", { mobile, mpin });
+  return apiRequest("doctors", "POST", { mobile, mpin });
 };

@@ -18,7 +18,7 @@ import { CiMobile3 } from "react-icons/ci";
 
 export default function Footer() {
   return (
-    <Box as="footer" bg="gray.50" py={10}>
+    <Box as="footer" bg="white" py={10}>
       <Container maxW="container.xl">
         <Grid templateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }} gap={8}>
           {/* Logo */}
@@ -65,7 +65,7 @@ export default function Footer() {
               <Link href="mailto:info@wecurify.com">
                 <HStack color="app.gray" spacing={2}>
                   <Icon as={MdOutlineEmail} boxSize={5} />
-                  <Text >info@wecurify.com</Text>
+                  <Text>info@wecurify.com</Text>
                 </HStack>
               </Link>
             </Stack>

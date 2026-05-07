@@ -27,9 +27,9 @@ async function apiRequest(model: string, method: string, body?: any) {
   // return result.data.data ?? result.data ?? result;
 
   // Safely access nested data without crashing
-  const primary = result?.data?.data ?? result?.data ?? result ?? [];
+  // const primary = result?.data?.data ?? result?.data ?? result ?? [];
 
-  return primary;
+  return result;
 }
 
 export default apiRequest;

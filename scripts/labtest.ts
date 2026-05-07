@@ -7,7 +7,6 @@ const prisma = new PrismaClient();
 
 const BATCH_SIZE = 1000;
 
-// 👉 adjust path if needed
 const filePath = path.join(__dirname, "labtests.json");
 
 async function run() {
@@ -15,13 +14,12 @@ async function run() {
     const raw = fs.readFileSync(filePath, "utf-8");
     const data = JSON.parse(raw);
 
-    console.log(`📦 Total records: ${data.length}`);
+    console.log(` Total records: ${data.length}`);
 
     for (let i = 0; i < data.length; i += BATCH_SIZE) {
       const chunk = data.slice(i, i + BATCH_SIZE);
 
       const transformed = chunk.map((doc: any) => ({
-        // 🔑 If your Prisma schema has @default(cuid()), you can REMOVE this line
         id: cuid(),
 
         lab_test_id: safeInt(doc.lab_test_id),
@@ -50,25 +48,21 @@ async function run() {
 
       await prisma.labTest.createMany({
         data: transformed,
-        skipDuplicates: true, // prevents crash on duplicates
+        skipDuplicates: true,
       });
 
-      console.log(`✅ Inserted batch ${i / BATCH_SIZE + 1}`);
+      console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
 
-    console.log("🎉 Bulk import completed successfully");
+    console.log("  Bulk import completed successfully");
   } catch (err) {
-    console.error("❌ Import failed:", err);
+    console.error("   Import failed:", err);
   } finally {
     await prisma.$disconnect();
   }
 }
 
 run();
-
-// ----------------------
-// 🧠 Helper functions
-// ----------------------
 
 function safeInt(value: any): number | null {
   if (value === undefined || value === null || value === "") return null;
