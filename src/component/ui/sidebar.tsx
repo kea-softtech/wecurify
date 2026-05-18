@@ -5,7 +5,7 @@ import NextLink from "next/link";
 
 const links = [
   "Dashboard",
-  "Appointments",
+  "appointments",
   "Appointments History",
   "Lab Work",
   "Calendar",
@@ -22,7 +22,7 @@ export default function Sidebar() {
         {links.map((link) => (
           <Text
             as={NextLink}
-            href={`/${link.toLowerCase().replace(/ /g, "-")}`}
+            href={`/dashboard/${link.toLowerCase().replace(/ /g, "-")}`}
             key={link}
             color="app.primary"
             fontWeight="semibold"

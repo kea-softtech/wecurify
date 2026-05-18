@@ -1,0 +1,106 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+
+import { useDisclosure } from "@chakra-ui/react";
+
+import { getAllClinics } from "@/src/app/api/clinicapi";
+
+import DataTable from "../ui/table";
+import ClinicScheduleDrawer from "../ui/slotModal";
+
+export interface Slot {
+  id: string;
+  startTime: string;
+  endTime: string;
+  isBooked: boolean;
+}
+
+export interface Shift {
+  id: string;
+  shiftName: string;
+  startTime: string;
+  endTime: string;
+  slots: Slot[];
+}
+
+export interface Schedule {
+  id: string;
+  dayOfWeek: string;
+  shifts: Shift[];
+}
+
+export interface ClinicData {
+  id: string;
+  clinicName: string;
+  address: string;
+  clinicNumber: string;
+  schedules: Schedule[];
+}
+
+const ClinicList = () => {
+  const [data, setData] = useState<ClinicData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedClinic, setSelectedClinic] = useState<ClinicData | null>(null);
+
+  const { isOpen, onOpen, onClose } = useDisclosure();
+
+  useEffect(() => {
+    fetchAllClinics();
+  }, []);
+
+  const fetchAllClinics = async () => {
+    try {
+      setLoading(true);
+      const res = await getAllClinics();
+
+      setData(res.data);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleView = (clinic: ClinicData) => {
+    setSelectedClinic(clinic);
+
+    onOpen();
+  };
+
+  const columns = [
+    {
+      key: "clinicName",
+      header: "Clinic Name",
+    },
+
+    {
+      key: "clinicNumber",
+      header: "Clinic Number",
+    },
+
+    {
+      key: "address",
+      header: "Address",
+    },
+  ];
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        data={data}
+        title="Clinic Lists"
+        onView={handleView}
+        loading={loading}
+      />
+
+      <ClinicScheduleDrawer
+        isOpen={isOpen}
+        onClose={onClose}
+        clinic={selectedClinic}
+      />
+    </>
+  );
+};
+
+export default ClinicList;

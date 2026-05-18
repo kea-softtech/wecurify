@@ -13,13 +13,13 @@ async function run() {
     const raw = fs.readFileSync(filePath, "utf-8");
     const data = JSON.parse(raw);
 
-    console.log(`📦 Total records: ${data.length}`);
+    console.log(`Total records: ${data.length}`);
 
     for (let i = 0; i < data.length; i += BATCH_SIZE) {
       const chunk = data.slice(i, i + BATCH_SIZE);
 
       const transformed = chunk.map((doc: any) => ({
-        id: cuid(), // optional if using @default(cuid())
+        id: cuid(),
         allergy: doc.allergy?.trim(),
       }));
 
@@ -28,12 +28,12 @@ async function run() {
         skipDuplicates: true,
       });
 
-      console.log(`✅ Inserted batch ${i / BATCH_SIZE + 1}`);
+      console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
 
-    console.log("🎉 Allergy import completed");
+    console.log(" Allergy import completed");
   } catch (err) {
-    console.error("❌ Import failed:", err);
+    console.error(" Import failed:", err);
   } finally {
     await prisma.$disconnect();
   }

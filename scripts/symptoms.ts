@@ -25,7 +25,7 @@ async function run() {
       });
     }
   } catch (err) {
-    console.error("❌ Import failed:", err);
+    console.error("   Import failed:", err);
   } finally {
     await prisma.$disconnect();
   }

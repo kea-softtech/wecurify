@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -66,20 +67,55 @@ model Service {
 }
 
 model Clinic {
-  id               String             @id @default(cuid())
-  clinicName       String
-  address          String?
-  clinicNumber     String?
-  accountNumber    String?
-  IFSCcode         String?
-  createdAt        DateTime           @default(now())
-  clinic_schedules clinic_schedules[]
-  services         ClinicService[]
-  documents        documents[]
+  id            String          @id @default(cuid())
+  clinicName    String
+  address       String?
+  clinicNumber  String?
+  accountNumber String?
+  IFSCcode      String?
+  createdAt     DateTime        @default(now())
 
+  services      ClinicService[]
+    schedules     ClinicSchedule[]
   @@map("clinics")
 }
 
+model ClinicSchedule {
+  id          String      @id @default(cuid())
+
+  clinicId    String
+  clinic      Clinic      @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  dayOfWeek   DayOfWeek
+
+  shifts      ClinicShift[]
+
+  createdAt   DateTime @default(now())
+
+  @@unique([clinicId, dayOfWeek])
+
+  @@map("clinic_schedules")
+}
+
+model ClinicShift {
+  id            String   @id @default(cuid())
+
+  scheduleId    String
+  schedule      ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  shiftName     String?
+
+  startTime     String
+  endTime       String
+
+  slotDuration  Int
+  slots         ClinicSlots[]
+  isActive      Boolean @default(true)
+
+  createdAt     DateTime @default(now())
+
+  @@map("clinic_shifts")
+}
 model ClinicService {
   id        String  @id @default(cuid())
   clinicId  String
@@ -92,6 +128,29 @@ model ClinicService {
   @@map("clinnic_services")
 }
 
+model ClinicSlots {
+  id        String   @id @default(cuid())
+
+  startTime DateTime
+  endTime   DateTime
+  isBooked  Boolean  @default(false)
+
+    shiftId       String
+  shift         ClinicShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+ createdAt     DateTime @default(now())
+  @@unique([shiftId, startTime])
+  @@map("clinic_slots")     
+}
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
 model doctors {
   id        String   @id @default(cuid())
   mobile    String   @unique
@@ -115,6 +174,10 @@ model clinic_slots {
 
 model subscriptionplans {
   id        String   @id @default(cuid())
+}
+
+model subscriptionplans {
+  id        String   @id
   name      String
   amount    Int
   frequency Int?
@@ -185,4 +248,5 @@ enum Role {
   ADMIN
   DOCTOR
   ASSISTANT
+  updatedAt DateTime
 }
