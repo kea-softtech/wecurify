@@ -12,45 +12,49 @@ import {
   FormControl,
   FormLabel,
 } from "@chakra-ui/react";
-import { useState, FormEvent } from "react";
-import { registerDoctor } from "../../api/doctorapi";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { registerDoctor } from "@/src/app/api/doctorapi";
 
 export default function CreateMpinPage() {
   const [mobile, setMobile] = useState<string>("");
   const [mpin, setMpin] = useState<string>("");
   const [confirmMpin, setConfirmMpin] = useState<string>("");
   const [error, setError] = useState<string>("");
+  const router = useRouter();
 
-  const handleCreateMpin = async (e: FormEvent) => {
-    e.preventDefault();
-
+ const handleCreateMpin = async (e: FormEvent) => {
+  e.preventDefault();
+  try {
     if (mobile.length !== 10) {
       setError("Mobile number must be 10 digits.");
       return;
     }
+
     if (mpin.length !== 6) {
       setError("MPIN must be 6 digits.");
       return;
     }
+
     if (mpin !== confirmMpin) {
       setError("MPIN and Confirm MPIN do not match.");
       return;
     }
 
-    setError("");
+    const res = await registerDoctor({ mobile, mpin });
 
-    try {
-      const res = await registerDoctor({ mobile, mpin });
-      if (res.error) {
-        setError(res.error);
-      } else {
-        alert("Doctor registered successfully!");
-      }
-    } catch {
-      setError("Network error");
-    }
-  };
+    console.log("Doctor registered successfully:", res);
 
+    alert("Doctor registered successfully!");
+
+    router.push(`/doctor/${res.doctor.id}/edit`);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (err: any) {
+    console.error(err);
+    setError(err.message || "Something went wrong");
+  }
+};
   return (
     <Flex
       minH="100vh"

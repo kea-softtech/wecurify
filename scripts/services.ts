@@ -29,19 +29,19 @@ async function run() {
             name: name,
           };
         })
-        .filter(Boolean); // ✅ remove nulls;
+        .filter(Boolean); // 
 
       await prisma.service.createMany({
         data: transformed,
         skipDuplicates: true,
       });
 
-      console.log(`✅ Inserted batch ${i / BATCH_SIZE + 1}`);
+      console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
 
-    console.log("🎉 Medicine import completed");
+    console.log("🎉 Service import completed");
   } catch (err) {
-    console.error("❌ Import failed:", err);
+    console.error(" Import failed:", err);
   } finally {
     await prisma.$disconnect();
   }
