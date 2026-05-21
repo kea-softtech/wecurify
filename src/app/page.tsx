@@ -4,8 +4,9 @@
 import LoginPage from "../component/ui/login";
 
 export default function APP() {
-
   return (
-  <LoginPage />
+    <>
+      <LoginPage />
+    </>
   );
 }

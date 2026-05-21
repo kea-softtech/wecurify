@@ -29,7 +29,7 @@ async function run() {
             name: name,
           };
         })
-        .filter(Boolean); //      remove nulls;
+        .filter(Boolean); // 
 
       await prisma.service.createMany({
         data: transformed,

@@ -1,0 +1,77 @@
+[{
+  "_id": {
+    "$oid": "65424b7e795c27237466b1c6"
+  },
+  "features": [],
+  "name": "monthly pack",
+  "frequency": null,
+  "amount": 1500,
+  "status": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "65424bdb795c27237466b1d2"
+  },
+  "features": [],
+  "name": "6-Month pack",
+  "amount": 6000,
+  "status": true,
+  "__v": 0,
+  "frequency": "180"
+},{
+  "_id": {
+    "$oid": "65424c1f795c27237466b1d6"
+  },
+  "features": [],
+  "name": "yearly plan - Gold",
+  "frequency": null,
+  "amount": 11000,
+  "status": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "65439cf3d3bfc60ec8955217"
+  },
+  "features": [],
+  "name": "Platinum",
+  "frequency": null,
+  "amount": 30000,
+  "status": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "65c4d1fa89f2803920d14afa"
+  },
+  "features": [
+    "Try Free Trial Subscription",
+    "Access All patients",
+    "Add Multiple Clinic",
+    "Walk in appointment",
+    "Check Appointment history"
+  ],
+  "name": "trial plan",
+  "frequency": 30,
+  "amount": 0,
+  "status": true,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "661f90b132a61f0008f3f6a3"
+  },
+  "features": [],
+  "name": "Silver",
+  "frequency": null,
+  "amount": 500,
+  "status": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "681465917415853a2494994c"
+  },
+  "features": [],
+  "name": "3-months pack",
+  "frequency": null,
+  "amount": 10000,
+  "status": false,
+  "__v": 0
+}]

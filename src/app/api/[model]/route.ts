@@ -10,6 +10,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 const allowedModels = [
   "doctors",
+  "hospitals",
+  "patients",
+  "appointments",
+  "subscriptionplans",
+  "documents",
   "appointment",
   "DoctorDegree",
   "Service",
@@ -45,7 +50,10 @@ export async function POST(
     return NextResponse.json({ data: created });
   } catch (error) {
     console.error("POST error:", error);
-    return NextResponse.json({ message: "Server Error" }, { status: 500 });
+    return NextResponse.json(
+      { message: "Missing 'id' in request body" },
+      { status: 400 },
+    );
   }
 }
 

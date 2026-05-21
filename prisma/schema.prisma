@@ -158,6 +158,45 @@ model subscriptionplans {
   status    Boolean  @default(false)
   features  String?  @db.LongText
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model documents {
+  id         String               @id
+  entityType documents_entityType
+  clinicId   String?
+  docType    String
+  fileUrl    String
+  fileId     String               @unique
+  fileName   String?
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime
+  clinics    Clinic?              @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  @@index([clinicId], map: "documents_clinicId_fkey")
+  @@index([entityType])
+}
+
+enum clinic_schedules_dayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum documents_entityType {
+  CLINIC
+}
+
+enum Role {
+  PATIENT
+  ADMIN
+  DOCTOR
+  ASSISTANT
   updatedAt DateTime
 }
 
