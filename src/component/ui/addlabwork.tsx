@@ -1,0 +1,419 @@
+"use client";
+
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalCloseButton,
+  ModalBody,
+  Grid,
+  GridItem,
+  FormControl,
+  FormLabel,
+  Input,
+  Select,
+  Textarea,
+  Button,
+  Text,
+  VStack,
+  useToast,
+} from "@chakra-ui/react";
+
+import { useEffect, useState } from "react";
+
+import {
+  ClinicPayload,
+  Laboratory,
+  LaboratoryWork,
+  Work,
+} from "../constants/wecurify";
+
+import { getAllClinics } from "@/src/app/api/clinicapi";
+
+import {
+  getAllLabs,
+  getAllWork,
+  insertLaboratoryWork,
+} from "@/src/app/api/labworkapi";
+
+type Props = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function AddLabWorkModal({ isOpen, onClose }: Props) {
+  const toast = useToast();
+
+  const [labs, setLabs] = useState<Laboratory[]>([]);
+  const [clinics, setClinics] = useState<ClinicPayload[]>([]);
+  const [works, setWork] = useState<Work[]>([]);
+
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState<LaboratoryWork>({
+    workName: "",
+    workId: "",
+    labId: "",
+    price: "",
+    contact: "",
+    patientName: "",
+    clinicId: "",
+    givenDate: new Date(),
+    receivedDate: new Date(),
+    comment: "",
+  });
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+
+      const [labRes, clinicRes, workRes] = await Promise.all([
+        getAllLabs(),
+        getAllClinics(),
+        getAllWork(),
+      ]);
+
+      setLabs(labRes.data);
+      setClinics(clinicRes.data);
+      setWork(workRes.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // HANDLE CHANGE
+
+  const handleChange = (
+    e:
+      | React.ChangeEvent<HTMLInputElement>
+      | React.ChangeEvent<HTMLSelectElement>
+      | React.ChangeEvent<HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]:
+        name === "givenDate" || name === "receivedDate"
+          ? new Date(value)
+          : value,
+    }));
+  };
+
+  const handleSubmit = async () => {
+    try {
+      setLoading(true);
+
+      await insertLaboratoryWork(formData);
+
+      toast({
+        title: "Lab work added successfully",
+        status: "success",
+        position: "top-right",
+        duration: 3000,
+      });
+
+      setFormData({
+        workName: "",
+        workId: "",
+        labId: "",
+        price: "",
+        contact: "",
+        patientName: "",
+        clinicId: "",
+        givenDate: new Date(),
+        receivedDate: new Date(),
+        comment: "",
+      });
+
+      onClose();
+    } catch (error) {
+      console.log(error);
+
+      toast({
+        title: "Failed to add lab work",
+        status: "error",
+        position: "top-right",
+        duration: 3000,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} isCentered size="xl">
+      <ModalOverlay bg="blackAlpha.600" />
+
+      <ModalContent borderRadius="4px" overflow="hidden">
+        {/* Header */}
+
+        <ModalHeader
+          bg="gray.50"
+          borderBottom="1px solid"
+          borderColor="gray.200"
+          fontSize="20px"
+          fontWeight="600"
+          color="gray.700"
+          py={4}
+        >
+          Add Lab Work
+        </ModalHeader>
+
+        <ModalCloseButton mt={2} />
+
+        <ModalBody py={5}>
+          <VStack spacing={4} align="stretch">
+            <Grid templateColumns="repeat(2, 1fr)" gap={4}>
+              {/* Work Name */}
+
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Work Name
+                  </FormLabel>
+
+                  <Input
+                    name="workName"
+                    value={formData.workName}
+                    onChange={handleChange}
+                    placeholder="Name"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+
+              {/* Work Type */}
+
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Work Type
+                  </FormLabel>
+
+                  <Select
+                    name="workId"
+                    value={formData.workId}
+                    onChange={handleChange}
+                    placeholder="Work type"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  >
+                    {works.map((work) => (
+                      <option key={work.id} value={work.id}>
+                        {work.workType}
+                      </option>
+                    ))}
+                  </Select>
+                </FormControl>
+              </GridItem>
+
+              {/* Lab */}
+
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Lab Name
+                  </FormLabel>
+
+                  <Select
+                    name="labId"
+                    value={formData.labId}
+                    onChange={handleChange}
+                    placeholder="Lab Name"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  >
+                    {labs.map((lab) => (
+                      <option key={lab.id} value={lab.id}>
+                        {lab.labName}
+                      </option>
+                    ))}
+                  </Select>
+                </FormControl>
+              </GridItem>
+
+              {/* Price */}
+
+              <GridItem>
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Price
+                  </FormLabel>
+
+                  <Input
+                    name="price"
+                    value={formData.price}
+                    onChange={handleChange}
+                    placeholder="Price"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+
+              {/* Contact */}
+
+              <GridItem>
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Contact
+                  </FormLabel>
+
+                  <Input
+                    name="contact"
+                    value={formData.contact}
+                    onChange={handleChange}
+                    placeholder="Contact"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+
+              {/* Patient */}
+
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Patient Name
+                  </FormLabel>
+
+                  <Input
+                    name="patientName"
+                    value={formData.patientName}
+                    onChange={handleChange}
+                    placeholder="Patient Name"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+
+              {/* Clinic */}
+
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Clinic List
+                  </FormLabel>
+
+                  <Select
+                    name="clinicId"
+                    value={formData.clinicId}
+                    onChange={handleChange}
+                    placeholder="Clinic Name"
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  >
+                    {clinics.map((clinic) => (
+                      <option key={clinic.id} value={clinic.id}>
+                        {clinic.clinicName}
+                      </option>
+                    ))}
+                  </Select>
+                </FormControl>
+              </GridItem>
+
+              {/* Given Date */}
+
+              <GridItem>
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Given Date
+                  </FormLabel>
+
+                  <Input
+                    name="givenDate"
+                    type="date"
+                    onChange={handleChange}
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+
+              {/* Received Date */}
+
+              <GridItem>
+                <FormControl>
+                  <FormLabel fontSize="13px" fontWeight="600">
+                    Received Date
+                  </FormLabel>
+
+                  <Input
+                    name="receivedDate"
+                    type="date"
+                    onChange={handleChange}
+                    borderColor="gray.300"
+                    focusBorderColor="blue.400"
+                  />
+                </FormControl>
+              </GridItem>
+            </Grid>
+
+            {/* Comment */}
+
+            <FormControl mt={1}>
+              <FormLabel fontSize="13px" fontWeight="600">
+                Comment
+              </FormLabel>
+
+              <Textarea
+                name="comment"
+                value={formData.comment}
+                onChange={handleChange}
+                placeholder="Optional"
+                rows={5}
+                resize="none"
+                borderColor="gray.300"
+                focusBorderColor="blue.400"
+              />
+            </FormControl>
+
+            {/* Upload */}
+
+            <FormControl>
+              <FormLabel fontSize="13px" fontWeight="600">
+                Upload Your Documents
+              </FormLabel>
+
+              <Input
+                type="file"
+                p={1}
+                multiple
+                border="1px solid"
+                borderColor="gray.300"
+              />
+
+              <Text fontSize="12px" mt={2} color="gray.500">
+                You can only upload a maximum of 2 files.
+              </Text>
+            </FormControl>
+
+            {/* Submit */}
+
+            <Button
+              colorScheme="blue"
+              alignSelf="center"
+              px={10}
+              mt={2}
+              onClick={handleSubmit}
+              isLoading={loading}
+            >
+              Save
+            </Button>
+          </VStack>
+        </ModalBody>
+      </ModalContent>
+    </Modal>
+  );
+}

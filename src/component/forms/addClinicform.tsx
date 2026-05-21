@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  insertClinic,
-  DAYS,
-  ClinicPayload,
-  Shift,
-} from "@/src/app/api/clinicapi";
+import { insertClinic, updateClinic } from "@/src/app/api/clinicapi";
 
 import {
   Box,
@@ -22,37 +17,67 @@ import {
   IconButton,
   Text,
   Divider,
+  Flex,
 } from "@chakra-ui/react";
 
 import { AddIcon, DeleteIcon } from "@chakra-ui/icons";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ClinicPayload, DAYS, Shift } from "../constants/wecurify";
 
 type Service = {
   id: string;
   name: string;
 };
 
-export default function ClinicForm({ services }: { services: Service[] }) {
+type ClinicFormProps = {
+  services: Service[];
+  initialData?: ClinicPayload;
+  mode?: "create" | "edit";
+};
+
+const defaultSchedules = DAYS.map((day) => ({
+  dayOfWeek: day,
+  shifts: [],
+}));
+
+const defaultForm: ClinicPayload = {
+  clinicName: "",
+  address: "",
+  clinicNumber: "",
+  accountNumber: "",
+  IFSCcode: "",
+  services: [],
+  schedules: defaultSchedules,
+};
+
+export default function ClinicForm({
+  services,
+  initialData,
+  mode = "create",
+}: ClinicFormProps) {
   const toast = useToast();
+  const router = useRouter();
 
-  const initialSchedules = DAYS.map((day) => ({
-    dayOfWeek: day,
-    shifts: [],
-  }));
+  const mergedSchedules = DAYS.map((day) => {
+    const existing = initialData?.schedules?.find((s) => s.dayOfWeek === day);
 
-  const [form, setForm] = useState<ClinicPayload>({
-    clinicName: "",
-    address: "",
-    clinicNumber: "",
-    accountNumber: "",
-    IFSCcode: "",
-    services: [],
-    schedules: initialSchedules,
+    return (
+      existing || {
+        dayOfWeek: day,
+        shifts: [],
+      }
+    );
   });
 
-  // ----------------------------------------
-  // BASIC INPUT CHANGE
-  // ----------------------------------------
+  const [form, setForm] = useState<ClinicPayload>({
+    ...(initialData || defaultForm),
+    schedules: mergedSchedules,
+  });
+
+  const [selectedLogo, setSelectedLogo] = useState<File | null>(null);
+
+  const [logoPreview, setLogoPreview] = useState("");
 
   const handleChange = (field: keyof ClinicPayload, value: any) => {
     setForm((prev) => ({
@@ -60,10 +85,6 @@ export default function ClinicForm({ services }: { services: Service[] }) {
       [field]: value,
     }));
   };
-
-  // ----------------------------------------
-  // ADD SHIFT
-  // ----------------------------------------
 
   const addShift = (dayIndex: number) => {
     const updatedSchedules = [...form.schedules];
@@ -80,10 +101,6 @@ export default function ClinicForm({ services }: { services: Service[] }) {
       schedules: updatedSchedules,
     }));
   };
-
-  // ----------------------------------------
-  // UPDATE SHIFT
-  // ----------------------------------------
 
   const updateShift = (
     dayIndex: number,
@@ -104,10 +121,6 @@ export default function ClinicForm({ services }: { services: Service[] }) {
     }));
   };
 
-  // ----------------------------------------
-  // REMOVE SHIFT
-  // ----------------------------------------
-
   const removeShift = (dayIndex: number, shiftIndex: number) => {
     const updatedSchedules = [...form.schedules];
 
@@ -121,15 +134,21 @@ export default function ClinicForm({ services }: { services: Service[] }) {
     }));
   };
 
-  // ----------------------------------------
-  // SUBMIT
-  // ----------------------------------------
+  const resetForm = () => {
+    setForm(defaultForm);
+
+    setSelectedLogo(null);
+
+    setLogoPreview("");
+  };
 
   const handleSubmit = async () => {
     if (!form.clinicName.trim()) {
       toast({
         title: "Clinic name is required",
         status: "error",
+        position: "top-right",
+        duration: 3000,
       });
 
       return;
@@ -145,33 +164,37 @@ export default function ClinicForm({ services }: { services: Service[] }) {
     };
 
     try {
-      await insertClinic(payload);
+      if (mode === "edit") {
+        await updateClinic(payload);
+        router.push(`/doctor/clinic/${initialData?.id}/media-upload`);
 
-      toast({
-        title: "Clinic created successfully",
-        status: "success",
-      });
+        toast({
+          title: "Clinic updated successfully",
+          status: "success",
+          position: "top-right",
+          duration: 3000,
+        });
+      } else {
+        const res = await insertClinic(payload);
 
-      // RESET
+        toast({
+          title: "Clinic created successfully",
+          status: "success",
+          position: "top-right",
+          duration: 3000,
+        });
+        router.push(`/doctor/clinic/${res.data.id}/media-upload`);
 
-      setForm({
-        clinicName: "",
-        address: "",
-        clinicNumber: "",
-        accountNumber: "",
-        IFSCcode: "",
-        services: [],
-        schedules: DAYS.map((day) => ({
-          dayOfWeek: day,
-          shifts: [],
-        })),
-      });
+        resetForm();
+      }
     } catch (error) {
       console.error(error);
 
       toast({
         title: "Something went wrong",
         status: "error",
+        position: "top-right",
+        duration: 3000,
       });
     }
   };
@@ -179,44 +202,67 @@ export default function ClinicForm({ services }: { services: Service[] }) {
   return (
     <Box maxW="1200px" mx="auto" p={6}>
       <Heading size="lg" mb={6}>
-        Add Clinic
+        {mode === "edit" ? "Edit Clinic" : "Add Clinic"}
       </Heading>
 
       <Stack spacing={6}>
-        {/* ====================================== */}
         {/* CLINIC INFO */}
-        {/* ====================================== */}
 
         <Box borderWidth="1px" borderRadius="lg" p={5}>
           <Stack spacing={5}>
             <Heading size="md">Clinic Information</Heading>
 
-            <FormControl isRequired>
-              <FormLabel>Clinic Name</FormLabel>
+            <Flex
+              direction={{ base: "column", md: "row", lg: "row" }}
+              gap={8}
+              align="flex-start"
+            >
+              {/* LEFT SIDE */}
 
-              <Input
-                value={form.clinicName}
-                onChange={(e) => handleChange("clinicName", e.target.value)}
-              />
-            </FormControl>
+              <Stack spacing={4} flex={1}>
+                <FormControl isRequired>
+                  <FormLabel>Clinic Name</FormLabel>
 
-            <FormControl>
-              <FormLabel>Address</FormLabel>
+                  <Input
+                    value={form.clinicName}
+                    onChange={(e) => handleChange("clinicName", e.target.value)}
+                  />
+                </FormControl>
 
-              <Input
-                value={form.address}
-                onChange={(e) => handleChange("address", e.target.value)}
-              />
-            </FormControl>
+                <FormControl>
+                  <FormLabel>Address</FormLabel>
 
-            <FormControl>
-              <FormLabel>Clinic Number</FormLabel>
+                  <Input
+                    value={form.address}
+                    onChange={(e) => handleChange("address", e.target.value)}
+                  />
+                </FormControl>
 
-              <Input
-                value={form.clinicNumber}
-                onChange={(e) => handleChange("clinicNumber", e.target.value)}
-              />
-            </FormControl>
+                <FormControl>
+                  <FormLabel>Clinic Number</FormLabel>
+
+                  <Input
+                    value={form.clinicNumber}
+                    onChange={(e) =>
+                      handleChange("clinicNumber", e.target.value)
+                    }
+                  />
+                </FormControl>
+              </Stack>
+
+              {/* RIGHT SIDE */}
+
+              <Box pt={2}>
+                {/* <ClinicLogoUpload
+                  selectedLogo={selectedLogo}
+                  setSelectedLogo={setSelectedLogo}
+                  logoPreview={logoPreview}
+                  setLogoPreview={setLogoPreview}
+                /> */}
+              </Box>
+            </Flex>
+
+            {/* BANK DETAILS */}
 
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
               <FormControl>
@@ -242,9 +288,7 @@ export default function ClinicForm({ services }: { services: Service[] }) {
           </Stack>
         </Box>
 
-        {/* ====================================== */}
         {/* SERVICES */}
-        {/* ====================================== */}
 
         <Box borderWidth="1px" borderRadius="lg" p={5}>
           <Stack spacing={4}>
@@ -263,20 +307,19 @@ export default function ClinicForm({ services }: { services: Service[] }) {
                 }
               >
                 <SimpleGrid columns={{ base: 2, md: 3, lg: 4 }} spacing={3}>
-                  {services?.map((service) => (
-                    <Checkbox key={service.id} value={service.id}>
-                      {service.name}
-                    </Checkbox>
-                  ))}
+                  {Array.isArray(services) &&
+                    services.map((service) => (
+                      <Checkbox key={service.id} value={service.id}>
+                        {service.name}
+                      </Checkbox>
+                    ))}
                 </SimpleGrid>
               </CheckboxGroup>
             </FormControl>
           </Stack>
         </Box>
 
-        {/* ====================================== */}
         {/* SCHEDULES */}
-        {/* ====================================== */}
 
         <Box borderWidth="1px" borderRadius="lg" p={5}>
           <Stack spacing={6}>
@@ -298,13 +341,9 @@ export default function ClinicForm({ services }: { services: Service[] }) {
                     <Divider mt={2} />
                   </Box>
 
-                  {/* EMPTY */}
-
                   {schedule.shifts.length === 0 && (
                     <Text color="gray.500">No shifts added</Text>
                   )}
-
-                  {/* SHIFTS */}
 
                   {schedule.shifts.map((shift, shiftIndex) => (
                     <SimpleGrid
@@ -377,8 +416,6 @@ export default function ClinicForm({ services }: { services: Service[] }) {
                     </SimpleGrid>
                   ))}
 
-                  {/* ADD SHIFT */}
-
                   <Button
                     size="sm"
                     leftIcon={<AddIcon />}
@@ -393,13 +430,15 @@ export default function ClinicForm({ services }: { services: Service[] }) {
           </Stack>
         </Box>
 
-        {/* ====================================== */}
-        {/* SUBMIT */}
-        {/* ====================================== */}
+        <Flex gap={4} mt={6}>
+          <Button colorScheme="blue" size="lg" onClick={handleSubmit}>
+            {mode === "edit" ? "Update Clinic" : "Create Clinic"}
+          </Button>
 
-        <Button colorScheme="blue" size="lg" onClick={handleSubmit}>
-          Create Clinic
-        </Button>
+          {/* <Button variant="outline" colorScheme="blue" size="lg">
+            Next Media Upload
+          </Button> */}
+        </Flex>
       </Stack>
     </Box>
   );

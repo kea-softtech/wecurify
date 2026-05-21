@@ -1,6 +1,10 @@
 import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
-import { createClinic, transformRelations } from "@/src/lib/relationTransform";
+import {
+  createClinic,
+  transformRelations,
+  updateClinic,
+} from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -10,6 +14,10 @@ const allowedModels = [
   "DoctorDegree",
   "Service",
   "Clinic",
+  "Document",
+  "Work",
+  "Laboratory",
+  "LaboratoryWork",
 ];
 
 function validateModel(model: string) {
@@ -157,7 +165,11 @@ export async function PUT(
 
     console.log("DATA RECEIVED:", data);
     let updatedData = data;
+    if (model === "Clinic") {
+      const updatedClinic = await updateClinic(data);
 
+      return NextResponse.json(updatedClinic);
+    }
     const updated = many
       ? await crud.updateMany(validmodel as any, where, updatedData)
       : await crud.update(validmodel as any, where, updatedData);
