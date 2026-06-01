@@ -99,3 +99,29 @@ export const getDocuments = async ({
 }) => {
   return apiRequest(`Document?${fieldName}=${entityId}`, "GET");
 };
+
+export const updateClinicInfo = async (
+  id: string,
+  payload: {
+    clinicName: string;
+    address: string;
+    clinicNumber: string;
+    accountNumber: string;
+    IFSCcode: string;
+  },
+) => {
+  return apiRequest(`Clinic`, "PUT", {
+    where: { id: id },
+    data: payload,
+  });
+};
+
+export const updateClinicServices = async (
+  clinicId: string,
+  serviceIds: string[],
+) => {
+  return apiRequest(`ClinicService`, "PUT", {
+    where: { id: clinicId },
+    data: serviceIds,
+  });
+};

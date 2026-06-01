@@ -3,13 +3,14 @@ import { prisma } from "@/src/lib/dbconnection";
 import {
   createClinic,
   transformRelations,
-  updateClinic,
+  updateClinicServices,
 } from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
 
 const allowedModels = [
   "doctors",
+  "ClinicService",
   "hospitals",
   "patients",
   "appointments",
@@ -23,6 +24,7 @@ const allowedModels = [
   "Work",
   "Laboratory",
   "LaboratoryWork",
+  "Patient",
 ];
 
 function validateModel(model: string) {
@@ -86,14 +88,29 @@ export async function GET(
         },
 
         schedules: {
+          orderBy: {
+            createdAt: "asc",
+          },
+
           include: {
             shifts: {
+              orderBy: {
+                createdAt: "asc",
+              },
+
               include: {
-                slots: true,
+                slots: {
+                  orderBy: {
+                    startTime: "asc",
+                  },
+                },
               },
             },
           },
         },
+
+        document: true,
+        labwork: true,
       },
     };
 
@@ -173,8 +190,21 @@ export async function PUT(
 
     console.log("DATA RECEIVED:", data);
     let updatedData = data;
-    if (model === "Clinic") {
-      const updatedClinic = await updateClinic(data);
+
+    if (model === "ClinicService") {
+      const clinicId = data?.clinicId ?? where?.id ?? where?.clinicId;
+      const serviceIds = Array.isArray(data)
+        ? data
+        : (data?.serviceIds ?? data?.services);
+
+      if (!clinicId || !Array.isArray(serviceIds)) {
+        return NextResponse.json(
+          { message: "Invalid ClinicService payload" },
+          { status: 400 },
+        );
+      }
+
+      const updatedClinic = await updateClinicServices(clinicId, serviceIds);
 
       return NextResponse.json(updatedClinic);
     }

@@ -26,6 +26,7 @@ import {
   ClinicPayload,
   Laboratory,
   LaboratoryWork,
+  PatientPayload,
   Work,
 } from "../constants/wecurify";
 
@@ -36,6 +37,7 @@ import {
   getAllWork,
   insertLaboratoryWork,
 } from "@/src/app/api/labworkapi";
+import { getAllPatients } from "@/src/app/api/patientApi";
 
 type Props = {
   isOpen: boolean;
@@ -47,6 +49,7 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
 
   const [labs, setLabs] = useState<Laboratory[]>([]);
   const [clinics, setClinics] = useState<ClinicPayload[]>([]);
+  const [patients, setPatients] = useState<PatientPayload[]>([]);
   const [works, setWork] = useState<Work[]>([]);
 
   const [loading, setLoading] = useState(false);
@@ -57,7 +60,7 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
     labId: "",
     price: "",
     contact: "",
-    patientName: "",
+    patientId: "",
     clinicId: "",
     givenDate: new Date(),
     receivedDate: new Date(),
@@ -72,15 +75,17 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
     try {
       setLoading(true);
 
-      const [labRes, clinicRes, workRes] = await Promise.all([
+      const [labRes, clinicRes, workRes, patientRes] = await Promise.all([
         getAllLabs(),
         getAllClinics(),
         getAllWork(),
+        getAllPatients(),
       ]);
 
       setLabs(labRes.data);
       setClinics(clinicRes.data);
       setWork(workRes.data);
+      setPatients(patientRes.data);
     } catch (error) {
       console.log(error);
     } finally {
@@ -126,7 +131,7 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
         labId: "",
         price: "",
         contact: "",
-        patientName: "",
+        patientId: "",
         clinicId: "",
         givenDate: new Date(),
         receivedDate: new Date(),
@@ -286,15 +291,20 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
                   <FormLabel fontSize="13px" fontWeight="600">
                     Patient Name
                   </FormLabel>
-
-                  <Input
-                    name="patientName"
-                    value={formData.patientName}
+                  <Select
+                    name="patientId"
+                    value={formData.patientId}
                     onChange={handleChange}
-                    placeholder="Patient Name"
+                    placeholder="Select Patient Name"
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
-                  />
+                  >
+                    {patients.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.fullName}
+                      </option>
+                    ))}
+                  </Select>
                 </FormControl>
               </GridItem>
 
@@ -311,7 +321,8 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
                     value={formData.clinicId}
                     onChange={handleChange}
                     placeholder="Clinic Name"
-                    borderColor="gray.300"
+                    borderColor="gray.300 
+                    "
                     focusBorderColor="blue.400"
                   >
                     {clinics.map((clinic) => (

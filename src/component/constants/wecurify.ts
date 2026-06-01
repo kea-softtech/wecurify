@@ -23,7 +23,7 @@ export interface LaboratoryWork {
   labId: string;
   price: string;
   contact: string;
-  patientName: string; // later replace with patient Id by creating relation
+  patientId: string; // later replace with patient Id by creating relation
   clinicId: string;
   givenDate: Date;
   receivedDate: Date;
@@ -70,3 +70,51 @@ export type ClinicPayload = {
     fileName?: string;
   }[];
 };
+export const genderOptions = [
+  { id: 0, name: "Male" },
+  { id: 1, name: "Female" },
+  { id: 2, name: "Other" },
+];
+export interface PatientPayload {
+  id?: string;
+  fullName?: string;
+  mobile: string;
+  mpin?: string;
+  birthdate?: Date | null;
+  age?: number | null;
+  gender?: string;
+  bloodGroup?: string;
+  email?: string;
+  emergencyContact?: string;
+  weight?: number | null;
+  height?: number | null;
+  address?: string;
+}
+
+export const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+export interface ClinicGeneralInfo {
+  id: string;
+  clinicName: string | null;
+  address: string | null;
+  clinicNumber: string | null;
+  accountNumber: string | null;
+  IFSCcode: string | null;
+  document?: {
+    entityType: "CLINIC";
+    docType: string;
+    fileId: string;
+    fileUrl: string;
+    fileName?: string;
+  }[];
+}
+
+export interface ClinicServicesIB {
+  id: string;
+  clinicId: string;
+  serviceId: string;
+  service: {
+    id: string;
+    name: string;
+  };
+}

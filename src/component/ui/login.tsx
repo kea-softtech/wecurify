@@ -144,19 +144,11 @@ export default function LoginPage() {
 
           {/* Links */}
           <Flex justify="space-between" w="full" fontSize="sm">
-            <ChakraLink
-              as={NextLink}
-              href="/doctor/auth/creatempin"
-              color="#1a3c8b"
-            >
+            <ChakraLink as={NextLink} href="/auth/creatempin" color="#1a3c8b">
               Create Account
             </ChakraLink>
 
-            <ChakraLink
-              as={NextLink}
-              href="/doctor/auth/forgotmpin"
-              color="#1a3c8b"
-            >
+            <ChakraLink as={NextLink} href="/auth/forgotmpin" color="#1a3c8b">
               Forgot MPIN
             </ChakraLink>
           </Flex>

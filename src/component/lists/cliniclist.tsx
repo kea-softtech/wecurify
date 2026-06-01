@@ -54,7 +54,6 @@ const ClinicList = () => {
     try {
       setLoading(true);
       const res = await getAllClinics();
-
       setData(res.data);
       setLoading(false);
     } catch (error) {
@@ -70,6 +69,10 @@ const ClinicList = () => {
 
   const handleEdit = (clinic: ClinicData) => {
     router.push(`/doctor/clinic/${clinic.id}/edit`);
+  };
+
+  const handleAdd = () => {
+    router.push(`/doctor/clinic/add`);
   };
   const columns = [
     {
@@ -97,6 +100,7 @@ const ClinicList = () => {
         onView={handleView}
         onEdit={handleEdit}
         loading={loading}
+        addButton={{ label: "Add Clinic", onClick: handleAdd }}
       />
 
       <ClinicScheduleDrawer

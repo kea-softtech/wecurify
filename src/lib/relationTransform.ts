@@ -1,5 +1,5 @@
 import { prisma } from "@/src/lib/dbconnection";
-import { ClinicPayload } from "../app/api/clinicapi";
+// import { ClinicPayload } from "../app/api/clinicapi";
 export function transformRelations(model: string, body: any) {
   const data = { ...body };
 
@@ -151,37 +151,43 @@ export async function createClinic(body: any) {
   return updatedClinic;
 }
 
-export async function updateClinic(payload: ClinicPayload) {
-  return prisma.$transaction(async (tx) => {
-    await tx.clinic.update({
-      where: {
-        id: payload.id,
-      },
-
-      data: {
-        clinicName: payload.clinicName,
-        address: payload.address,
-        clinicNumber: payload.clinicNumber,
-        accountNumber: payload.accountNumber,
-        IFSCcode: payload.IFSCcode,
-      },
-    });
-
-    await tx.clinicService.deleteMany({
-      where: {
-        clinicId: payload.id,
-      },
-    });
-
-    if (payload.services.length > 0) {
-      await tx.clinicService.createMany({
-        data: payload.services.map((serviceId) => ({
-          clinicId: payload.id!,
-          serviceId,
-        })),
-      });
-    }
-
-    return true;
+export const updateClinicServices = async (
+  clinicId: string,
+  serviceIds: string[],
+) => {
+  const existing = await prisma.clinicService.findMany({
+    where: { clinicId },
+    select: {
+      serviceId: true,
+    },
   });
-}
+
+  const existingIds = existing.map((x) => x.serviceId);
+
+  const toAdd = serviceIds.filter((id) => !existingIds.includes(id));
+
+  const toRemove = existingIds.filter((id) => !serviceIds.includes(id));
+
+  await prisma.$transaction([
+    prisma.clinicService.deleteMany({
+      where: {
+        clinicId,
+        serviceId: {
+          in: toRemove,
+        },
+      },
+    }),
+
+    prisma.clinicService.createMany({
+      data: toAdd.map((serviceId) => ({
+        clinicId,
+        serviceId,
+      })),
+      skipDuplicates: true,
+    }),
+  ]);
+
+  return {
+    success: true,
+  };
+};

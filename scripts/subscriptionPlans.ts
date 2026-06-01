@@ -11,10 +11,10 @@ async function run() {
     const raw = fs.readFileSync(filePath, "utf-8");
     const data = JSON.parse(raw);
 
-    console.log(`📦 Total subscription plans: ${data.length}`);
+    console.log(`Total subscription plans: ${data.length}`);
 
     const transformed = data.map((doc: any) => ({
-      id: cuid(), // Prisma will generate if you prefer
+      id: cuid(),
       name: doc.name,
       amount: Number(doc.amount),
       frequency: doc.frequency ? Number(doc.frequency) : null,

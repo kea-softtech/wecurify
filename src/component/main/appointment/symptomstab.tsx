@@ -23,25 +23,21 @@ const Symptoms = () => {
     "Toe Pain",
   ]);
 
-  // Add custom input field
   const handleAddField = () => {
     setCustomInputs([...customInputs, ""]);
   };
 
-  // Update custom input
   const handleInputChange = (value: string, index: number) => {
     const updated = [...customInputs];
     updated[index] = value;
     setCustomInputs(updated);
   };
 
-  // Remove custom input
   const handleRemoveField = (index: number) => {
     const updated = customInputs.filter((_, i) => i !== index);
     setCustomInputs(updated);
   };
 
-  // Save symptoms
   const handleSave = () => {
     const newSymptoms = [
       ...(selected ? [selected] : []),

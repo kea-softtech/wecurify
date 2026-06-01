@@ -1,59 +1,37 @@
 "use client";
 
-import ClinicForm from "@/src/component/forms/addClinicform";
-import { DayOfWeek, getClinicById } from "@/src/app/api/clinicapi";
-import { Spinner, Center } from "@chakra-ui/react";
-import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { getClinicById, updateClinicServices } from "@/src/app/api/clinicapi";
 import { fetchAllServices } from "@/src/app/api/servicesapi";
-type ClinicData = {
-  id: string;
-  clinicName: string;
-  address?: string;
-  clinicNumber?: string;
-  accountNumber?: string;
-  IFSCcode?: string;
+import { ClinicServicesIB } from "@/src/component/constants/wecurify";
+import ClinicSchedule from "@/src/component/main/clinic/clinicschedule";
+import ClinicServices from "@/src/component/main/clinic/clinicservice";
+import ClinicInfo from "@/src/component/main/clinic/generalinfo";
+import ClinicEditor, { ClinicResponse } from "@/src/component/main/clinicedit";
+import { Box, Grid, useToast, VStack } from "@chakra-ui/react";
+import { ClinicService, Service } from "@prisma/client";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
-  services: string[];
-
-  schedules: {
-    dayOfWeek: DayOfWeek;
-
-    shifts: {
-      shiftName: string;
-      startTime: string;
-      endTime: string;
-      slotDuration: number;
-    }[];
-  }[];
-};
 const EditClinicPage = () => {
-  const params = useParams();
-
-  const clinicId = params.clinicId as string;
-
-  const [clinic, setClinic] = useState<ClinicData | null>(null);
-
-  const [services, setServices] = useState<any[]>([]);
-
+  const [clinic, setClinic] = useState<ClinicResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [service, setServices] = useState<Service[]>([]);
+  console.log(service);
+  const params = useParams();
+  const toast = useToast();
+  const clinicId = params.clinicId as string;
 
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [data, servicesData] = await Promise.all([
+        const [data, services] = await Promise.all([
           getClinicById(clinicId),
           fetchAllServices(),
         ]);
 
-        console.log("--------", data);
-        setClinic({
-          ...data.data,
+        setClinic(data.data);
 
-          services: data.data.services.map((item: any) => item.serviceId),
-        });
-
-        setServices(servicesData?.data);
+        setServices(services.data);
       } catch (error) {
         console.error(error);
       } finally {
@@ -61,24 +39,51 @@ const EditClinicPage = () => {
       }
     };
 
-    if (clinicId) {
-      loadData();
-    }
+    if (clinicId) loadData();
   }, [clinicId]);
 
-  if (loading) {
-    return (
-      <Center h="400px">
-        <Spinner size="lg" />
-      </Center>
-    );
-  }
+  const handleUpdateServices = async (serviceIds: string[]) => {
+    try {
+      await updateClinicServices(clinicId, serviceIds);
 
-  if (!clinic) {
-    return <div>Clinic not found</div>;
-  }
+      toast({
+        title: "Services updated successfully",
+        status: "success",
+      });
+    } catch (error) {
+      console.error(error);
 
-  return <ClinicForm services={services} initialData={clinic} mode="edit" />;
+      toast({
+        title: "Failed to update services",
+        status: "error",
+      });
+    }
+  };
+
+  return (
+    <>
+      <Box overflow={"auto"} maxH={"100vh"}>
+        <Grid gap={6} p={6} bg="gray.50" minH="100vh">
+          {/* TOP ROW */}
+          <Grid
+            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
+            gap={6}
+            alignItems="stretch"
+          >
+            <ClinicInfo clinic={clinic} />
+
+            <ClinicServices
+              clinic={clinic}
+              services={service}
+              onUpdate={handleUpdateServices}
+            />
+          </Grid>
+
+          {/* BOTTOM ROW */}
+          <ClinicSchedule clinic={clinic} />
+        </Grid>
+      </Box>
+    </>
+  );
 };
-
 export default EditClinicPage;

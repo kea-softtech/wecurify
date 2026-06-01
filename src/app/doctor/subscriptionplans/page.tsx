@@ -38,12 +38,11 @@ export default function Subscription() {
 
   const [subscriptions, setSubscriptions] = useState<any[]>([]);
 
-  // GET SUBSCRIPTION API
-
   useEffect(() => {
     const getSubscriptionPlans = async () => {
       try {
         const response = await getSubscriptions();
+        console.log("45---------", response);
 
         const data = response.data || response;
 
@@ -128,14 +127,14 @@ export default function Subscription() {
                     </Text>
                   </Flex>
 
-                  <List spacing={4} mb={8}>
+                  {/* <List spacing={4} mb={8}>
                     {item.features?.map((feature: string, index: number) => (
                       <ListItem key={index}>
                         <ListIcon as={CheckCircleIcon} color="green.500" />
                         {feature}
                       </ListItem>
                     ))}
-                  </List>
+                  </List> */}
 
                   {/* Button pinned at bottom */}
                   <Button

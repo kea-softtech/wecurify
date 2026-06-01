@@ -200,7 +200,15 @@ export default function ClinicForm({
   };
 
   return (
-    <Box maxW="1200px" mx="auto" p={6}>
+    <Box
+      maxW="auto"
+      maxH="auto"
+      mx="auto"
+      p={6}
+      bg={"white"}
+      borderRadius={"md"}
+      m={4}
+    >
       <Heading size="lg" mb={6}>
         {mode === "edit" ? "Edit Clinic" : "Add Clinic"}
       </Heading>

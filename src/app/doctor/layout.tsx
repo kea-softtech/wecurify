@@ -5,7 +5,7 @@ import { FiCalendar, FiHome, FiClipboard, FiActivity } from "react-icons/fi";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
-
+import { GoHistory } from "react-icons/go";
 const menuItems = [
   {
     name: "Dashboard",
@@ -18,6 +18,11 @@ const menuItems = [
     path: "/doctor/appointments",
   },
   {
+    name: "Appointments History",
+    icon: GoHistory,
+    path: "",
+  },
+  {
     name: "Clinic",
     icon: FiClipboard,
     path: "/doctor/clinic",
@@ -27,6 +32,16 @@ const menuItems = [
     icon: FiActivity,
     path: "/doctor/lab-work",
   },
+  // {
+  //   name: "Calendar",
+  //   icon: FiActivity,
+  //   path: "/doctor/lab-work",
+  // },
+  // {
+  //   name: "Subscription",
+  //   icon: FiActivity,
+  //   path: "/doctor/lab-work",
+  // },
 ];
 
 export default function DoctorLayout({

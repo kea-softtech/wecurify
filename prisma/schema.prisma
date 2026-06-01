@@ -149,7 +149,27 @@ model doctors {
   personalEmail String?
   photo         String?
 }
+model Patient {
+  id               String      @id @default(cuid())
+  fullName         String?
+  mobile           String   @unique
+  mpin             String
+  address          String?
+  birthdate        DateTime? @db.Date
+  age              Int?
+  bloodGroup       String?
+  email            String?
+  emergencyContact String?
+  gender           String?
+  weight           Float?
+  height           Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
+  labwork LaboratoryWork[]
+
+  @@map("patients")
+}
 model subscriptionplans {
   id        String   @id
   name      String
@@ -162,21 +182,6 @@ model subscriptionplans {
 }
 
 
-model documents {
-  id         String               @id
-  entityType documents_entityType
-  clinicId   String?
-  docType    String
-  fileUrl    String
-  fileId     String               @unique
-  fileName   String?
-  createdAt  DateTime             @default(now())
-  updatedAt  DateTime
-  clinics    Clinic?              @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-
-  @@index([clinicId], map: "documents_clinicId_fkey")
-  @@index([entityType])
-}
 
 enum clinic_schedules_dayOfWeek {
   MONDAY
@@ -197,7 +202,6 @@ enum Role {
   ADMIN
   DOCTOR
   ASSISTANT
-  updatedAt DateTime
 }
 
 model Document {
@@ -247,7 +251,8 @@ model LaboratoryWork{
   lab Laboratory @relation(fields:[labId], references:[id],onDelete:Cascade)
   price Decimal  @db.Decimal(10, 2)
   contact String
-  patientName String
+  patientId String
+  patient Patient @relation(fields:[patientId], references:[id],onDelete:Cascade)
   clinicId  String
   clinic Clinic @relation(fields:[clinicId], references:[id],onDelete:Cascade)
   givenDate DateTime
