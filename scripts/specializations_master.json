@@ -1,0 +1,251 @@
+[{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984147"
+  },
+  "specialization": "Cardiology - Interventional"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984155"
+  },
+  "specialization": "In-Vitro Fertilisation (IVF)"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415a"
+  },
+  "specialization": "Medical Oncology & Clinical Hematology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416b"
+  },
+  "specialization": "Pulmonology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984150"
+  },
+  "specialization": "Emergency Medicine"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984145"
+  },
+  "specialization": "Anaesthesia"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984173"
+  },
+  "specialization": "Vascular and endovascular surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414d"
+  },
+  "specialization": "Critical Care Medicine"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984151"
+  },
+  "specialization": "Endocrinology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416e"
+  },
+  "specialization": "Rheumatology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415e"
+  },
+  "specialization": "Nephrology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415f"
+  },
+  "specialization": "Neuro Modulation"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984149"
+  },
+  "specialization": "Cardiothoracic And Vascular Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984162"
+  },
+  "specialization": "Neurosurgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984164"
+  },
+  "specialization": "Ophthalmology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984154"
+  },
+  "specialization": "Internal Medicine"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984161"
+  },
+  "specialization": "Neurology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984169"
+  },
+  "specialization": "Plastic Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984148"
+  },
+  "specialization": "Cardiology - Non Interventional"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984163"
+  },
+  "specialization": "Obstetrics And Gynecology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984171"
+  },
+  "specialization": "Surgical Oncology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984159"
+  },
+  "specialization": "Medical Gastroenterology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415d"
+  },
+  "specialization": "Neonatology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414b"
+  },
+  "specialization": "Clinical Haematology And BMT"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984160"
+  },
+  "specialization": "Nutrition & Dietetics"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416c"
+  },
+  "specialization": "Renal Transplant"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984166"
+  },
+  "specialization": "Pain Management"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984167"
+  },
+  "specialization": "Pediatric Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984168"
+  },
+  "specialization": "Physiotherapy"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984144"
+  },
+  "specialization": "Aerospace Medicine"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414c"
+  },
+  "specialization": "Corneal Transplant"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414f"
+  },
+  "specialization": "Ear Nose Throat Head And Neck Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984156"
+  },
+  "specialization": "Laboratory Medicine"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416a"
+  },
+  "specialization": "Psychiatry"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984153"
+  },
+  "specialization": "Infectious Diseases"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984146"
+  },
+  "specialization": "Bariatric Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984157"
+  },
+  "specialization": "Liver Transplant & Hepatic Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416f"
+  },
+  "specialization": "Robotic Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984165"
+  },
+  "specialization": "Orthopedics & Joint Replacement"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414e"
+  },
+  "specialization": "Dermatology And Cosmetology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984152"
+  },
+  "specialization": "General Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415c"
+  },
+  "specialization": "Minimally Invasive Gynecology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998416d"
+  },
+  "specialization": "Reproductive Medicine & IVF"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984172"
+  },
+  "specialization": "Urology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998414a"
+  },
+  "specialization": "Centre For Spinal Diseases"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984158"
+  },
+  "specialization": "Maxillofacial Surgery"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d998415b"
+  },
+  "specialization": "Medical Oncology"
+},{
+  "_id": {
+    "$oid": "6105112de93bd4c0d9984170"
+  },
+  "specialization": "Surgical Gastroenterology"
+},{
+  "_id": {
+    "$oid": "63ad3a3281b7f32d1c5fe91d"
+  },
+  "specialization": "Ayurved Chikitsa & Keraliyan Panchkarma"
+},{
+  "_id": {
+    "$oid": "6651cb21050b645a3c236f64"
+  },
+  "specialization": "Dentist"
+}]

@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -14,7 +13,12 @@ model DoctorDegree {
 
   @@map("doctor_degrees")
 }
-
+model Specialization {
+  id             String   @id @default(cuid())
+  specialization String   @unique @db.VarChar(255)
+  createdAt      DateTime @default(now())              
+  @@map("specialization")
+}
 model LabTest {
   id              String    @id @default(cuid())
   lab_test_id     Int?
@@ -74,7 +78,7 @@ model Clinic {
   accountNumber String?
   IFSCcode      String?
   createdAt     DateTime        @default(now())
-
+  document Document[]
   services      ClinicService[]
     schedules     ClinicSchedule[]
   @@map("clinics")
@@ -135,12 +139,12 @@ model ClinicSlots {
   endTime   DateTime
   isBooked  Boolean  @default(false)
 
-    shiftId       String
+  shiftId       String
   shift         ClinicShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
 
  createdAt     DateTime @default(now())
   @@unique([shiftId, startTime])
-  @@map("clinic_slots")     
+  @@map("clinic_slots")    
 }
 enum DayOfWeek {
   MONDAY
@@ -152,28 +156,34 @@ enum DayOfWeek {
   SUNDAY
 }
 model doctors {
-  id        String   @id @default(cuid())
-  mobile    String   @unique
-  mpin      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id              String   @id @default(cuid())
+  mobile          String   @unique
+  mpin            String
+  createdAt       DateTime @default(now())
+  DoctorEducation []
+  name            String?
+  gender          String?
+  personalEmail   String?
+  address         String?
+  bio             String?
+  namespace       String?
+  photo           String?
+
+  updatedAt        DateTime @updatedAt
   role      Role     @default(DOCTOR)
 }
 
-model clinic_slots {
-  id            String        @id
-  startTime     DateTime
-  endTime       DateTime
-  isBooked      Boolean       @default(false)
-  createdAt     DateTime      @default(now())
-  shiftId       String
-  clinic_shifts clinic_shifts @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+model DoctorEducation {
+  id             String   @id @default(cuid())
+  doctorId       String
+  degree         String
+  specialization String?
+  college        String?
+  completionYear Int?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
-  @@unique([shiftId, startTime])
-}
-
-model subscriptionplans {
-  id        String   @id @default(cuid())
+  doctor          doctors @relation(fields: [doctorId], references: [id])
 }
 
 model subscriptionplans {
@@ -184,62 +194,26 @@ model subscriptionplans {
   status    Boolean  @default(false)
   features  String?  @db.LongText
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime
 }
 
-model clinic_schedules {
-  id            String                     @id
-  clinicId      String
-  dayOfWeek     clinic_schedules_dayOfWeek
-  createdAt     DateTime                   @default(now())
-  clinics       Clinic                     @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  clinic_shifts clinic_shifts[]
+model Document {
+  id              String         @id @default(cuid())
+  entityType      EntityType
+  clinicId      String?
+  docType         String
+  fileUrl         String
+  fileId          String         @unique
+  fileName        String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  clinic         Clinic?       @relation(fields: [clinicId], references: [id], onDelete: Cascade)
 
-  @@unique([clinicId, dayOfWeek])
-}
-
-model clinic_shifts {
-  id               String           @id
-  scheduleId       String
-  shiftName        String?
-  startTime        String
-  endTime          String
-  slotDuration     Int
-  isActive         Boolean          @default(true)
-  createdAt        DateTime         @default(now())
-  clinic_schedules clinic_schedules @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
-  clinic_slots     clinic_slots[]
-
-  @@index([scheduleId], map: "clinic_shifts_scheduleId_fkey")
-}
-
-model documents {
-  id         String               @id
-  entityType documents_entityType
-  clinicId   String?
-  docType    String
-  fileUrl    String
-  fileId     String               @unique
-  fileName   String?
-  createdAt  DateTime             @default(now())
-  updatedAt  DateTime
-  clinics    Clinic?              @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-
-  @@index([clinicId], map: "documents_clinicId_fkey")
   @@index([entityType])
+  @@index([clinicId], map: "documents_clinicId_fkey")
+  @@map("documents")
 }
-
-enum clinic_schedules_dayOfWeek {
-  MONDAY
-  TUESDAY
-  WEDNESDAY
-  THURSDAY
-  FRIDAY
-  SATURDAY
-  SUNDAY
-}
-
-enum documents_entityType {
+enum EntityType {
   CLINIC
 }
 
@@ -248,5 +222,4 @@ enum Role {
   ADMIN
   DOCTOR
   ASSISTANT
-  updatedAt DateTime
 }

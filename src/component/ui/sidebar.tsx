@@ -1,18 +1,18 @@
 "use client";
 
-import { VStack, Box, Text } from "@chakra-ui/react";
+import { VStack, Box, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 
 const links = [
-  "Dashboard",
-  "appointments",
-  "Appointments History",
-  "Lab Work",
-  "Calendar",
-  "Subscription",
-  "Add Doctors",
-  "Assistant",
-  "Medicine List",
+  { label: "Dashboard", path: "/dashboard" },
+  { label: "Appointments", path: "/appointments" },
+  { label: "Appointments History", path: "/appointments/history" },
+  { label: "Lab Work", path: "/lab-work" },
+  { label: "Calendar", path: "/calendar" },
+  { label: "Subscription", path: "/subscription" },
+  { label: "Add Doctors", path: "/doctors/add" },
+  { label: "Assistant", path: "/assistant" },
+  { label: "Medicine List", path: "/medicine" },
 ];
 
 export default function Sidebar() {
@@ -20,15 +20,16 @@ export default function Sidebar() {
     <Box bg="white" w="250px" minH="100vh" shadow="md" p={4}>
       <VStack align="stretch" spacing={4}>
         {links.map((link) => (
-          <Text
+          <Link
             as={NextLink}
-            href={`/dashboard/${link.toLowerCase().replace(/ /g, "-")}`}
-            key={link}
+            href={link.path}
+            key={link.label}
             color="app.primary"
             fontWeight="semibold"
+            _hover={{ textDecoration: "none", color: "blue.500" }}
           >
-            {link}
-          </Text>
+            {link.label}
+          </Link>
         ))}
       </VStack>
     </Box>
