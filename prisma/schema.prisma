@@ -71,55 +71,48 @@ model Service {
 }
 
 model Clinic {
-  id            String          @id @default(cuid())
+  id            String           @id @default(cuid())
   clinicName    String
   address       String?
   clinicNumber  String?
   accountNumber String?
   IFSCcode      String?
-  createdAt     DateTime        @default(now())
-  document Document[]
+  createdAt     DateTime         @default(now())
+  schedules     ClinicSchedule[]
   services      ClinicService[]
-    schedules     ClinicSchedule[]
+  document      Document[]
+  labwork LaboratoryWork[]
   @@map("clinics")
 }
 
 model ClinicSchedule {
-  id          String      @id @default(cuid())
-
-  clinicId    String
-  clinic      Clinic      @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-
-  dayOfWeek   DayOfWeek
-
-  shifts      ClinicShift[]
-
-  createdAt   DateTime @default(now())
+  id        String        @id @default(cuid())
+  clinicId  String
+  dayOfWeek DayOfWeek
+  createdAt DateTime      @default(now())
+  clinic    Clinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  shifts    ClinicShift[]
 
   @@unique([clinicId, dayOfWeek])
-
   @@map("clinic_schedules")
 }
 
 model ClinicShift {
-  id            String   @id @default(cuid())
+  id           String         @id @default(cuid())
+  scheduleId   String
+  shiftName    String?
+  startTime    String
+  endTime      String
+  slotDuration Int
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  schedule     ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  slots        ClinicSlots[]
 
-  scheduleId    String
-  schedule      ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
-
-  shiftName     String?
-
-  startTime     String
-  endTime       String
-
-  slotDuration  Int
-  slots         ClinicSlots[]
-  isActive      Boolean @default(true)
-
-  createdAt     DateTime @default(now())
-
+  @@index([scheduleId], map: "clinic_shifts_scheduleId_fkey")
   @@map("clinic_shifts")
 }
+
 model ClinicService {
   id        String  @id @default(cuid())
   clinicId  String
@@ -133,11 +126,13 @@ model ClinicService {
 }
 
 model ClinicSlots {
-  id        String   @id @default(cuid())
-
+  id        String      @id @default(cuid())
   startTime DateTime
   endTime   DateTime
-  isBooked  Boolean  @default(false)
+  isBooked  Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  shiftId   String
+  shift     ClinicShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
 
   shiftId       String
   shift         ClinicShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
@@ -145,15 +140,6 @@ model ClinicSlots {
  createdAt     DateTime @default(now())
   @@unique([shiftId, startTime])
   @@map("clinic_slots")    
-}
-enum DayOfWeek {
-  MONDAY
-  TUESDAY
-  WEDNESDAY
-  THURSDAY
-  FRIDAY
-  SATURDAY
-  SUNDAY
 }
 model doctors {
   id              String   @id @default(cuid())
@@ -184,8 +170,31 @@ model DoctorEducation {
   updatedAt      DateTime @updatedAt
 
   doctor          doctors @relation(fields: [doctorId], references: [id])
+  @@unique([shiftId, startTime])
+  @@map("clinic_slots")
 }
 
+model Patient {
+  id               String      @id @default(cuid())
+  fullName         String?
+  mobile           String   @unique
+  mpin             String
+  address          String?
+  birthdate        DateTime? @db.Date
+  age              Int?
+  bloodGroup       String?
+  email            String?
+  emergencyContact String?
+  gender           String?
+  weight           Float?
+  height           Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  labwork LaboratoryWork[]
+
+  @@map("patients")
+}
 model subscriptionplans {
   id        String   @id
   name      String
@@ -208,13 +217,7 @@ model Document {
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
   clinic         Clinic?       @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-
-  @@index([entityType])
-  @@index([clinicId], map: "documents_clinicId_fkey")
-  @@map("documents")
-}
-enum EntityType {
-  CLINIC
+  updatedAt DateTime @updatedAt
 }
 
 enum Role {
@@ -222,4 +225,76 @@ enum Role {
   ADMIN
   DOCTOR
   ASSISTANT
+}
+
+model Document {
+  id         String     @id @default(cuid())
+  entityType EntityType
+  clinicId   String?
+  docType    String
+  fileUrl    String
+  fileId     String     @unique
+  fileName   String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  clinic     Clinic?    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  @@index([entityType])
+  @@index([clinicId], map: "documents_clinicId_fkey")
+  @@map("documents")
+}
+
+model specialization {
+  id             String   @id
+  specialization String   @unique @db.VarChar(255)
+  createdAt      DateTime @default(now())
+}
+model Work{
+  id  String @id @default(cuid())
+  workType String
+  workPrice Decimal?  @db.Decimal(10, 2) 
+  labwork LaboratoryWork[]
+  @@map("work")
+}
+
+model Laboratory{
+  id String @id @default(cuid())
+  labName String
+  labContact String 
+  labwork LaboratoryWork[]
+  @@map("laboratory")
+}
+
+model LaboratoryWork{
+  id String @id @default(cuid())
+  workName String
+  workId  String
+  work Work @relation(fields:[workId], references:[id],onDelete:Cascade)
+  labId  String
+  lab Laboratory @relation(fields:[labId], references:[id],onDelete:Cascade)
+  price Decimal  @db.Decimal(10, 2)
+  contact String
+  patientId String
+  patient Patient @relation(fields:[patientId], references:[id],onDelete:Cascade)
+  clinicId  String
+  clinic Clinic @relation(fields:[clinicId], references:[id],onDelete:Cascade)
+  givenDate DateTime
+  receivedDate DateTime
+  comment String?
+
+  @@index([workId,labId,clinicId])
+  @@map("laboratory_work")
+}
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum EntityType {
+  CLINIC
 }

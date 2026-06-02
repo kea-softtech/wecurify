@@ -19,11 +19,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ChakraProvider theme={theme}>
-          <Box minH="100vh" bg="gray.50">
-            <Navbar />
-            {children}
-            <Footer />
-          </Box>
+          <Navbar />
+          {children}
+          <Footer />
         </ChakraProvider>
       </body>
     </html>

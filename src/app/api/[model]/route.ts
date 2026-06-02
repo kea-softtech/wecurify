@@ -1,12 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
-import { createClinic, transformRelations } from "@/src/lib/relationTransform";
+import {
+  createClinic,
+  transformRelations,
+  updateClinicServices,
+} from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
 
 const allowedModels = [
   "doctors",
+  "ClinicService",
   "hospitals",
   "patients",
   "appointments",
@@ -17,6 +22,11 @@ const allowedModels = [
   "Specialization",
   "Service",
   "Clinic",
+  "Document",
+  "Work",
+  "Laboratory",
+  "LaboratoryWork",
+  "Patient",
 ];
 
 function validateModel(model: string) {
@@ -80,14 +90,29 @@ export async function GET(
         },
 
         schedules: {
+          orderBy: {
+            createdAt: "asc",
+          },
+
           include: {
             shifts: {
+              orderBy: {
+                createdAt: "asc",
+              },
+
               include: {
-                slots: true,
+                slots: {
+                  orderBy: {
+                    startTime: "asc",
+                  },
+                },
               },
             },
           },
         },
+
+        document: true,
+        labwork: true,
       },
     };
 
@@ -168,6 +193,23 @@ export async function PUT(
     console.log("DATA RECEIVED:", data);
     const updatedData = data;
 
+    if (model === "ClinicService") {
+      const clinicId = data?.clinicId ?? where?.id ?? where?.clinicId;
+      const serviceIds = Array.isArray(data)
+        ? data
+        : (data?.serviceIds ?? data?.services);
+
+      if (!clinicId || !Array.isArray(serviceIds)) {
+        return NextResponse.json(
+          { message: "Invalid ClinicService payload" },
+          { status: 400 },
+        );
+      }
+
+      const updatedClinic = await updateClinicServices(clinicId, serviceIds);
+
+      return NextResponse.json(updatedClinic);
+    }
     const updated = many
       ? await crud.updateMany(validmodel as any, where, updatedData)
       : await crud.update(validmodel as any, where, updatedData);

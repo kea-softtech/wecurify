@@ -8,6 +8,7 @@ import { getAllClinics } from "@/src/app/api/clinicapi";
 
 import DataTable from "../ui/table";
 import ClinicScheduleDrawer from "../ui/slotModal";
+import { useRouter } from "next/navigation";
 
 export interface Slot {
   id: string;
@@ -42,7 +43,7 @@ const ClinicList = () => {
   const [data, setData] = useState<ClinicData[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedClinic, setSelectedClinic] = useState<ClinicData | null>(null);
-
+  const router = useRouter();
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   useEffect(() => {
@@ -53,7 +54,6 @@ const ClinicList = () => {
     try {
       setLoading(true);
       const res = await getAllClinics();
-
       setData(res.data);
       setLoading(false);
     } catch (error) {
@@ -67,6 +67,13 @@ const ClinicList = () => {
     onOpen();
   };
 
+  const handleEdit = (clinic: ClinicData) => {
+    router.push(`/doctor/clinic/${clinic.id}/edit`);
+  };
+
+  const handleAdd = () => {
+    router.push(`/doctor/clinic/add`);
+  };
   const columns = [
     {
       key: "clinicName",
@@ -91,7 +98,9 @@ const ClinicList = () => {
         data={data}
         title="Clinic Lists"
         onView={handleView}
+        onEdit={handleEdit}
         loading={loading}
+        addButton={{ label: "Add Clinic", onClick: handleAdd }}
       />
 
       <ClinicScheduleDrawer
