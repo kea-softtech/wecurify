@@ -1,6 +1,6 @@
 "use client";
 
-import { Flex, GridItem, Link, Text } from "@chakra-ui/react";
+import { Flex, GridItem, Link } from "@chakra-ui/react";
 import NextImage from "next/image";
 
 export default function Navbar() {

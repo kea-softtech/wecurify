@@ -54,11 +54,24 @@ export const loginDoctor = async (data: { mobile: string; mpin: string }) => {
 export const getDoctor = async (id: string) => {
   return apiRequest("doctors", "GET", { id });
 };
+export const getDegree = async () => {
+  return apiRequest("DoctorDegree?page=1&limit=100", "GET");
+};
+export const getSpecialization = async () => {
+  return apiRequest("Specialization?page=1&limit=100", "GET");
+};
 
 // Insert personal info for existing doctor (by id)
-export const insertDoctor = async (id: string, data: DoctorData) => {
-  return apiRequest("doctors", "PUT", {
-    where: { id },
+// export const insertDoctor = async (id: string, data: DoctorData) => {
+//   return apiRequest("doctors", "PUT", {
+//     where: { id },
+//     data,
+//   });
+// };
+
+export const insertDoctor = async (id: string | null, data: DoctorData) => {
+  return apiRequest("doctors", "Post", {
+    where: { id: id },
     data,
   });
 };
@@ -66,7 +79,7 @@ export const insertDoctor = async (id: string, data: DoctorData) => {
 // Update doctor (partial fields)
 export const updateDoctor = async (id: string, data: Partial<DoctorData>) => {
   return apiRequest("doctors", "PUT", {
-    where: { id },
+    where: { id: id },
     data,
   });
 };

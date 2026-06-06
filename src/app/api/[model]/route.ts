@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
 import {
@@ -20,6 +21,7 @@ const allowedModels = [
   "documents",
   "appointment",
   "DoctorDegree",
+  "Specialization",
   "Service",
   "Clinic",
   "Document",
@@ -142,7 +144,7 @@ export async function GET(
       }
     }
 
-    let orderBy: any = {};
+    const orderBy: any = {};
     const orderField = url.searchParams.get("orderbyField");
     const orderDir = url.searchParams.get("orderbyDirection");
 
@@ -154,17 +156,17 @@ export async function GET(
 
     const many = !where.id;
 
-    let pageParam = Number(url.searchParams.get("page") || 1);
-    let limitParam = Number(url.searchParams.get("limit"));
+    const pageParam = Number(url.searchParams.get("page") || 1);
+    const limitParam = Number(url.searchParams.get("limit"));
 
     const isPaginationRequested = pageParam || limitParam;
 
-    let page = Number(pageParam || 1);
-    let limit = Number(limitParam || 8);
+    const page = Number(pageParam || 1);
+    const limit = Number(limitParam || 8);
 
     const skip = isPaginationRequested ? (page - 1) * limit : undefined;
 
-    let result = many
+    const result = many
       ? await (prisma as any)[validmodel].findMany({
           where,
           include,
@@ -207,7 +209,7 @@ export async function PUT(
     const { where, data, many } = body;
 
     console.log("DATA RECEIVED:", data);
-    let updatedData = data;
+    const updatedData = data;
 
     if (model === "ClinicService") {
       const clinicId = data?.clinicId ?? where?.id ?? where?.clinicId;

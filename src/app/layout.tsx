@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { Box, ChakraProvider } from "@chakra-ui/react";
+import { ChakraProvider } from "@chakra-ui/react";
 import theme from "../theme/theme";
-import Navbar from "../component/ui/navbar";
 import Footer from "../component/ui/footer";
+import Header from "../component/ui/header";
 
 export const metadata: Metadata = {
   title: "wecurify",
@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ChakraProvider theme={theme}>
-          <Navbar />
+          <Header />
           {children}
           <Footer />
         </ChakraProvider>

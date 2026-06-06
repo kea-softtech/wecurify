@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import {
@@ -22,27 +23,28 @@ import {
 
 import { useEffect, useState } from "react";
 
-import { getDoctor, insertDoctor } from "../app/api/doctorapi";
+import {
+  getDoctor,
+  updateDoctor,
+  type DoctorData,
+} from "../app/api/doctorapi";
 
-interface DoctorData {
-  name: string;
-  gender: string;
-  personalEmail: string;
-  address: string;
-  bio?: string;
-  namespace?: string;
-  photo?: string;
-}
+// interface DoctorData {
+//   name: string;
+//   gender: string;
+//   personalEmail: string;
+//   address: string;
+//   bio?: string;
+//   namespace?: string;
+//   photo?: string;
+// }
 
 interface DoctorDetailsProps {
   doctorId: string;
   data?: () => void;
 }
 
-export default function DoctorDetails({
-  doctorId,
-  data,
-}: DoctorDetailsProps) {
+export default function DoctorDetails({ doctorId, data }: DoctorDetailsProps) {
   const toast = useToast();
 
   const isEditMode = !!doctorId;
@@ -59,6 +61,7 @@ export default function DoctorDetails({
     bio: "",
     namespace: "",
     photo: "",
+    role: "",
   });
 
   // FETCH EXISTING DOCTOR DATA
@@ -122,17 +125,51 @@ export default function DoctorDetails({
 
   // SUBMIT
 
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>,
-  ) => {
-    e.preventDefault();
+  // const handleSubmit = async (
+  //   e: React.FormEvent<HTMLFormElement>,
+  // ) => {
+  //   e.preventDefault();
 
+  //   if (!validate()) return;
+
+  //   try {
+  //     setLoading(true);
+
+  //     await insertDoctor(doctorId, updateData);
+
+  //     toast({
+  //       title: "Doctor info saved successfully",
+  //       status: "success",
+  //       duration: 3000,
+  //       isClosable: true,
+  //     });
+
+  //     // MOVE TO NEXT TAB
+  //     if (data) {
+  //       data();
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+
+  //     toast({
+  //       title: "Something went wrong",
+  //       status: "error",
+  //       duration: 3000,
+  //       isClosable: true,
+  //     });
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     if (!validate()) return;
 
     try {
       setLoading(true);
 
-      await insertDoctor(doctorId, updateData);
+      // doctorId comes from props
+      await updateDoctor(doctorId, updateData);
 
       toast({
         title: "Doctor info saved successfully",
@@ -141,13 +178,9 @@ export default function DoctorDetails({
         isClosable: true,
       });
 
-      // MOVE TO NEXT TAB
-      if (data) {
-        data();
-      }
+      if (data) data();
     } catch (error) {
       console.error(error);
-
       toast({
         title: "Something went wrong",
         status: "error",
@@ -158,7 +191,6 @@ export default function DoctorDetails({
       setLoading(false);
     }
   };
-
   return (
     <Box bg="gray.50" minH="100vh" py={10} px={4}>
       <Box
@@ -191,11 +223,7 @@ export default function DoctorDetails({
                 p={8}
                 borderRadius="2xl"
               >
-                <Avatar
-                  size="2xl"
-                  src={updateData.photo}
-                  mb={5}
-                />
+                <Avatar size="2xl" src={updateData.photo} mb={5} />
 
                 <Text fontWeight="semibold" mb={3}>
                   Upload Doctor Photo
@@ -223,9 +251,7 @@ export default function DoctorDetails({
                       </HStack>
                     </RadioGroup>
 
-                    <FormErrorMessage>
-                      {errors.gender}
-                    </FormErrorMessage>
+                    <FormErrorMessage>{errors.gender}</FormErrorMessage>
                   </FormControl>
                 </Box>
 
@@ -242,11 +268,7 @@ export default function DoctorDetails({
                       placeholder="namespace"
                     />
 
-                    <Text
-                      mt={2}
-                      fontSize="sm"
-                      color="gray.500"
-                    >
+                    <Text mt={2} fontSize="sm" color="gray.500">
                       .wecurify.com
                     </Text>
                   </FormControl>
@@ -270,9 +292,7 @@ export default function DoctorDetails({
                   size="lg"
                 />
 
-                <FormErrorMessage>
-                  {errors.name}
-                </FormErrorMessage>
+                <FormErrorMessage>{errors.name}</FormErrorMessage>
               </FormControl>
 
               {/* EMAIL */}
@@ -289,9 +309,7 @@ export default function DoctorDetails({
                   size="lg"
                 />
 
-                <FormErrorMessage>
-                  {errors.personalEmail}
-                </FormErrorMessage>
+                <FormErrorMessage>{errors.personalEmail}</FormErrorMessage>
               </FormControl>
 
               {/* ADDRESS */}
@@ -307,9 +325,7 @@ export default function DoctorDetails({
                   size="lg"
                 />
 
-                <FormErrorMessage>
-                  {errors.address}
-                </FormErrorMessage>
+                <FormErrorMessage>{errors.address}</FormErrorMessage>
               </FormControl>
 
               {/* BIO */}
@@ -338,11 +354,7 @@ export default function DoctorDetails({
                   Save Information
                 </Button>
 
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={data}
-                >
+                <Button variant="outline" size="lg" onClick={data}>
                   Next
                 </Button>
               </Flex>

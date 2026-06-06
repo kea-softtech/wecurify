@@ -1,27 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Flex,
-  Button,
   Tabs,
   TabList,
   TabPanels,
   Tab,
   TabPanel,
-  Heading,
+  Button,
 } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
 import DoctorDetails from "@/src/doctor/adddetails";
+import DoctorEducationScreen from "@/src/doctor/education";
+import DoctorExperienceScreen from "@/src/doctor/experience";
+import DoctorTreatmentScreen from "@/src/doctor/treatment";
+import AddMedicineScreen from "@/src/doctor/addmedicine";
+import Sidebar from "@/src/component/ui/sidebar";
+import MainNav from "@/src/component/ui/mainNav";
+import { ArrowLeftIcon } from "@chakra-ui/icons";
 
 export default function EditDoctor() {
   const params = useParams();
   const router = useRouter();
-  const doctorId = params?.doctorId as string;
-
+  console.log("Params in EditDoctor:", params.id);
+  const doctorId = params?.id as string;
+  console.log("Doctor ====>>:", doctorId);
   const [tabValue, setTabValue] = useState(0);
 
+  useEffect(() => {
+    console.log("Doctor---------------", doctorId);
+  }, []);
   const handleChange = (index: number) => {
     setTabValue(index);
   };
@@ -33,37 +43,42 @@ export default function EditDoctor() {
   const goToMedicine = () => setTabValue(5);
 
   return (
-    <Box minH="100vh" bg="gray.50">
-      {/* Top Navigation */}
-      <Flex
-        as="nav"
-        justify="space-between"
-        align="center"
-        bg="white"
-        px={6}
-        py={4}
-        boxShadow="sm"
-      >
-        <Button
-          variant="ghost"
-          onClick={() => router.push(`/profile/${doctorId}`)}
-          leftIcon={<i className="arrow_back backArrow" />}
-        >
-          Back
-        </Button>
+    <Flex minH="100vh" direction="column">
+      <MainNav
+        title="Doctor Information"
+        leftContent={
+          <Box
+            as="span"
+            cursor="pointer"
+            onClick={() => router.push(`/doctor/${doctorId}/dashboard`)}
+            _hover={{ color: "blue.500" }}
+          >
+            <ArrowLeftIcon boxSize={5} />
+          </Box>
+        }
+        rightContent={
+          <Button
+            colorScheme="app.primary"
+            size="sm"
+            border="1px solid white"
+            borderRadius="md"
+            px={6}
+            fontWeight="semibold"
+            _hover={{ bg: "blue.600" }}
+            onClick={() => router.push(`/doctor/${doctorId}/dashboard`)}
+          >
+            Done
+          </Button>
+        }
+      />
 
-        <Heading size="md">Doctor Information</Heading>
-
-        <Button
-          colorScheme="blue"
-          onClick={() => router.push(`/profile/${doctorId}`)}
-        >
-          Done
-        </Button>
-      </Flex>
-
-      <Flex>
+      <Flex flex="1">
         {/* Sidebar */}
+        <Box w="16%" bg="white" boxShadow="sm">
+          <Sidebar doctorId={doctorId} />
+        </Box>
+
+        {/* Main Content */}
         <Box w="84%" p={6}>
           <Tabs
             index={tabValue}
@@ -84,28 +99,32 @@ export default function EditDoctor() {
               <TabPanel>
                 <DoctorDetails data={goToEducation} doctorId={doctorId} />
               </TabPanel>
-
               <TabPanel>
-                {/* <DoctorEducation data={goToExperience} doctorId={doctorId} /> */}
+                <DoctorEducationScreen
+                  data={goToExperience}
+                  doctorId={doctorId}
+                />
               </TabPanel>
-
               <TabPanel>
-                {/* <DoctorProfessionalExperience data={goToClinic} doctorId={doctorId} /> */}
+                <DoctorExperienceScreen
+                  data={goToTreatment}
+                  doctorId={doctorId}
+                />
               </TabPanel>
-
+              <TabPanel>{/* Clinic screen goes here */}</TabPanel>
               <TabPanel>
-                {/* <AddDoctorClinicInfo data={goToTreatment} doctorId={doctorId} /> */}
+                <DoctorTreatmentScreen
+                  data={goToMedicine}
+                  doctorId={doctorId}
+                />
               </TabPanel>
-
               <TabPanel>
-                {/* <AddTreatment data={goToMedicine} doctorId={doctorId} /> */}
+                <AddMedicineScreen doctorId={doctorId} />
               </TabPanel>
-
-              <TabPanel>{/* <AddMedicine doctorId={doctorId} /> */}</TabPanel>
             </TabPanels>
           </Tabs>
         </Box>
       </Flex>
-    </Box>
+    </Flex>
   );
 }
