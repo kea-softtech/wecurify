@@ -55,7 +55,7 @@ export default function LoginPage() {
       console.log("LOGIN SUCCESS =====>", res);
 
       // Redirect to dashboard
-      router.push(`/doctor/${res.doctor.id}/edit`);
+      router.push(`/doctor/${res.doctor.id}/dashboard`);
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {

@@ -50,7 +50,7 @@ export default function EditDoctor() {
           <Box
             as="span"
             cursor="pointer"
-            onClick={() => router.push(`/profile/${doctorId}`)}
+            onClick={() => router.push(`/doctor/${doctorId}/dashboard`)}
             _hover={{ color: "blue.500" }}
           >
             <ArrowLeftIcon boxSize={5} />
@@ -65,7 +65,7 @@ export default function EditDoctor() {
             px={6}
             fontWeight="semibold"
             _hover={{ bg: "blue.600" }}
-            onClick={() => router.push(`/profile/${doctorId}`)}
+            onClick={() => router.push(`/doctor/${doctorId}/dashboard`)}
           >
             Done
           </Button>
@@ -75,7 +75,7 @@ export default function EditDoctor() {
       <Flex flex="1">
         {/* Sidebar */}
         <Box w="16%" bg="white" boxShadow="sm">
-          <Sidebar />
+          <Sidebar doctorId={doctorId} />
         </Box>
 
         {/* Main Content */}

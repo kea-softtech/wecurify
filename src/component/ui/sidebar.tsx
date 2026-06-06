@@ -1,36 +1,84 @@
 "use client";
 
-import { VStack, Box, Link } from "@chakra-ui/react";
+import { VStack, Box, Link, HStack, Text, Divider } from "@chakra-ui/react";
 import NextLink from "next/link";
+import {
+  FiHome,
+  FiCalendar,
+  FiClock,
+  FiDroplet,
+  FiList,
+  FiCreditCard,
+  FiUserPlus,
+  FiCpu,
+  FiFileText,
+  FiArchive,
+} from "react-icons/fi";
+interface SidebarProps {
+  doctorId?: string;
+}
 
-const links = [
-  { label: "Dashboard", path: "/dashboard" },
-  { label: "Appointments", path: "/appointments" },
-  { label: "Appointments History", path: "/appointments/history" },
-  { label: "Lab Work", path: "/lab-work" },
-  { label: "Calendar", path: "/calendar" },
-  { label: "Subscription", path: "/subscription" },
-  { label: "Add Doctors", path: "/doctors/add" },
-  { label: "Assistant", path: "/assistant" },
-  { label: "Medicine List", path: "/medicine" },
-];
-
-export default function Sidebar() {
+export default function Sidebar({ doctorId }: SidebarProps) {
+  const links = [
+    { label: "Dashboard", path: `/doctor/${doctorId}/dashboard`, icon: FiHome },
+    {
+      label: "Appointments",
+      path: `/doctor/${doctorId}/appointments`,
+      icon: FiCalendar,
+    },
+    {
+      label: "Appointments History",
+      path: `/doctor/${doctorId}/appointments/history`,
+      icon: FiClock,
+    },
+    {
+      label: "Tourist Appointments",
+      path: `/doctor/${doctorId}/touristapt`,
+      icon: FiCalendar,
+    },
+    {
+      label: "Lab Work",
+      path: `/doctor/${doctorId}/lab-work`,
+      icon: FiDroplet,
+    },
+    { label: "Calendar", path: "/calendar", icon: FiList },
+    { label: "Add Doctors", path: "/doctors/add", icon: FiUserPlus },
+    { label: "Assistant", path: "/assistant", icon: FiCpu },
+    { label: "Reports", path: "/reports", icon: FiFileText },
+    { label: "Inventory", path: "/inventory", icon: FiArchive },
+  ];
   return (
-    <Box bg="white" w="250px" minH="100vh" shadow="md" p={4}>
-      <VStack align="stretch" spacing={4}>
-        {links.map((link) => (
-          <Link
-            as={NextLink}
-            href={link.path}
-            key={link.label}
-            color="app.primary"
-            fontWeight="semibold"
-            _hover={{ textDecoration: "none", color: "blue.500" }}
-          >
-            {link.label}
-          </Link>
-        ))}
+    <Box bg="gray.50" w="250px" minH="100vh" shadow="md" p={4}>
+      <VStack align="stretch" spacing={0}>
+        {links.map((link, index) => {
+          const Icon = link.icon;
+          return (
+            <Box key={link.label}>
+              <Link
+                as={NextLink}
+                href={link.path}
+                color="app.primary"
+                fontWeight="medium"
+                fontSize="md"
+                lineHeight="1.8"
+                py={3}
+                px={2}
+                _hover={{
+                  textDecoration: "none",
+                  color: "blue.600",
+                  bg: "gray.100",
+                }}
+                display="block"
+              >
+                <HStack spacing={3}>
+                  <Icon size={18} />
+                  <Text>{link.label}</Text>
+                </HStack>
+              </Link>
+              {index < links.length - 1 && <Divider borderColor="gray.300" />}
+            </Box>
+          );
+        })}
       </VStack>
     </Box>
   );

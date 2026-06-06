@@ -8,7 +8,7 @@ const theme = extendTheme({
       color: "#ffffff", // light text color
       error: "#e53e3e", // red for errors
       gray: "#767980", // gray for labels and secondary text
-     darkcolor: "#000000", // black for main text
+      darkcolor: "#000000", // black for main text
     },
   },
 });
