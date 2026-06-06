@@ -80,7 +80,7 @@ const EditClinicPage = () => {
           </Grid>
 
           {/* BOTTOM ROW */}
-          <ClinicSchedule clinic={clinic} />
+          <ClinicSchedule clinic={clinic} clinicId={clinicId} />
         </Grid>
       </Box>
     </>

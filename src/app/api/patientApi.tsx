@@ -22,3 +22,27 @@ export const updatePatient = async (pid: string, data: PatientPayload) => {
 export const getAllPatients = async () => {
   return apiRequest("Patient", "GET");
 };
+
+export const loginPatient = async (data: {
+  mobile: string;
+  mpin: string;
+  role: string;
+}) => {
+  const res = await fetch("/api/auth/signin", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await res.json();
+
+  console.log("LOGIN RESPONSE =====>", result);
+
+  if (!res.ok) {
+    throw new Error(result.error || "Login failed");
+  }
+
+  return result;
+};

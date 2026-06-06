@@ -118,3 +118,114 @@ export interface ClinicServicesIB {
     name: string;
   };
 }
+
+export interface ShiftPayload {
+  id?: string;
+  shiftName?: string;
+  startTime: string;
+  endTime: string;
+  slotDuration: number;
+  isActive: boolean;
+}
+
+export interface ShiftIB {
+  id: string;
+  shiftName?: string;
+  startTime: string;
+  endTime: string;
+  slotDuration: number;
+  isActive: boolean;
+}
+
+export interface ClinicSchedulePayload {
+  id?: string;
+  clinicId: string;
+  dayOfWeek: DayOfWeek;
+  shifts: ShiftPayload[];
+}
+
+export interface ShiftFormData {
+  id?: string;
+  shiftName?: string;
+  startTime: string;
+  endTime: string;
+  slotDuration: number;
+  isActive: boolean;
+}
+
+export interface ClinicScheduleFormData {
+  id?: string;
+  clinicId: string;
+  dayOfWeek: string;
+  shifts: ShiftFormData[];
+}
+export interface ClinicShiftPayload {
+  id?: string;
+  scheduleId: string;
+  shiftName?: string;
+  startTime: string;
+  endTime: string;
+  slotDuration: number;
+  slots?: ClinicSlot[];
+}
+
+export interface ClinicSlot {
+  id: string;
+  startTime: string;
+  endTime: string;
+  isBooked: boolean;
+  createdAt: string;
+  shiftId: string;
+}
+
+export interface Patient {
+  id: string;
+  fullName?: string | null;
+  mobile: string;
+  mpin: string;
+  address?: string | null;
+  birthdate?: string | null;
+  age?: number | null;
+  bloodGroup?: string | null;
+  gender?: string | null;
+  weight?: number | null;
+  height?: number | null;
+  email?: string | null;
+  emergencyContact?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Clinic {
+  id: string;
+  clinicName: string;
+  address: string;
+  clinicNumber: string;
+
+  services: ClinicService[];
+  schedules: ClinicSchedule[];
+  document: ClinicDocument[];
+}
+
+export interface ClinicService {
+  id: string;
+  service: {
+    id: string;
+    name: string;
+  };
+}
+
+export interface ClinicSchedule {
+  id: string;
+  dayOfWeek: string;
+  shifts: ClinicShift[];
+}
+
+export interface ClinicShift {
+  id: string;
+}
+
+export interface ClinicDocument {
+  id: string;
+  fileUrl: string;
+}

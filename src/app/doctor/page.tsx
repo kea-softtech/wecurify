@@ -1,8 +1,11 @@
 "use client";
 
 import { Box, Flex, Heading, Text, Button, SimpleGrid } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
 
 export default function DashboardPage() {
+  const router = useRouter();
+
   return (
     <Flex minH="100vh" bg="app.primary">
       <Box flex="1" p={6} color="app.color">
@@ -19,6 +22,9 @@ export default function DashboardPage() {
             bg="app.primary"
             color="white"
             _hover={{ bg: "app.background" }}
+            onClick={() => {
+              router.push(`/doctor/appointments`);
+            }}
           >
             Schedule Appointment
           </Button>

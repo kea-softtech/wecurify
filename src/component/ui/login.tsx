@@ -17,8 +17,21 @@ import { useState, FormEvent } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { loginDoctor } from "@/src/app/api/doctorapi";
+import { loginPatient } from "@/src/app/api/patientApi";
 
-export default function LoginPage() {
+type Role = "doctor" | "patient";
+
+interface LoginProp {
+  role?: Role;
+}
+
+type DoctorLoginResponse = {
+  doctor: {
+    id: string;
+  };
+};
+
+export default function LoginPage({ role }: LoginProp) {
   const [mobile, setMobile] = useState("");
   const [mpin, setMpin] = useState("");
   const [error, setError] = useState("");
@@ -46,8 +59,12 @@ export default function LoginPage() {
         return;
       }
 
+      if (role === "patient") {
+        const res = await loginPatient({ mobile, mpin, role });
+        router.push(`/doctor/patients/${res.patient.id}/patient-profile`);
+      }
       // Login API
-      const res = await loginDoctor({
+      const res: DoctorLoginResponse = await loginDoctor({
         mobile,
         mpin,
       });

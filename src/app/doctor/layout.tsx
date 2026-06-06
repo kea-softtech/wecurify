@@ -1,7 +1,13 @@
 "use client";
 
 import { Box, Flex, VStack, Text, Icon, HStack } from "@chakra-ui/react";
-import { FiCalendar, FiHome, FiClipboard, FiActivity } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiHome,
+  FiClipboard,
+  FiActivity,
+  FiUsers,
+} from "react-icons/fi";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -31,6 +37,11 @@ const menuItems = [
     name: "Lab Work",
     icon: FiActivity,
     path: "/doctor/lab-work",
+  },
+  {
+    name: "Patients",
+    icon: FiUsers,
+    path: "/doctor/patients",
   },
   // {
   //   name: "Calendar",

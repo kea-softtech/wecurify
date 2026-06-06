@@ -58,9 +58,73 @@ import { prisma } from "@/src/lib/dbconnection";
 export async function POST(req: NextRequest) {
   try {
     // Get data from frontend
-    const { mobile, mpin } = await req.json();
+    const { mobile, mpin, role } = await req.json();
 
     // Check if doctor exists
+    if (role === "patient") {
+      const p = await prisma.patient.findUnique({ where: { mobile } });
+      if (!p) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Doctor not found",
+          },
+          { status: 404 },
+        );
+      }
+      // const pmpin = await bcrypt.compare(mpin, p);
+      // if (!pmpin) {
+      //   return NextResponse.json(
+      //     {
+      //       success: false,
+      //       error: "Invalid MPIN",
+      //     },
+      //     { status: 401 },
+      //   );
+      // }
+      const secret = process.env.JWT_SECRET;
+
+      if (!secret) {
+        throw new Error("JWT_SECRET is missing");
+      }
+
+      // Create JWT token
+      const token = jwt.sign(
+        {
+          id: p.id,
+          mobile: p.mobile,
+        },
+        secret,
+        {
+          expiresIn: "7d",
+        },
+      );
+
+      // Create response
+      const response = NextResponse.json(
+        {
+          success: true,
+          message: "Login successful",
+          patient: {
+            id: p.id,
+            mobile: p.mobile,
+          },
+        },
+        { status: 200 },
+      );
+
+      // Store token in HttpOnly cookie
+      response.cookies.set("token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+      });
+
+      return response;
+    }
+
     const doctor = await prisma.doctors.findUnique({
       where: {
         mobile,
@@ -136,13 +200,13 @@ export async function POST(req: NextRequest) {
     });
 
     return response;
-  } catch (error: any) {
+  } catch (error) {
     console.log("LOGIN ERROR =====>", error);
 
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Login failed",
+        error: "Login failed",
       },
       { status: 500 },
     );

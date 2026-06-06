@@ -2,7 +2,9 @@ import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
 import {
   createClinic,
+  insertClinicScheduleWithSlots,
   transformRelations,
+  updateClinicScheduleWithSlots,
   updateClinicServices,
 } from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
@@ -25,6 +27,9 @@ const allowedModels = [
   "Laboratory",
   "LaboratoryWork",
   "Patient",
+  "ClinicSchedule",
+  "ClinicSlots",
+  "ClinicShift",
 ];
 
 function validateModel(model: string) {
@@ -47,6 +52,12 @@ export async function POST(
       const clinic = await createClinic(body);
       return NextResponse.json({ data: clinic });
     }
+
+    if (validmodel === "ClinicSchedule") {
+      const schedule = await insertClinicScheduleWithSlots(body);
+      return NextResponse.json({ data: schedule });
+    }
+
     const created = await crud.create(validmodel as keyof typeof prisma, body);
 
     return NextResponse.json({ data: created });
@@ -70,7 +81,7 @@ export async function GET(
 
     const where: any = {};
 
-    const queryFields = ["id"];
+    const queryFields = ["id", "clinicId", "shiftId", "scheduleId"];
 
     queryFields.forEach((field) => {
       const v = url.searchParams.get(field);
@@ -111,6 +122,13 @@ export async function GET(
 
         document: true,
         labwork: true,
+      },
+      ClinicSchedule: {
+        shifts: {
+          include: {
+            slots: true,
+          },
+        },
       },
     };
 
@@ -207,6 +225,17 @@ export async function PUT(
       const updatedClinic = await updateClinicServices(clinicId, serviceIds);
 
       return NextResponse.json(updatedClinic);
+    }
+    if (validmodel === "ClinicSchedule") {
+      const scheduleId = where?.id;
+      const update = await updateClinicScheduleWithSlots(
+        scheduleId,
+        updatedData,
+      );
+
+      return NextResponse.json({
+        data: update,
+      });
     }
     const updated = many
       ? await crud.updateMany(validmodel as any, where, updatedData)

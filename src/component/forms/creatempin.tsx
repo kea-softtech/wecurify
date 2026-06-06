@@ -66,7 +66,7 @@ export default function CreateMpinPage({ role }: CreateMpinPageProps) {
 
         alert("Patient registered successfully!");
 
-        router.push(`/doctor/patient/${res.patient._id}/register`);
+        router.push(`/doctor/patient/${res.patient.id}/register`);
       }
 
       console.log("Registration successful:", res);

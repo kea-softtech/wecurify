@@ -1,4 +1,6 @@
 import { prisma } from "@/src/lib/dbconnection";
+import { ClinicSchedulePayload } from "../component/constants/wecurify";
+import { generateSlots } from "./helperfunction";
 // import { ClinicPayload } from "../app/api/clinicapi";
 export function transformRelations(model: string, body: any) {
   const data = { ...body };
@@ -190,4 +192,149 @@ export const updateClinicServices = async (
   return {
     success: true,
   };
+};
+
+export const insertClinicScheduleWithSlots = async (
+  payload: ClinicSchedulePayload,
+) => {
+  return prisma.$transaction(async (tx) => {
+    const schedule = await tx.clinicSchedule.create({
+      data: {
+        clinicId: payload.clinicId,
+        dayOfWeek: payload.dayOfWeek,
+      },
+    });
+
+    for (const shift of payload.shifts) {
+      const createdShift = await tx.clinicShift.create({
+        data: {
+          scheduleId: schedule.id,
+          shiftName: shift.shiftName,
+          startTime: shift.startTime,
+          endTime: shift.endTime,
+          slotDuration: shift.slotDuration,
+          isActive: shift.isActive,
+        },
+      });
+
+      const slots = generateSlots(
+        shift.startTime,
+        shift.endTime,
+        shift.slotDuration,
+      );
+
+      await tx.clinicSlots.createMany({
+        data: slots.map((slot) => ({
+          shiftId: createdShift.id,
+          startTime: slot.startTime,
+          endTime: slot.endTime,
+        })),
+      });
+    }
+
+    return schedule;
+  });
+};
+
+export const updateClinicScheduleWithSlots = async (
+  scheduleId: string,
+  payload: ClinicSchedulePayload,
+) => {
+  return prisma.$transaction(async (tx) => {
+    await tx.clinicSchedule.update({
+      where: {
+        id: scheduleId,
+      },
+      data: {
+        dayOfWeek: payload.dayOfWeek,
+      },
+    });
+
+    const existingShifts = await tx.clinicShift.findMany({
+      where: {
+        scheduleId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    const incomingIds = payload.shifts.filter((s) => s.id).map((s) => s.id!);
+
+    const shiftsToDelete = existingShifts.filter(
+      (shift) => !incomingIds.includes(shift.id),
+    );
+
+    if (shiftsToDelete.length > 0) {
+      await tx.clinicSlots.deleteMany({
+        where: {
+          shiftId: {
+            in: shiftsToDelete.map((s) => s.id),
+          },
+        },
+      });
+
+      await tx.clinicShift.deleteMany({
+        where: {
+          id: {
+            in: shiftsToDelete.map((s) => s.id),
+          },
+        },
+      });
+    }
+
+    for (const shift of payload.shifts) {
+      let shiftId = shift.id;
+
+      if (shiftId) {
+        await tx.clinicShift.update({
+          where: {
+            id: shiftId,
+          },
+          data: {
+            shiftName: shift.shiftName,
+            startTime: shift.startTime,
+            endTime: shift.endTime,
+            slotDuration: shift.slotDuration,
+            isActive: shift.isActive,
+          },
+        });
+
+        await tx.clinicSlots.deleteMany({
+          where: {
+            shiftId,
+          },
+        });
+      } else {
+        const createdShift = await tx.clinicShift.create({
+          data: {
+            scheduleId,
+            shiftName: shift.shiftName,
+            startTime: shift.startTime,
+            endTime: shift.endTime,
+            slotDuration: shift.slotDuration,
+            isActive: shift.isActive,
+          },
+        });
+
+        shiftId = createdShift.id;
+      }
+
+      const slots = generateSlots(
+        shift.startTime,
+        shift.endTime,
+        shift.slotDuration,
+      );
+
+      await tx.clinicSlots.createMany({
+        data: slots.map((slot) => ({
+          shiftId,
+          startTime: slot.startTime,
+          endTime: slot.endTime,
+        })),
+      });
+    }
+
+    return true;
+  });
 };

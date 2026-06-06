@@ -1,4 +1,8 @@
-import { ClinicPayload } from "@/src/component/constants/wecurify";
+import {
+  ClinicPayload,
+  ClinicSchedulePayload,
+  ClinicShiftPayload,
+} from "@/src/component/constants/wecurify";
 import apiRequest, { BASE_URL } from "@/src/lib/apirequest";
 
 export const insertClinic = async (data: ClinicPayload) => {
@@ -124,4 +128,77 @@ export const updateClinicServices = async (
     where: { id: clinicId },
     data: serviceIds,
   });
+};
+
+export const createClinicSchedule = async (data: ClinicSchedulePayload) => {
+  return apiRequest("ClinicSchedule", "POST", data);
+};
+
+export const getClinicScheduleById = async (id: string) => {
+  return apiRequest(`ClinicSchedule?id=${id}`, "GET");
+};
+
+export const createShift = async (data: ClinicShiftPayload) => {
+  return apiRequest("ClinicShift", "POST", data);
+};
+
+export const updateShift = async (
+  shiftId: string,
+  data: ClinicShiftPayload,
+) => {
+  return apiRequest("ClinicShift", "PUT", {
+    where: {
+      id: shiftId,
+    },
+    data,
+  });
+};
+
+export const deleteShift = async (shiftId: string) => {
+  return apiRequest("ClinicShift", "DELETE", {
+    where: {
+      id: shiftId,
+    },
+  });
+};
+
+export const createSlot = async (data: {
+  shiftId: string;
+  startTime: string;
+  endTime: string;
+}) => {
+  return apiRequest("ClinicSlots", "POST", data);
+};
+
+export const updateSlot = async (
+  slotId: string,
+  data: {
+    startTime: string;
+    endTime: string;
+  },
+) => {
+  return apiRequest("ClinicSlots", "PUT", {
+    where: {
+      id: slotId,
+    },
+    data,
+  });
+};
+
+export const deleteSlot = async (slotId: string) => {
+  return apiRequest("ClinicSlots", "DELETE", {
+    where: {
+      id: slotId,
+    },
+  });
+};
+
+export const getScheduleByClinic = async (clinicId: string) => {
+  apiRequest(`ClinicSchedule?clinicId=${clinicId}`, "GET");
+};
+export const getSlotByShiftId = async (shiftId: string) => {
+  return apiRequest(`ClinicSlots?shiftId=${shiftId}`, "GET");
+};
+export const getShiftBySchedule = async (scheduleId: string) => {
+  return apiRequest(`ClinicShift?scheduleId=${scheduleId}`, "GET");
 };
