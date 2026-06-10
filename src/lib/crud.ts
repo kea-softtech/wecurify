@@ -6,6 +6,12 @@ export const crud = {
   // CREATE
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async create<T extends ModelName>(model: T, data: any) {
+    console.log("ALL PRISMA KEYS:");
+    console.log(Object.keys(prisma));
+
+    console.log("CRUD MODEL:", model);
+    console.log("PRISMA MODEL EXISTS:", prisma[model]);
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (prisma[model] as any).create({ data });
   },

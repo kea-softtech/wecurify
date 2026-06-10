@@ -229,3 +229,28 @@ export interface ClinicDocument {
   id: string;
   fileUrl: string;
 }
+
+export interface EducationForm {
+  doctorId: string;
+  degreeId: string;
+  specializationId: string;
+  college: string;
+  completionYear: string;
+}
+export interface ExperienceForm {
+  doctorId: string;
+  startYear: string;
+  endYear: string;
+  clinic: string;
+  description?: string;
+}
+export interface Treatment {
+  name: string;
+  fees: number;
+  doctorId: string;
+}
+export interface AddMedicine {
+  name: string;
+  mg: number;
+  doctorId: string;
+}

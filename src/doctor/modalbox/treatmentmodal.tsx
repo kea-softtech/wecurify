@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+import { createTreatment } from "@/src/app/api/doctorapi";
 import {
   Modal,
   ModalOverlay,
@@ -13,16 +14,50 @@ import {
   FormLabel,
   Input,
 } from "@chakra-ui/react";
+import { useState } from "react";
 
 interface TreatmentModalProps {
   isOpen: boolean;
   onClose: () => void;
+  doctorId: string;
 }
 
 export default function TreatmentModal({
   isOpen,
   onClose,
+  doctorId,
 }: TreatmentModalProps) {
+  const [treatment, setTreatment] = useState({
+    name: "",
+    fees: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTreatment({
+      ...treatment,
+      [e.target.name]: e.target.value,
+    });
+  };
+  const handleSave = async () => {
+    try {
+      const payload = {
+        name: treatment.name,
+        fees: Number(treatment.fees),
+        doctorId,
+      };
+
+      await createTreatment(payload);
+
+      setTreatment({
+        name: "",
+        fees: "",
+      });
+
+      onClose();
+    } catch (error) {
+      console.error("Error saving treatment:", error);
+    }
+  };
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="lg">
       <ModalOverlay />
@@ -32,16 +67,26 @@ export default function TreatmentModal({
         <ModalBody>
           <FormControl mb={4}>
             <FormLabel>Treatment Name</FormLabel>
-            <Input placeholder="Enter Treatment Name" />
+            <Input
+              placeholder="Enter Treatment Name"
+              name="name"
+              value={treatment.name}
+              onChange={handleChange}
+            />
           </FormControl>
           <FormControl mb={4}>
             <FormLabel>Fees</FormLabel>
-            <Input placeholder="Enter Fees" />
+            <Input
+              placeholder="Enter Fees"
+              name="fees"
+              value={treatment.fees}
+              onChange={handleChange}
+            />
           </FormControl>
         </ModalBody>
 
         <ModalFooter>
-          <Button colorScheme="blue" mr={3}>
+          <Button colorScheme="blue" mr={3} onClick={handleSave}>
             Save
           </Button>
           <Button variant="ghost" onClick={onClose}>

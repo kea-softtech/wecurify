@@ -4,7 +4,6 @@ import { prisma } from "@/src/lib/dbconnection";
 import {
   createClinic,
   insertClinicScheduleWithSlots,
-  transformRelations,
   updateClinicScheduleWithSlots,
   updateClinicServices,
 } from "@/src/lib/relationTransform";
@@ -21,7 +20,7 @@ const allowedModels = [
   "documents",
   "appointment",
   "DoctorDegree",
-  "Specialization",
+  "specialization",
   "Service",
   "Clinic",
   "Document",
@@ -32,6 +31,10 @@ const allowedModels = [
   "ClinicSchedule",
   "ClinicSlots",
   "ClinicShift",
+  "DoctorEducation",
+  "DoctorExperience",
+  "Treatment",
+  "DoctorMedicine",
 ];
 
 function validateModel(model: string) {
@@ -60,13 +63,16 @@ export async function POST(
       return NextResponse.json({ data: schedule });
     }
 
+    console.log("MODEL RECEIVED:", model);
+    console.log("PRISMA OBJECT:", prisma[model as keyof typeof prisma]);
     const created = await crud.create(validmodel as keyof typeof prisma, body);
-
     return NextResponse.json({ data: created });
   } catch (error) {
     console.error("POST error:", error);
     return NextResponse.json(
-      { message: "Missing 'id' in request body" },
+      {
+        message: error instanceof Error ? error.message : "Unknown error",
+      },
       { status: 400 },
     );
   }

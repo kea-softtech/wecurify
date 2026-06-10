@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Box,
   Flex,
@@ -24,14 +24,9 @@ import { ArrowLeftIcon } from "@chakra-ui/icons";
 export default function EditDoctor() {
   const params = useParams();
   const router = useRouter();
-  console.log("Params in EditDoctor:", params.id);
   const doctorId = params?.id as string;
-  console.log("Doctor ====>>:", doctorId);
   const [tabValue, setTabValue] = useState(0);
 
-  useEffect(() => {
-    console.log("Doctor---------------", doctorId);
-  }, []);
   const handleChange = (index: number) => {
     setTabValue(index);
   };
@@ -73,12 +68,10 @@ export default function EditDoctor() {
       />
 
       <Flex flex="1">
-        {/* Sidebar */}
         <Box w="16%" bg="white" boxShadow="sm">
           <Sidebar doctorId={doctorId} />
         </Box>
 
-        {/* Main Content */}
         <Box w="84%" p={6}>
           <Tabs
             index={tabValue}

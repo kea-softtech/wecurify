@@ -1,5 +1,6 @@
 "use client";
 
+import { addExperience } from "@/src/app/api/doctorapi";
 import {
   Box,
   Button,
@@ -19,13 +20,16 @@ import { useState } from "react";
 interface ExperienceModalProps {
   isOpen: boolean;
   onClose: () => void;
+  doctorId: string;
 }
 
 export default function ExperienceModal({
   isOpen,
   onClose,
+  doctorId,
 }: ExperienceModalProps) {
   const [experience, setExperience] = useState({
+    doctorId: doctorId,
     startYear: "",
     endYear: "",
     clinic: "",
@@ -37,9 +41,12 @@ export default function ExperienceModal({
   };
 
   const handleSave = async () => {
-    // API call here
-    console.log("Experience data:", experience);
-    onClose();
+    try {
+      const response = await addExperience(doctorId, experience);
+      onClose();
+    } catch (error) {
+      console.error("Error saving experience:", error);
+    }
   };
 
   return (
@@ -88,7 +95,7 @@ export default function ExperienceModal({
                   setExperience({ ...experience, description: e.target.value })
                 }
                 placeholder="Enter details about your experience"
-                resize="vertical" // allows resizing vertically
+                resize="vertical"
               />
             </FormControl>
           </ModalBody>
