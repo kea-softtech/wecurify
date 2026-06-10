@@ -23,6 +23,7 @@ type Role = "doctor" | "patient";
 
 interface LoginProp {
   role?: Role;
+  doctorId?: string;
 }
 
 type DoctorLoginResponse = {
@@ -31,7 +32,7 @@ type DoctorLoginResponse = {
   };
 };
 
-export default function LoginPage({ role }: LoginProp) {
+export default function LoginPage({ role, doctorId }: LoginProp) {
   const [mobile, setMobile] = useState("");
   const [mpin, setMpin] = useState("");
   const [error, setError] = useState("");
@@ -61,7 +62,9 @@ export default function LoginPage({ role }: LoginProp) {
 
       if (role === "patient") {
         const res = await loginPatient({ mobile, mpin, role });
-        router.push(`/doctor/patients/${res.patient.id}/patient-profile`);
+        router.push(
+          `/doctor/${doctorId}/appointments/${res.patient.id}/patient-profile`,
+        );
       }
       // Login API
       const res: DoctorLoginResponse = await loginDoctor({

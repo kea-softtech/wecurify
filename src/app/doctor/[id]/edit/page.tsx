@@ -43,8 +43,8 @@ export default function EditDoctor() {
   const goToMedicine = () => setTabValue(5);
 
   return (
-    <Flex minH="100vh" direction="column">
-      <MainNav
+    <Flex minH="100vh">
+      {/* <MainNav
         title="Doctor Information"
         leftContent={
           <Box
@@ -70,61 +70,51 @@ export default function EditDoctor() {
             Done
           </Button>
         }
-      />
+      /> */}
 
-      <Flex flex="1">
-        {/* Sidebar */}
-        <Box w="16%" bg="white" boxShadow="sm">
-          <Sidebar doctorId={doctorId} />
-        </Box>
+      {/* Main Content */}
+      <Box w={"full"}>
+        <Tabs
+          index={tabValue}
+          onChange={handleChange}
+          variant="enclosed"
+          colorScheme="blue"
+        >
+          <TabList>
+            <Tab>Personal Information</Tab>
+            <Tab>Educational Details</Tab>
+            <Tab>Professional Experience</Tab>
+            <Tab>Clinic</Tab>
+            <Tab>Treatment</Tab>
+            <Tab>Medicine</Tab>
+          </TabList>
 
-        {/* Main Content */}
-        <Box w="84%" p={6}>
-          <Tabs
-            index={tabValue}
-            onChange={handleChange}
-            variant="enclosed"
-            colorScheme="blue"
-          >
-            <TabList>
-              <Tab>Personal Information</Tab>
-              <Tab>Educational Details</Tab>
-              <Tab>Professional Experience</Tab>
-              <Tab>Clinic</Tab>
-              <Tab>Treatment</Tab>
-              <Tab>Medicine</Tab>
-            </TabList>
-
-            <TabPanels>
-              <TabPanel>
-                <DoctorDetails data={goToEducation} doctorId={doctorId} />
-              </TabPanel>
-              <TabPanel>
-                <DoctorEducationScreen
-                  data={goToExperience}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>
-                <DoctorExperienceScreen
-                  data={goToTreatment}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>{/* Clinic screen goes here */}</TabPanel>
-              <TabPanel>
-                <DoctorTreatmentScreen
-                  data={goToMedicine}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>
-                <AddMedicineScreen doctorId={doctorId} />
-              </TabPanel>
-            </TabPanels>
-          </Tabs>
-        </Box>
-      </Flex>
+          <TabPanels>
+            <TabPanel>
+              <DoctorDetails data={goToEducation} doctorId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              <DoctorEducationScreen
+                data={goToExperience}
+                doctorId={doctorId}
+              />
+            </TabPanel>
+            <TabPanel>
+              <DoctorExperienceScreen
+                data={goToTreatment}
+                doctorId={doctorId}
+              />
+            </TabPanel>
+            <TabPanel>{/* Clinic screen goes here */}</TabPanel>
+            <TabPanel>
+              <DoctorTreatmentScreen data={goToMedicine} doctorId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              <AddMedicineScreen doctorId={doctorId} />
+            </TabPanel>
+          </TabPanels>
+        </Tabs>
+      </Box>
     </Flex>
   );
 }

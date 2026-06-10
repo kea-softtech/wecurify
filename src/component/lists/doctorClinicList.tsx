@@ -5,8 +5,11 @@ import ClinicCard from "../ui/cliniccard";
 import { useRouter } from "next/navigation";
 import { Clinic } from "../constants/wecurify";
 import { getAllClinics } from "@/src/app/api/clinicapi";
-
-const DoctorClinicList = () => {
+interface props {
+  dId?: string;
+  pId?: string;
+}
+const DoctorClinicList = ({ dId, pId }: props) => {
   const router = useRouter();
   const [clinics, setClinics] = useState<Clinic[]>([]);
 
@@ -29,7 +32,9 @@ const DoctorClinicList = () => {
             key={clinic.id}
             clinic={clinic}
             onBook={(id) => {
-              router.push(`/patient/appointments/book/${id}`);
+              router.push(
+                `/doctor/${dId}/appointments/${pId}/book-appointment/${id}`,
+              );
             }}
           />
         ))}

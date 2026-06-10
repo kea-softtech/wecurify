@@ -7,15 +7,31 @@ import DashboardCalendar from "@/src/component/dashboard/calendar";
 import DoctorProfileCard from "@/src/component/dashboard/profile";
 import { EditIcon } from "@chakra-ui/icons";
 import { useParams, useRouter } from "next/navigation";
+import { useHeader } from "@/src/component/ui/headercontext";
+import { useEffect } from "react";
 
 export default function DashboardPage() {
   const router = useRouter();
   const params = useParams();
   const doctorId = params.id as string;
+  const { setHeader } = useHeader();
 
+  useEffect(() => {
+    setHeader({
+      title: "General Information",
+      actions: [
+        {
+          label: "Edit Profile",
+          onClick: () => {
+            router.push(`/doctor/${doctorId}/edit`);
+          },
+        },
+      ],
+    });
+  }, []);
   return (
     <Flex minH="100vh" direction="column">
-      <MainNav
+      {/* <MainNav
         title="General Info"
         rightContent={
           <Tooltip
@@ -33,10 +49,10 @@ export default function DashboardPage() {
             </Flex>
           </Tooltip>
         }
-      />
+      /> */}
 
       <Flex flex={1}>
-        <Sidebar  doctorId={doctorId}/>
+        {/* <Sidebar  doctorId={doctorId}/> */}
 
         <Grid
           flex={1}
@@ -45,7 +61,7 @@ export default function DashboardPage() {
           gap={4}
         >
           <GridItem>
-            <DashboardCalendar />
+            <DashboardCalendar doctorId={doctorId} />
           </GridItem>
 
           <GridItem>

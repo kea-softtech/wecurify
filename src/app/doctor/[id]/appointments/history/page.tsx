@@ -27,7 +27,7 @@ export default function AppointmentsHistoryPage() {
 
       {/* Layout with Sidebar */}
       <Flex flex="1">
-        <Sidebar doctorId={doctorId} />
+        {/* <Sidebar doctorId={doctorId} /> */}
 
         {/* Main Content */}
         <Box flex="1" p={6}>

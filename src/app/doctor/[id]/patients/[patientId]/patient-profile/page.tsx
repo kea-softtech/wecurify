@@ -8,7 +8,7 @@ import React, { useEffect, useState } from "react";
 const PatientProfilePage = () => {
   const params = useParams();
   const id = params.patientId as string;
-
+  const docId = params.id as string;
   const [patient, setPatient] = useState<Patient | null>(null);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const PatientProfilePage = () => {
   }, [id]);
   const router = useRouter();
   const handleBooking = () => {
-    router.push(`/doctor/patients/${id}/bookings`);
+    router.push(`/doctor/${docId}/patients/${id}/book-appointment`);
   };
   return (
     <>

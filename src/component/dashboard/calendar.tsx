@@ -4,10 +4,14 @@ import { useState } from "react";
 import { Box, Button, Flex, Heading, Text } from "@chakra-ui/react";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
+import { useRouter } from "next/navigation";
 
-export default function DashboardCalendar() {
+interface props {
+  doctorId?: string;
+}
+export default function DashboardCalendar({ doctorId }: props) {
   const [selected, setSelected] = useState<Date | undefined>(new Date());
-
+  const router = useRouter();
   return (
     <Box
       bg="white"
@@ -20,7 +24,14 @@ export default function DashboardCalendar() {
       <Flex justify="space-between" mb={6}>
         <Text fontWeight="600">Schedule</Text>
 
-        <Button size="sm" bg="app.primary" color="white">
+        <Button
+          size="sm"
+          bg="app.primary"
+          color="white"
+          onClick={() =>
+            router.push(`/doctor/${doctorId}/appointments/patient-login`)
+          }
+        >
           Schedule Appointment
         </Button>
       </Flex>

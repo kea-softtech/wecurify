@@ -56,7 +56,8 @@ export default function LabWork() {
       />
 
       <Flex flex="1">
-        <Sidebar doctorId={doctorId} />
+        {/* //
+        <Sidebar doctorId={doctorId} /> */}
         <Box flex="1" p={6}>
           <Button
             colorScheme="app.primary"

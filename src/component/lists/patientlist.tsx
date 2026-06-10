@@ -13,6 +13,7 @@ const PatientList = () => {
   const fetch = async () => {
     try {
       const res = await getAllPatients();
+      console.log(res);
       setPatients(res.data);
     } catch (error) {
       console.error(error);

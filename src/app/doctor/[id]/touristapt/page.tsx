@@ -1,4 +1,5 @@
 "use client";
+import { useHeader } from "@/src/component/ui/headercontext";
 import MainNav from "@/src/component/ui/mainNav";
 import Sidebar from "@/src/component/ui/sidebar";
 import {
@@ -15,15 +16,34 @@ import {
   TabPanel,
 } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function TouristAppointment() {
   const params = useParams();
   const doctorId = params?.id as string;
   const router = useRouter();
+  const { setHeader } = useHeader();
+
+  useEffect(() => {
+    setHeader({
+      title: "Tourist Appointments",
+      actions: [
+        {
+          label: "Add Activity",
+        },
+        {
+          label: "Add Package Plan",
+        },
+        {
+          label: "Add Tourism Package",
+        },
+      ],
+    });
+  }, []);
 
   return (
     <Flex minH="100vh" direction="column">
-      <MainNav
+      {/* <MainNav
         title="Tourist Appointments"
         rightContent={
           <Flex gap={3}>
@@ -65,10 +85,11 @@ export default function TouristAppointment() {
             </Button>
           </Flex>
         }
-      />
+      /> */}
 
       <Flex flex="1">
-        <Sidebar doctorId={doctorId} />
+        {/* //
+        <Sidebar doctorId={doctorId} /> */}
         <Box flex="1" p={6}>
           <Tabs variant="enclosed" colorScheme="blue">
             <TabList>

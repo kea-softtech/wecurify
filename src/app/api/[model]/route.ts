@@ -15,13 +15,13 @@ const allowedModels = [
   "doctors",
   "ClinicService",
   "hospitals",
-  "patients",
+  "Patient",
   "appointments",
   "subscriptionplans",
   "documents",
   "appointment",
   "DoctorDegree",
-  "Specialization",
+  "specialization",
   "Service",
   "Clinic",
   "Document",
@@ -81,14 +81,24 @@ export async function GET(
     const validmodel = validateModel(model);
     const url = new URL(req.url);
 
+    // const where: any = {};
+
+    // const queryFields = ["id", "clinicId", "shiftId", "scheduleId"];
+
+    // queryFields.forEach((field) => {
+    //   const v = url.searchParams.get(field);
+    //   if (v) where[field] = v;
+    // });
     const where: any = {};
 
-    const queryFields = ["id", "clinicId", "shiftId", "scheduleId"];
+const queryFields = ["id", "clinicId", "shiftId", "scheduleId"];
 
-    queryFields.forEach((field) => {
-      const v = url.searchParams.get(field);
-      if (v) where[field] = v;
-    });
+queryFields.forEach((field) => {
+  const v = url.searchParams.get(field);
+  if (v) where[field] = v;
+});
+
+const search = url.searchParams.get("search");
 
     const include: any = {};
 
@@ -166,6 +176,14 @@ export async function GET(
 
     const skip = isPaginationRequested ? (page - 1) * limit : undefined;
 
+    // console.log("requested model:", validmodel);
+    // console.log("delegate exists:", !!(prisma as any)[validmodel]);
+    // console.log(
+    //   "available delegates:",
+    //   Object.keys(prisma).filter(
+    //     (k) => typeof (prisma as any)[k]?.findMany === "function",
+    //   ),
+    // );
     const result = many
       ? await (prisma as any)[validmodel].findMany({
           where,

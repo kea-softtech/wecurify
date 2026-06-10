@@ -13,7 +13,9 @@ import {
   FiCpu,
   FiFileText,
   FiArchive,
+  FiUsers,
 } from "react-icons/fi";
+import { BiClinic } from "react-icons/bi";
 interface SidebarProps {
   doctorId?: string;
 }
@@ -43,6 +45,12 @@ export default function Sidebar({ doctorId }: SidebarProps) {
     },
     { label: "Calendar", path: "/calendar", icon: FiList },
     { label: "Add Doctors", path: "/doctors/add", icon: FiUserPlus },
+    { label: "Clinic", path: `/doctor/${doctorId}/clinic`, icon: BiClinic },
+    {
+      label: "Patients",
+      path: `/doctor/${doctorId}/patients`,
+      icon: FiUsers,
+    },
     { label: "Assistant", path: "/assistant", icon: FiCpu },
     { label: "Reports", path: "/reports", icon: FiFileText },
     { label: "Inventory", path: "/inventory", icon: FiArchive },
