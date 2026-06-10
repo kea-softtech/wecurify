@@ -12,7 +12,6 @@ export default function DoctorTreatmentScreen({
   data,
 }: DoctorTreatmentProps) {
   const [isOpen, setIsOpen] = useState(false);
-  console.log("Doctor ID in Treatment Screen:", doctorId);
   return (
     <Box p={6}>
       <Text fontSize="lg" mb={4}>
@@ -27,7 +26,11 @@ export default function DoctorTreatmentScreen({
         Next
       </Button>
 
-      <TreatmentModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <TreatmentModal
+        doctorId={doctorId}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      />
     </Box>
   );
 }

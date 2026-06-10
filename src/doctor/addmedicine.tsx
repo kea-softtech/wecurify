@@ -6,11 +6,8 @@ interface AddMedicineProps {
   doctorId: string;
 }
 
-export default function AddMedicineScreen({
-  doctorId,
-}: AddMedicineProps) {
+export default function AddMedicineScreen({ doctorId }: AddMedicineProps) {
   const [isOpen, setIsOpen] = useState(false);
-  console.log("Doctor ID in Treatment Screen:", doctorId);
   return (
     <Box p={6}>
       <Text fontSize="lg" mb={4}>
@@ -21,7 +18,11 @@ export default function AddMedicineScreen({
         Add Medicine
       </Button>
 
-      <MedicineModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <MedicineModal
+        doctorId={doctorId}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      />
     </Box>
   );
 }

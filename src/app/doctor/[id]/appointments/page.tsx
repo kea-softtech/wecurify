@@ -1,20 +1,3 @@
-// "use client";
-// import React from "react";
-// import GeneralInfo from "@/src/component/main/appointment/generalinfo";
-// import MedicinesTab from "@/src/component/main/appointment/medicinetab";
-// import Symptoms from "@/src/component/main/appointment/symptomstab";
-
-// const AppointmentPage = () => {
-//   return (
-//     <>
-//       <GeneralInfo />
-//       <Symptoms />
-//       <MedicinesTab />
-//     </>
-//   );
-// };
-
-// export default AppointmentPage;
 "use client";
 import { useHeader } from "@/src/component/ui/headercontext";
 import MainNav from "@/src/component/ui/mainNav";
@@ -49,16 +32,6 @@ export default function AppointmentsPage() {
         <Flex minH="100vh" direction="column">
           {/* <MainNav
         title="Appointments"
-        leftContent={
-          <Box
-            as="span"
-            cursor="pointer"
-            onClick={() => router.push(`/doctor/${doctorId}/dashboard`)}
-            _hover={{ color: "blue.500" }}
-          >
-            <ArrowLeftIcon boxSize={5} />
-          </Box>
-        }
         rightContent={
           <Button
             colorScheme="app.primary"

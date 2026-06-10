@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Box,
   Flex,
@@ -24,14 +24,9 @@ import { ArrowLeftIcon } from "@chakra-ui/icons";
 export default function EditDoctor() {
   const params = useParams();
   const router = useRouter();
-  console.log("Params in EditDoctor:", params.id);
   const doctorId = params?.id as string;
-  console.log("Doctor ====>>:", doctorId);
   const [tabValue, setTabValue] = useState(0);
 
-  useEffect(() => {
-    console.log("Doctor---------------", doctorId);
-  }, []);
   const handleChange = (index: number) => {
     setTabValue(index);
   };
@@ -72,49 +67,57 @@ export default function EditDoctor() {
         }
       /> */}
 
-      {/* Main Content */}
-      <Box w={"full"}>
-        <Tabs
-          index={tabValue}
-          onChange={handleChange}
-          variant="enclosed"
-          colorScheme="blue"
-        >
-          <TabList>
-            <Tab>Personal Information</Tab>
-            <Tab>Educational Details</Tab>
-            <Tab>Professional Experience</Tab>
-            <Tab>Clinic</Tab>
-            <Tab>Treatment</Tab>
-            <Tab>Medicine</Tab>
-          </TabList>
+      <Flex flex="1">
+        <Box w="16%" bg="white" boxShadow="sm">
+          <Sidebar doctorId={doctorId} />
+        </Box>
 
-          <TabPanels>
-            <TabPanel>
-              <DoctorDetails data={goToEducation} doctorId={doctorId} />
-            </TabPanel>
-            <TabPanel>
-              <DoctorEducationScreen
-                data={goToExperience}
-                doctorId={doctorId}
-              />
-            </TabPanel>
-            <TabPanel>
-              <DoctorExperienceScreen
-                data={goToTreatment}
-                doctorId={doctorId}
-              />
-            </TabPanel>
-            <TabPanel>{/* Clinic screen goes here */}</TabPanel>
-            <TabPanel>
-              <DoctorTreatmentScreen data={goToMedicine} doctorId={doctorId} />
-            </TabPanel>
-            <TabPanel>
-              <AddMedicineScreen doctorId={doctorId} />
-            </TabPanel>
-          </TabPanels>
-        </Tabs>
-      </Box>
+        <Box w="84%" p={6}>
+          <Tabs
+            index={tabValue}
+            onChange={handleChange}
+            variant="enclosed"
+            colorScheme="blue"
+          >
+            <TabList>
+              <Tab>Personal Information</Tab>
+              <Tab>Educational Details</Tab>
+              <Tab>Professional Experience</Tab>
+              <Tab>Clinic</Tab>
+              <Tab>Treatment</Tab>
+              <Tab>Medicine</Tab>
+            </TabList>
+
+            <TabPanels>
+              <TabPanel>
+                <DoctorDetails data={goToEducation} doctorId={doctorId} />
+              </TabPanel>
+              <TabPanel>
+                <DoctorEducationScreen
+                  data={goToExperience}
+                  doctorId={doctorId}
+                />
+              </TabPanel>
+              <TabPanel>
+                <DoctorExperienceScreen
+                  data={goToTreatment}
+                  doctorId={doctorId}
+                />
+              </TabPanel>
+              <TabPanel>{/* Clinic screen goes here */}</TabPanel>
+              <TabPanel>
+                <DoctorTreatmentScreen
+                  data={goToMedicine}
+                  doctorId={doctorId}
+                />
+              </TabPanel>
+              <TabPanel>
+                <AddMedicineScreen doctorId={doctorId} />
+              </TabPanel>
+            </TabPanels>
+          </Tabs>
+        </Box>
+      </Flex>
     </Flex>
   );
 }

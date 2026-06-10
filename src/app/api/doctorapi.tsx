@@ -1,3 +1,9 @@
+import type {
+  AddMedicine,
+  EducationForm,
+  ExperienceForm,
+  Treatment,
+} from "@/src/component/constants/wecurify";
 import apiRequest from "@/src/lib/apirequest";
 
 export interface DoctorData {
@@ -22,9 +28,6 @@ export const registerDoctor = async (data: {
   });
 
   const result = await res.json();
-
-  console.log("Doctor registration response:", result);
-
   if (!res.ok) {
     throw new Error(result.error || "Doctor registration failed");
   }
@@ -39,11 +42,7 @@ export const loginDoctor = async (data: { mobile: string; mpin: string }) => {
     },
     body: JSON.stringify(data),
   });
-
   const result = await res.json();
-
-  console.log("LOGIN RESPONSE =====>", result);
-
   if (!res.ok) {
     throw new Error(result.error || "Login failed");
   }
@@ -58,16 +57,8 @@ export const getDegree = async () => {
   return apiRequest("DoctorDegree?page=1&limit=100", "GET");
 };
 export const getSpecialization = async () => {
-  return apiRequest("Specialization?page=1&limit=100", "GET");
+  return apiRequest("specialization?page=1&limit=100", "GET");
 };
-
-// Insert personal info for existing doctor (by id)
-// export const insertDoctor = async (id: string, data: DoctorData) => {
-//   return apiRequest("doctors", "PUT", {
-//     where: { id },
-//     data,
-//   });
-// };
 
 export const insertDoctor = async (id: string | null, data: DoctorData) => {
   return apiRequest("doctors", "Post", {
@@ -76,10 +67,37 @@ export const insertDoctor = async (id: string | null, data: DoctorData) => {
   });
 };
 
-// Update doctor (partial fields)
 export const updateDoctor = async (id: string, data: Partial<DoctorData>) => {
   return apiRequest("doctors", "PUT", {
     where: { id: id },
     data,
   });
+};
+export const addEducation = async (doctorId: string, form: EducationForm) => {
+  return apiRequest("DoctorEducation", "Post", {
+    doctorId,
+    degree: form.degreeId,
+    specialization: form.specializationId,
+    college: form.college,
+    completionYear: Number(form.completionYear),
+  });
+};
+
+export const addExperience = async (doctorId: string, form: ExperienceForm) => {
+  return apiRequest("DoctorExperience", "Post", {
+    doctorId,
+    startYear: new Date(form.startYear),
+    endYear: new Date(form.endYear),
+    clinic: form.clinic,
+    description: form.description,
+  });
+};
+
+export const createTreatment = async (payload: Treatment) => {
+  const response = await apiRequest("Treatment", "Post", payload);
+  return response.data;
+};
+export const addMedicine = async (payload: AddMedicine) => {
+  const response = await apiRequest("DoctorMedicine", "Post", payload);
+  return response.data;
 };

@@ -24,7 +24,11 @@ export default function DoctorEducationScreen({ doctorId, data }: DoctorProps) {
         Next
       </Button>
 
-      <EducationModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <EducationModal
+        doctorId={doctorId}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      />
     </Box>
   );
 }

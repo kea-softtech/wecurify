@@ -24,7 +24,7 @@ export default function DoctorExperienceScreen({ doctorId, data }: DoctorProps) 
         Next
       </Button>
 
-      <ExperienceModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <ExperienceModal doctorId={doctorId} isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </Box>
   );
 }

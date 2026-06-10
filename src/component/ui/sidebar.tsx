@@ -8,7 +8,6 @@ import {
   FiClock,
   FiDroplet,
   FiList,
-  FiCreditCard,
   FiUserPlus,
   FiCpu,
   FiFileText,

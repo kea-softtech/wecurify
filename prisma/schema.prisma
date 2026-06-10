@@ -142,6 +142,10 @@ model doctors {
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   role             Role              @default(DOCTOR)
+  doctorEducations DoctorEducation[]
+  doctorExperiences DoctorExperience[]
+  doctorMedicines  DoctorMedicine[]
+  treatments       Treatment[]
   address          String?
   bio              String?
   gender           String?
@@ -149,7 +153,6 @@ model doctors {
   namespace        String?
   personalEmail    String?
   photo            String?
-  doctorEducations DoctorEducation[]
 }
 
 model DoctorEducation {
@@ -166,6 +169,38 @@ model DoctorEducation {
   @@index([doctorId], map: "doctor_education_doctorId_fkey")
   @@map("doctor_education")
 }
+model DoctorExperience {
+  id          String   @id @default(cuid())
+  doctorId    String
+  startYear   DateTime
+  endYear     DateTime
+  clinic      String
+  description String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  doctor      doctors  @relation(fields: [doctorId], references: [id])
+
+  @@map("doctor_experience")
+}
+model Treatment {
+  id       String @id @default(cuid())
+  name     String
+  fees     Float
+
+  doctorId String
+  doctor   doctors @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+}
+model DoctorMedicine {
+  id       String @id @default(cuid())
+  name     String
+  mg       Int
+
+  doctorId String
+  doctor   doctors @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+}
+
 
 model Patient {
   id               String           @id @default(cuid())
