@@ -19,6 +19,10 @@ export const updatePatient = async (pid: string, data: PatientPayload) => {
   });
 };
 
+export const creatPatient = async (data: PatientPayload) => {
+  return apiRequest(`Patient`, "POST", data);
+};
+
 export const getAllPatients = async () => {
   return apiRequest("Patient", "GET");
 };
@@ -45,4 +49,8 @@ export const loginPatient = async (data: {
   }
 
   return result;
+};
+
+export const searchPatients = async (search: string) => {
+  return apiRequest(`Patient?search=${encodeURIComponent(search)}`, "GET");
 };

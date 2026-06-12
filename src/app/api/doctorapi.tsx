@@ -76,8 +76,8 @@ export const updateDoctor = async (id: string, data: Partial<DoctorData>) => {
 export const addEducation = async (doctorId: string, form: EducationForm) => {
   return apiRequest("DoctorEducation", "Post", {
     doctorId,
-    degree: form.degreeId,
-    specialization: form.specializationId,
+    degreeId: form.degreeId,
+    specializationId: form.specializationId,
     college: form.college,
     completionYear: Number(form.completionYear),
   });
@@ -100,4 +100,24 @@ export const createTreatment = async (payload: Treatment) => {
 export const addMedicine = async (payload: AddMedicine) => {
   const response = await apiRequest("DoctorMedicine", "Post", payload);
   return response.data;
+};
+
+export const getDoctorEducation = async (id: string) => {
+  return apiRequest(`DoctorEducation?doctorId=${id}`, "GET");
+};
+
+export const getDoctorExperience = async (id: string) => {
+  return apiRequest(`DoctorExperience?doctorId=${id}`, "GET");
+};
+
+export const deleteEducation = async (id: string) => {
+  return apiRequest(`DoctorEducation`, "DELETE", {
+    where: { id: id },
+  });
+};
+
+export const deleteExperience = async (id: string) => {
+  return apiRequest(`DoctorExperience`, "DELETE", {
+    where: { id: id },
+  });
 };

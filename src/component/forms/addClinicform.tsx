@@ -34,6 +34,7 @@ type ClinicFormProps = {
   services: Service[];
   initialData?: ClinicPayload;
   mode?: "create" | "edit";
+  doctorId: string;
 };
 
 const defaultSchedules = DAYS.map((day) => ({
@@ -49,12 +50,14 @@ const defaultForm: ClinicPayload = {
   IFSCcode: "",
   services: [],
   schedules: defaultSchedules,
+  doctorId: "",
 };
 
 export default function ClinicForm({
   services,
   initialData,
   mode = "create",
+  doctorId,
 }: ClinicFormProps) {
   const toast = useToast();
   const router = useRouter();
@@ -160,13 +163,16 @@ export default function ClinicForm({
 
     const payload: ClinicPayload = {
       ...form,
+      doctorId: doctorId,
       schedules: filteredSchedules,
     };
 
     try {
       if (mode === "edit") {
         await updateClinic(payload);
-        router.push(`/doctor/clinic/${initialData?.id}/media-upload`);
+        router.push(
+          `/doctor/${doctorId}/clinic/${initialData?.id}/media-upload`,
+        );
 
         toast({
           title: "Clinic updated successfully",
@@ -183,7 +189,7 @@ export default function ClinicForm({
           position: "top-right",
           duration: 3000,
         });
-        router.push(`/doctor/clinic/${res.data.id}/media-upload`);
+        router.push(`/doctor/${doctorId}/clinic/${res.data.id}/media-upload`);
 
         resetForm();
       }

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 
 import { useDisclosure } from "@chakra-ui/react";
 
-import { getAllClinics } from "@/src/app/api/clinicapi";
+import { getAllClinics, getDocorClinics } from "@/src/app/api/clinicapi";
 
 import DataTable from "../ui/table";
 import ClinicScheduleDrawer from "../ui/slotModal";
@@ -39,7 +39,11 @@ export interface ClinicData {
   schedules: Schedule[];
 }
 
-const ClinicList = () => {
+interface props {
+  doctorId: string;
+}
+
+const ClinicList = ({ doctorId }: props) => {
   const [data, setData] = useState<ClinicData[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedClinic, setSelectedClinic] = useState<ClinicData | null>(null);
@@ -53,7 +57,7 @@ const ClinicList = () => {
   const fetchAllClinics = async () => {
     try {
       setLoading(true);
-      const res = await getAllClinics();
+      const res = await getDocorClinics(doctorId);
       setData(res.data);
       setLoading(false);
     } catch (error) {
@@ -68,11 +72,11 @@ const ClinicList = () => {
   };
 
   const handleEdit = (clinic: ClinicData) => {
-    router.push(`/doctor/clinic/${clinic.id}/edit`);
+    router.push(`/doctor/${doctorId}/clinic/${clinic.id}/edit`);
   };
 
   const handleAdd = () => {
-    router.push(`/doctor/clinic/add`);
+    router.push(`/doctor/${doctorId}/clinic/add`);
   };
   const columns = [
     {

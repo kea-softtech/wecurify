@@ -35,6 +35,7 @@ const allowedModels = [
   "DoctorExperience",
   "Treatment",
   "DoctorMedicine",
+  "Appointment",
 ];
 
 function validateModel(model: string) {
@@ -96,16 +97,31 @@ export async function GET(
     //   if (v) where[field] = v;
     // });
     const where: any = {};
+    console.log("--------", where);
+    const queryFields = [
+      "id",
+      "clinicId",
+      "shiftId",
+      "scheduleId",
+      "doctorId",
+      "status",
+    ];
 
-const queryFields = ["id", "clinicId", "shiftId", "scheduleId"];
+    queryFields.forEach((field) => {
+      const v = url.searchParams.get(field);
+      if (v) where[field] = v;
+    });
 
-queryFields.forEach((field) => {
-  const v = url.searchParams.get(field);
-  if (v) where[field] = v;
-});
-
-const search = url.searchParams.get("search");
-
+    const search = url.searchParams.get("search");
+    if (search && validmodel === "Patient") {
+      where.OR = [
+        {
+          mobile: {
+            contains: search,
+          },
+        },
+      ];
+    }
     const include: any = {};
 
     const includeMap: any = {
@@ -147,6 +163,21 @@ const search = url.searchParams.get("search");
             slots: true,
           },
         },
+      },
+      LaboratoryWork: {
+        clinic: true,
+        lab: true,
+        patient: true,
+      },
+      Appointment: {
+        clinic: true,
+        doctor: true,
+        slot: true,
+        patient: true,
+      },
+      DoctorEducation: {
+        degree: true,
+        specialization: true,
       },
     };
 

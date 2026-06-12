@@ -1,8 +1,18 @@
 "use client";
 
+import {
+  deleteLaboratoryWork,
+  getDoctorLaboratoryWork,
+  getDoctorLabs,
+  getDoctorWork,
+} from "@/src/app/api/labworkapi";
+import { LaboratoryWork } from "@/src/component/constants/wecurify";
 import AddLabModal from "@/src/component/ui/addlabmodal";
 import AddLabWorkModal from "@/src/component/ui/addlabwork";
 import AddWorkModal from "@/src/component/ui/addwork";
+import { useHeader } from "@/src/component/ui/headercontext";
+import MainNav from "@/src/component/ui/mainNav";
+import DataTable from "@/src/component/ui/table";
 
 import {
   Box,
@@ -12,6 +22,8 @@ import {
   Text,
   useDisclosure,
 } from "@chakra-ui/react";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function LabWorkPage() {
   const {
@@ -30,46 +42,92 @@ export default function LabWorkPage() {
     onClose: onLabWorkClose,
   } = useDisclosure();
 
+  const params = useParams();
+  const docId = params.id as string;
+  const { setHeader } = useHeader();
+  const [data, setData] = useState<LaboratoryWork[]>([]);
+
+  const openLabModal = () => onLabOpen();
+  const openWorkModal = () => onWorkOpen();
+
+  useEffect(() => {
+    setHeader({
+      title: "Labwork",
+      actions: [
+        {
+          label: "Add Lab",
+          onClick: openLabModal,
+        },
+        {
+          label: "Add Work",
+          onClick: openWorkModal,
+        },
+      ],
+    });
+
+    return () => setHeader({ title: "", actions: [] });
+  }, []);
+
+  const fetchLabwork = async () => {
+    try {
+      // const workres = await getDoctorWork(docId);
+      // const labres = await getDoctorLabs(docId);
+      const master_res = await getDoctorLaboratoryWork(docId);
+      const formatData: LaboratoryWork[] = master_res.data.map(
+        (lb: LaboratoryWork) => ({
+          ...lb,
+          workName: lb.workName,
+          price: lb.price,
+          clinicName: lb.clinic?.clinicName,
+          labName: lb.lab?.labName,
+          fullName: lb.patient?.fullName,
+        }),
+      );
+      setData(formatData);
+      console.log(master_res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleDelete = async (lab: LaboratoryWork) => {
+    try {
+      await deleteLaboratoryWork(lab.id!);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(() => {
+    fetchLabwork();
+  }, []);
+
+  const labCol = [
+    { key: "workName", header: "Lab work" },
+    { key: "clinicName", header: "Clinic" },
+    { key: "fullName", header: "Patient name" },
+    { key: "labName", header: "Lab name" },
+    { key: "price", header: "Price" },
+  ];
+
   return (
     <>
-      <Box bg="gray.50" minH="100vh" p={8}>
-        <Flex justify="space-between" align="center" mb={6}>
-          <Flex gap={3}>
-            <Button variant="outline" colorScheme="blue" onClick={onLabOpen}>
-              Add Lab
-            </Button>
-
-            <Button variant="outline" colorScheme="blue" onClick={onWorkOpen}>
-              Add Work
-            </Button>
-          </Flex>
-        </Flex>
-
-        <Box
-          bg="white"
-          borderRadius="10px"
-          border="1px solid"
-          borderColor="gray.200"
-          minH="500px"
-          p={6}
-          boxShadow="sm"
-        >
-          <Flex justify="flex-end">
-            <Button colorScheme="blue" onClick={onLabWorkOpen}>
-              Add Lab Work
-            </Button>
-          </Flex>
-
-          <Flex h="400px" align="center" justify="center">
-            <Text fontSize="2xl" fontWeight="600" color="gray.500">
-              Add your work here
-            </Text>
-          </Flex>
-        </Box>
-      </Box>
-      <AddWorkModal isOpen={isWorkOpen} onClose={onWorkClose} />
-      <AddLabModal isOpen={isLabOpen} onClose={onLabClose} />
-      <AddLabWorkModal isOpen={isLabWorkOpen} onClose={onLabWorkClose} />
+      <DataTable
+        title={"Laboratory Work"}
+        columns={labCol}
+        data={data}
+        addButton={{ label: "Add Lab work", onClick: onLabWorkOpen }}
+        onDelete={(row) => handleDelete(row.id)}
+      />
+      <AddWorkModal
+        isOpen={isWorkOpen}
+        onClose={onWorkClose}
+        doctorId={docId}
+      />
+      <AddLabModal isOpen={isLabOpen} onClose={onLabClose} doctorId={docId} />
+      <AddLabWorkModal
+        isOpen={isLabWorkOpen}
+        onClose={onLabWorkClose}
+        doctorId={docId}
+      />
     </>
   );
 }

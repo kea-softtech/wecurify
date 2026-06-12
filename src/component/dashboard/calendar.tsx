@@ -29,7 +29,8 @@ export default function DashboardCalendar({ doctorId }: props) {
           bg="app.primary"
           color="white"
           onClick={() =>
-            router.push(`/doctor/${doctorId}/appointments/patient-login`)
+            router.push(`/doctor/${doctorId}/appointments/search-patient
+`)
           }
         >
           Schedule Appointment

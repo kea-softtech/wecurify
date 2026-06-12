@@ -2,6 +2,7 @@
 import { fetchAllServices } from "@/src/app/api/servicesapi";
 import ClinicForm from "@/src/component/forms/addClinicform";
 import { Box } from "@chakra-ui/react";
+import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 type Service = {
   id: string;
@@ -9,6 +10,8 @@ type Service = {
 };
 const AddClinicPage = () => {
   const [services, setServices] = useState<Service[]>([]);
+  const params = useParams();
+  const docId = params.id as string;
 
   useEffect(() => {
     getAllservices();
@@ -24,7 +27,7 @@ const AddClinicPage = () => {
 
   return (
     <Box maxH="100vh" overflowY="auto" p={4}>
-      <ClinicForm services={services} />
+      <ClinicForm services={services} doctorId={docId} />
     </Box>
   );
 };

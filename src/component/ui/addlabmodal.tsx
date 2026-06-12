@@ -22,9 +22,14 @@ import { insertLaboratory } from "@/src/app/api/labworkapi";
 type AddLabModalProps = {
   isOpen: boolean;
   onClose: () => void;
+  doctorId: string;
 };
 
-export default function AddLabModal({ isOpen, onClose }: AddLabModalProps) {
+export default function AddLabModal({
+  isOpen,
+  onClose,
+  doctorId,
+}: AddLabModalProps) {
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -32,6 +37,7 @@ export default function AddLabModal({ isOpen, onClose }: AddLabModalProps) {
   const [formData, setFormData] = useState<Laboratory>({
     labName: "",
     labContact: "",
+    doctorId: doctorId,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,6 +65,7 @@ export default function AddLabModal({ isOpen, onClose }: AddLabModalProps) {
       setFormData({
         labContact: "",
         labName: "",
+        doctorId,
       });
 
       onClose();

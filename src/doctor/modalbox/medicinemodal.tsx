@@ -13,6 +13,7 @@ import {
   FormControl,
   FormLabel,
   Input,
+  useToast,
 } from "@chakra-ui/react";
 import { useState } from "react";
 
@@ -31,7 +32,7 @@ export default function MedicineModal({
     name: "",
     mg: "",
   });
-
+  const toast = useToast();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setMedicine({
       ...medicine,
@@ -44,9 +45,15 @@ export default function MedicineModal({
       const payload = {
         name: medicine.name,
         mg: Number(medicine.mg),
-        doctorId, 
+        doctorId,
       };
       await addMedicine(payload);
+      toast({
+        description: "Medicine added",
+        duration: 3000,
+        status: "success",
+        position: "top-right",
+      });
       onClose();
     } catch (error) {
       console.error("Error saving medicine:", error);

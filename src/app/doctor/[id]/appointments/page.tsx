@@ -20,7 +20,8 @@ export default function AppointmentsPage() {
         {
           label: "Book Appointment",
           onClick: () => {
-            router.push(`/doctor/${doctorId}/appointments/patient-login`);
+            router.push(`/doctor/${doctorId}/appointments/search-patient
+`);
           },
         },
       ],

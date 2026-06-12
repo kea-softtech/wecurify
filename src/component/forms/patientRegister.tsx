@@ -24,6 +24,7 @@ import {
 import { EmailIcon, PhoneIcon } from "@chakra-ui/icons";
 
 import {
+  creatPatient,
   getPatientdetails,
   updatePatient,
   // updatePatient,
@@ -32,7 +33,7 @@ import { calculateAge } from "@/src/lib/helperfunction";
 import { bloodGroups, genderOptions } from "../constants/wecurify";
 
 interface RegistrationProps {
-  patientId: string;
+  patientId?: string;
 }
 
 function PatientRegistrationForm({ patientId }: RegistrationProps) {
@@ -55,33 +56,32 @@ function PatientRegistrationForm({ patientId }: RegistrationProps) {
   });
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const p = await getPatientdetails(patientId);
-
-        const res = p.data;
-
-        setFormData({
-          fullName: res?.fullName || "",
-          mobile: res?.mobile || "",
-          birthdate: res?.birthdate
-            ? new Date(res.birthdate).toISOString().split("T")[0]
-            : "",
-          age: res?.age?.toString() || "",
-          gender: res?.gender || "",
-          bloodGroup: res?.bloodGroup || "",
-          email: res?.email || "",
-          emergencyContact: res?.emergencyContact || "",
-          weight: res?.weight?.toString() || "",
-          height: res?.height?.toString() || "",
-          address: res?.address || "",
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     if (patientId) {
+      const fetchData = async () => {
+        try {
+          const p = await getPatientdetails(patientId);
+
+          const res = p.data;
+
+          setFormData({
+            fullName: res?.fullName || "",
+            mobile: res?.mobile || "",
+            birthdate: res?.birthdate
+              ? new Date(res.birthdate).toISOString().split("T")[0]
+              : "",
+            age: res?.age?.toString() || "",
+            gender: res?.gender || "",
+            bloodGroup: res?.bloodGroup || "",
+            email: res?.email || "",
+            emergencyContact: res?.emergencyContact || "",
+            weight: res?.weight?.toString() || "",
+            height: res?.height?.toString() || "",
+            address: res?.address || "",
+          });
+        } catch (error) {
+          console.error(error);
+        }
+      };
       fetchData();
     }
   }, [patientId]);
@@ -105,26 +105,51 @@ function PatientRegistrationForm({ patientId }: RegistrationProps) {
     try {
       setLoading(true);
 
-      await updatePatient(patientId, {
-        fullName: formData.fullName,
-        mobile: formData.mobile,
-        birthdate: formData.birthdate ? new Date(formData.birthdate) : null,
-        age: formData.age ? Number(formData.age) : null,
-        gender: formData.gender,
-        bloodGroup: formData.bloodGroup,
-        email: formData.email,
-        emergencyContact: formData.emergencyContact,
-        weight: formData.weight ? Number(formData.weight) : null,
-        height: formData.height ? Number(formData.height) : null,
-        address: formData.address,
-      });
+      if (patientId) {
+        await updatePatient(patientId, {
+          fullName: formData.fullName,
+          mobile: formData.mobile,
+          birthdate: formData.birthdate ? new Date(formData.birthdate) : null,
+          age: formData.age ? Number(formData.age) : null,
+          gender: formData.gender,
+          bloodGroup: formData.bloodGroup,
+          email: formData.email,
+          emergencyContact: formData.emergencyContact,
+          weight: formData.weight ? Number(formData.weight) : null,
+          height: formData.height ? Number(formData.height) : null,
+          address: formData.address,
+        });
 
-      toast({
-        title: "Patient updated successfully",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
-      });
+        toast({
+          title: "Patient updated successfully",
+          status: "success",
+          duration: 3000,
+          isClosable: true,
+          position: "top-right",
+        });
+      } else {
+        await creatPatient({
+          fullName: formData.fullName,
+          mobile: formData.mobile,
+          mpin: "123456",
+          birthdate: formData.birthdate ? new Date(formData.birthdate) : null,
+          age: formData.age ? Number(formData.age) : null,
+          gender: formData.gender,
+          bloodGroup: formData.bloodGroup,
+          email: formData.email,
+          emergencyContact: formData.emergencyContact,
+          weight: formData.weight ? Number(formData.weight) : null,
+          height: formData.height ? Number(formData.height) : null,
+          address: formData.address,
+        });
+        toast({
+          title: "Patient added successfully",
+          status: "success",
+          duration: 3000,
+          isClosable: true,
+          position: "top-right",
+        });
+      }
     } catch (error) {
       console.error(error);
 

@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 
 const page = () => {
   const params = useParams();
-  const id = params.clinicId as string;
+  const id = params.id as string;
   const [docs, setDocs] = useState<Docs[]>([]);
   useEffect(() => {
     const fetch = async () => {
@@ -22,7 +22,7 @@ const page = () => {
       <DocumentUpload
         entityId={id}
         entityType="CLINIC"
-        redirectPath={`/doctor/clinic`}
+        redirectPath={`/doctor/${id}/edit`}
         docTypes={[{ label: "Image", value: "image" }]}
         initialDocs={docs}
       />

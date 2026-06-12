@@ -42,9 +42,10 @@ import { getAllPatients } from "@/src/app/api/patientApi";
 type Props = {
   isOpen: boolean;
   onClose: () => void;
+  doctorId: string;
 };
 
-export default function AddLabWorkModal({ isOpen, onClose }: Props) {
+export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
   const toast = useToast();
 
   const [labs, setLabs] = useState<Laboratory[]>([]);
@@ -65,6 +66,7 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
     givenDate: new Date(),
     receivedDate: new Date(),
     comment: "",
+    doctorId: doctorId,
   });
 
   useEffect(() => {
@@ -136,6 +138,7 @@ export default function AddLabWorkModal({ isOpen, onClose }: Props) {
         givenDate: new Date(),
         receivedDate: new Date(),
         comment: "",
+        doctorId,
       });
 
       onClose();

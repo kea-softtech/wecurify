@@ -1,7 +1,6 @@
 "use client";
 import BookSlotPage from "@/src/component/main/appointment/bookslot";
 import { useParams } from "next/navigation";
-import React from "react";
 
 const BookSloPage = () => {
   const params = useParams();
@@ -10,7 +9,7 @@ const BookSloPage = () => {
   const cId = params.clinicId as string;
   return (
     <>
-      <BookSlotPage clinicId={cId} />
+      <BookSlotPage clinicId={cId} doctorId={docId} patientId={pId} />
     </>
   );
 };

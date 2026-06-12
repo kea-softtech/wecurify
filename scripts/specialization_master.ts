@@ -2,7 +2,6 @@ import fs from "fs";
 import path from "path";
 import cuid from "cuid";
 import { PrismaClient } from "@prisma/client";
-
 const prisma = new PrismaClient();
 const filePath = path.join(__dirname, "specializations_master.json");
 
@@ -21,7 +20,6 @@ async function run() {
   });
 
   console.log("Specializations imported successfully");
-  await prisma.$disconnect();
 }
 
 run().catch((e) => {

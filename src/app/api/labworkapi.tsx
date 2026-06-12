@@ -11,6 +11,9 @@ export const insertWork = async (data: Work) => {
 export const getAllWork = async () => {
   return apiRequest("Work", "GET");
 };
+export const getDoctorWork = async (did: string) => {
+  return apiRequest(`Work?doctorId=${did}`, "GET");
+};
 export const insertLaboratory = async (data: Laboratory) => {
   return apiRequest("Laboratory", "POST", data);
 };
@@ -18,8 +21,16 @@ export const insertLaboratory = async (data: Laboratory) => {
 export const getAllLabs = async () => {
   return apiRequest("Laboratory", "GET");
 };
+
+export const getDoctorLabs = async (did: string) => {
+  return apiRequest(`Laboratory?doctorId=${did}`, "GET");
+};
 export const insertLaboratoryWork = async (data: LaboratoryWork) => {
   return apiRequest("LaboratoryWork", "POST", data);
+};
+
+export const getDoctorLaboratoryWork = async (id: string) => {
+  return apiRequest(`LaboratoryWork?doctorId=${id}`, "GET");
 };
 
 //  <FormControl>
@@ -39,3 +50,9 @@ export const insertLaboratoryWork = async (data: LaboratoryWork) => {
 //                 You can only upload a maximum of 2 files.
 //               </Text>
 //             </FormControl>
+
+export const deleteLaboratoryWork = async (id: string) => {
+  return apiRequest(`LaboratoryWork`, "DELETE", {
+    where: { id: id },
+  });
+};

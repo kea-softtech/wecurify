@@ -19,8 +19,11 @@ async function run() {
       amount: Number(doc.amount),
       frequency: doc.frequency ? Number(doc.frequency) : null,
       status: Boolean(doc.status),
-      features: doc.features ?? [],
+      features: Array.isArray(doc.features)
+        ? doc.features.join(", ")
+        : doc.features,
       createdAt: new Date(),
+      updatedAt: new Date(),
     }));
 
     await prisma.subscriptionplans.createMany({

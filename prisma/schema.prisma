@@ -11,7 +11,7 @@ datasource db {
 model DoctorDegree {
   id   String @id @default(cuid())
   name String @unique @db.VarChar(255)
-
+ eduaction DoctorEducation[]
   @@map("doctor_degrees")
 }
 
@@ -78,6 +78,9 @@ model Clinic {
   services      ClinicService[]
   document      Document[]
   labwork       LaboratoryWork[]
+  appointments Appointment[]
+  doctorId String?
+  doctor    doctors?        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@map("clinics")
 }
@@ -130,7 +133,7 @@ model ClinicSlots {
   createdAt DateTime    @default(now())
   shiftId   String
   shift     ClinicShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
-
+  appointments Appointment[]
   @@unique([shiftId, startTime])
   @@map("clinic_slots")
 }
@@ -153,20 +156,27 @@ model doctors {
   namespace        String?
   personalEmail    String?
   photo            String?
+  appointments Appointment[]
+  clinics Clinic[]
+  labwork LaboratoryWork[]
+  work Work[]
+  labs Laboratory[]
 }
 
 model DoctorEducation {
   id             String   @id @default(cuid())
   doctorId       String
-  degree         String
-  specialization String?
+  degreeId         String
+  specializationId String
   college        String?
   completionYear Int?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   doctor         doctors  @relation(fields: [doctorId], references: [id])
+  degree         DoctorDegree  @relation(fields: [degreeId], references: [id])
+  specialization specialization  @relation(fields: [specializationId], references: [id])
 
-  @@index([doctorId], map: "doctor_education_doctorId_fkey")
+  @@index([doctorId,specializationId,degreeId])
   @@map("doctor_education")
 }
 model DoctorExperience {
@@ -219,6 +229,7 @@ model Patient {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   labwork          LaboratoryWork[]
+  appointments Appointment[]
 
   @@map("patients")
 }
@@ -252,8 +263,9 @@ model Document {
 }
 
 model specialization {
-  id             String   @id
+  id             String   @id @default(cuid())
   specialization String   @unique @db.VarChar(255)
+  education DoctorEducation[]
   createdAt      DateTime @default(now())
 }
 
@@ -262,6 +274,9 @@ model Work {
   workType  String
   workPrice Decimal?         @db.Decimal(10, 2)
   labwork   LaboratoryWork[]
+  doctorId String
+  doctor      doctors    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
 
   @@map("work")
 }
@@ -271,6 +286,9 @@ model Laboratory {
   labName    String
   labContact String
   labwork    LaboratoryWork[]
+  doctorId String
+  doctor      doctors    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
 
   @@map("laboratory")
 }
@@ -287,16 +305,47 @@ model LaboratoryWork {
   givenDate    DateTime
   workName     String
   patientId    String
+  doctorId    String
   clinic       Clinic     @relation(fields: [clinicId], references: [id], onDelete: Cascade)
   lab          Laboratory @relation(fields: [labId], references: [id], onDelete: Cascade)
   patient      Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
   work         Work       @relation(fields: [workId], references: [id], onDelete: Cascade)
+  doctor      doctors    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([workId, labId, clinicId])
   @@index([clinicId], map: "laboratory_work_clinicId_fkey")
   @@index([labId], map: "laboratory_work_labId_fkey")
   @@index([patientId], map: "laboratory_work_patientId_fkey")
   @@map("laboratory_work")
+}
+
+model Appointment{
+  id String @id @default(cuid())
+  doctorId String
+  clinicId String
+  slotId String
+  patientId String
+  status AppointmentStatus @default(ONGOING)
+  appointmentDate DateTime
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor doctors @relation(fields:[doctorId], references:[id],onDelete:Cascade)
+  clinic Clinic @relation(fields:[clinicId], references:[id],onDelete:Cascade)
+  slot ClinicSlots @relation(fields:[slotId], references:[id],onDelete:Cascade)
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,doctorId,patientId,slotId,clinicId])
+  @@map("Appointment")
+}
+
+enum AppointmentStatus {
+  INCOMPLETE
+  IN_PROGRESS
+  ONGOING
+  COMPLETED
+  DUEPAYMENT
+  CANCELLED
 }
 
 enum Role {

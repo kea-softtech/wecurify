@@ -23,9 +23,14 @@ import { insertWork } from "@/src/app/api/labworkapi";
 type AddWorkModalProps = {
   isOpen: boolean;
   onClose: () => void;
+  doctorId: string;
 };
 
-export default function AddWorkModal({ isOpen, onClose }: AddWorkModalProps) {
+export default function AddWorkModal({
+  isOpen,
+  onClose,
+  doctorId,
+}: AddWorkModalProps) {
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -33,6 +38,7 @@ export default function AddWorkModal({ isOpen, onClose }: AddWorkModalProps) {
   const [formData, setFormData] = useState<Work>({
     workType: "",
     workPrice: "",
+    doctorId: doctorId,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -62,6 +68,7 @@ export default function AddWorkModal({ isOpen, onClose }: AddWorkModalProps) {
       setFormData({
         workType: "",
         workPrice: "",
+        doctorId,
       });
 
       onClose();

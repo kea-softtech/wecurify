@@ -20,6 +20,12 @@ import AddMedicineScreen from "@/src/doctor/addmedicine";
 import Sidebar from "@/src/component/ui/sidebar";
 import MainNav from "@/src/component/ui/mainNav";
 import { ArrowLeftIcon } from "@chakra-ui/icons";
+import AddClinicPage from "../clinic/add/page";
+import MedicineList from "@/src/component/lists/medicinelist";
+import TreatmentList from "@/src/component/lists/treatmentlist";
+import DoctorEducationList from "@/src/component/lists/educationlist";
+import ExperienceList from "@/src/component/lists/experiencelist";
+import ClinicList from "@/src/component/lists/cliniclist";
 
 export default function EditDoctor() {
   const params = useParams();
@@ -38,7 +44,7 @@ export default function EditDoctor() {
   const goToMedicine = () => setTabValue(5);
 
   return (
-    <Flex minH="100vh">
+    <Flex minH="100vh" maxW="100vw">
       {/* <MainNav
         title="Doctor Information"
         leftContent={
@@ -66,58 +72,55 @@ export default function EditDoctor() {
           </Button>
         }
       /> */}
+      <Box w="100%" p={6}>
+        <Tabs
+          index={tabValue}
+          onChange={handleChange}
+          variant="enclosed"
+          colorScheme="blue"
+        >
+          <TabList>
+            <Tab>Personal Information</Tab>
+            <Tab>Educational Details</Tab>
+            <Tab>Professional Experience</Tab>
+            <Tab>Clinic</Tab>
+            <Tab>Treatment</Tab>
+            <Tab>Medicine</Tab>
+          </TabList>
 
-      <Flex flex="1">
-        <Box w="16%" bg="white" boxShadow="sm">
-          <Sidebar doctorId={doctorId} />
-        </Box>
+          <TabPanels>
+            <TabPanel>
+              <DoctorDetails data={goToEducation} doctorId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              {/* <DoctorEducationScreen
+                data={goToExperience}
+                doctorId={doctorId}
+              /> */}
+              <DoctorEducationList docId={doctorId} />
+            </TabPanel>
 
-        <Box w="84%" p={6}>
-          <Tabs
-            index={tabValue}
-            onChange={handleChange}
-            variant="enclosed"
-            colorScheme="blue"
-          >
-            <TabList>
-              <Tab>Personal Information</Tab>
-              <Tab>Educational Details</Tab>
-              <Tab>Professional Experience</Tab>
-              <Tab>Clinic</Tab>
-              <Tab>Treatment</Tab>
-              <Tab>Medicine</Tab>
-            </TabList>
-
-            <TabPanels>
-              <TabPanel>
-                <DoctorDetails data={goToEducation} doctorId={doctorId} />
-              </TabPanel>
-              <TabPanel>
-                <DoctorEducationScreen
-                  data={goToExperience}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>
-                <DoctorExperienceScreen
-                  data={goToTreatment}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>{/* Clinic screen goes here */}</TabPanel>
-              <TabPanel>
-                <DoctorTreatmentScreen
-                  data={goToMedicine}
-                  doctorId={doctorId}
-                />
-              </TabPanel>
-              <TabPanel>
-                <AddMedicineScreen doctorId={doctorId} />
-              </TabPanel>
-            </TabPanels>
-          </Tabs>
-        </Box>
-      </Flex>
+            <TabPanel>
+              {/* <DoctorExperienceScreen
+                data={goToTreatment}
+                doctorId={doctorId}
+              /> */}
+              <ExperienceList docId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              <ClinicList doctorId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              {/* <DoctorTreatmentScreen data={goToMedicine} doctorId={doctorId} /> */}
+              <TreatmentList docId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              {/* <AddMedicineScreen doctorId={doctorId} /> */}
+              <MedicineList docId={doctorId} />
+            </TabPanel>
+          </TabPanels>
+        </Tabs>
+      </Box>
     </Flex>
   );
 }

@@ -1,3 +1,10 @@
+import { DoctorData } from "@/src/app/api/doctorapi";
+import {
+  DoctorDegree,
+  doctors,
+  specialization,
+} from "@/src/generated/prisma/client";
+
 export interface Docs {
   id: string;
   hospitalId: string;
@@ -11,13 +18,16 @@ export interface Work {
   id?: string;
   workType: string;
   workPrice: string;
+  doctorId: string;
 }
 export interface Laboratory {
   id?: string;
   labName: string;
   labContact: string;
+  doctorId: string;
 }
 export interface LaboratoryWork {
+  id?: string;
   workName: string;
   workId: string;
   labId: string;
@@ -25,9 +35,13 @@ export interface LaboratoryWork {
   contact: string;
   patientId: string; // later replace with patient Id by creating relation
   clinicId: string;
+  doctorId: string;
   givenDate: Date;
   receivedDate: Date;
   comment?: string;
+  lab?: Laboratory;
+  clinic?: ClinicGeneralInfo;
+  patient?: Patient;
 }
 export const DAYS = [
   "MONDAY",
@@ -42,6 +56,7 @@ export const DAYS = [
 export type DayOfWeek = (typeof DAYS)[number];
 
 export type Shift = {
+  id?: string;
   shiftName?: string;
   startTime: string;
   endTime: string;
@@ -49,6 +64,7 @@ export type Shift = {
 };
 
 export type Schedule = {
+  id?: string;
   dayOfWeek: DayOfWeek;
   shifts: Shift[];
 };
@@ -62,6 +78,7 @@ export type ClinicPayload = {
   IFSCcode?: string;
   services: string[];
   schedules: Schedule[];
+  doctorId: string;
   documents?: {
     entityType: "CLINIC";
     docType: string;
@@ -253,4 +270,74 @@ export interface AddMedicine {
   name: string;
   mg: number;
   doctorId: string;
+}
+
+export interface AppointmentIB {
+  id: string;
+  appointmentDate: string;
+  name: string;
+  mobile: string;
+  clinicName: string;
+  doctorName: string;
+  startTime: string;
+}
+
+export interface Appointment {
+  id: string;
+  appointmentDate: string;
+  name: string;
+  patient: Patient;
+  doctor: doctors;
+  clinic: ClinicGeneralInfo;
+  slot: ClinicSlot;
+}
+
+export const formatDate = (date: string) => {
+  return new Date(date).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+export const formatTime = (date: string) => {
+  return new Date(date).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
+export interface MedicineIB {
+  id: string;
+  name: string;
+  mg: number;
+}
+
+export interface TreatmentIB {
+  id: string;
+  name: string;
+  fees: number;
+}
+export interface EducationIB {
+  id: string;
+  degree: string;
+  specialization: string;
+  college: string;
+  completionYear: string;
+}
+
+export interface ExperienceIB {
+  id: string;
+  startYear: string;
+  endYear: string;
+  clinic: string;
+  description: string;
+}
+
+export interface Education {
+  id: string;
+  degree: DoctorDegree;
+  specialization: specialization;
+  college: string;
+  completionYear: string;
 }

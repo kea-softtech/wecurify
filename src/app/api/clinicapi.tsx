@@ -23,6 +23,9 @@ export const updateClinic = async (data: ClinicPayload) => {
 };
 export const getAllClinics = () => apiRequest("Clinic", "GET");
 
+export const getDocorClinics = (docId: string) =>
+  apiRequest(`Clinic?doctorId=${docId}`, "GET");
+
 export const getClinicById = async (clinicId: string) => {
   return apiRequest(`Clinic?id=${clinicId}`, "GET");
 };
@@ -201,4 +204,43 @@ export const getSlotByShiftId = async (shiftId: string) => {
 };
 export const getShiftBySchedule = async (scheduleId: string) => {
   return apiRequest(`ClinicShift?scheduleId=${scheduleId}`, "GET");
+};
+
+export const updateSlotStatus = async (
+  id: string,
+  data: {
+    isBooked?: boolean;
+  },
+) => {
+  return apiRequest(`ClinicSlots`, "PUT", {
+    where: { id: id },
+    data: data,
+  });
+};
+
+export const createAppointment = async (data: {
+  clinicId: string;
+  slotId: string;
+  patientId: string;
+  doctorId: string;
+  appointmentDate: string;
+}) => {
+  return apiRequest(`Appointment`, "POST", data);
+};
+
+export const getDoctorAppointmets = async (id: string) => {
+  return apiRequest(`Appointment?doctorId=${id}`, "GET");
+};
+
+export const getClinicAppointmets = async (id: string) => {
+  return apiRequest(`Appointment?clinicId=${id}`, "GET");
+};
+
+export const getClinicAppointmetsWithStatus = async (
+  id: string,
+  status: string,
+) => {
+  return apiRequest(`Appointment?status=${status}`, "GET", {
+    where: { clinicId: id },
+  });
 };
