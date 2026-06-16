@@ -2,7 +2,7 @@
 import {
   getClinicAppointmets,
   getDocorClinics,
-  getDoctorAppointmets,
+  getDoctorAppointments,
 } from "@/src/app/api/clinicapi";
 import {
   Appointment,

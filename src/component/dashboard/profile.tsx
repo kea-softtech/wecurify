@@ -1,5 +1,6 @@
 "use client";
 
+import { getDoctorAppointments } from "@/src/app/api/clinicapi";
 import { getDoctor } from "@/src/app/api/doctorapi";
 import { Avatar, Box, Divider, SimpleGrid, Text } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
@@ -18,11 +19,13 @@ export default function DoctorProfileCard({
   doctorId,
 }: DoctorProfileCardProps) {
   const [doctor, setDoctor] = useState<Doctor | null>(null);
-
+  const [apt, setApt] = useState(0);
   useEffect(() => {
     async function fetchDoctor() {
       try {
         const data = await getDoctor(doctorId);
+        const adata = await getDoctorAppointments(doctorId);
+        setApt(adata?.pagination?.total);
         console.log("Doctor data fetched:", data);
         setDoctor(data.data);
       } catch (err) {
@@ -52,7 +55,7 @@ export default function DoctorProfileCard({
 
       <SimpleGrid columns={2} spacing={3}>
         <Box bg="gray.100" p={4} borderRadius="md">
-          <Text fontSize="2xl">{doctor?.appointments ?? "-"}</Text>
+          <Text fontSize="2xl">{apt}</Text>
           <Text>Appointments</Text>
         </Box>
 

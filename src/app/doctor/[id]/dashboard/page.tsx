@@ -9,6 +9,7 @@ import { EditIcon } from "@chakra-ui/icons";
 import { useParams, useRouter } from "next/navigation";
 import { useHeader } from "@/src/component/ui/headercontext";
 import { useEffect } from "react";
+import DoctorAppointmentCalendar from "@/src/component/main/appointment/appointmentcalendar";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -61,7 +62,8 @@ export default function DashboardPage() {
           gap={4}
         >
           <GridItem>
-            <DashboardCalendar doctorId={doctorId} />
+            {/* <DashboardCalendar doctorId={doctorId} /> */}
+            <DoctorAppointmentCalendar doctorId={doctorId} />
           </GridItem>
 
           <GridItem>

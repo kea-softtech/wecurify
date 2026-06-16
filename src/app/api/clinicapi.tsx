@@ -228,7 +228,7 @@ export const createAppointment = async (data: {
   return apiRequest(`Appointment`, "POST", data);
 };
 
-export const getDoctorAppointmets = async (id: string) => {
+export const getDoctorAppointments = async (id: string) => {
   return apiRequest(`Appointment?doctorId=${id}`, "GET");
 };
 
@@ -242,5 +242,14 @@ export const getClinicAppointmetsWithStatus = async (
 ) => {
   return apiRequest(`Appointment?status=${status}`, "GET", {
     where: { clinicId: id },
+  });
+};
+
+export const getDoctorAppointmentsByClinic = async (
+  did: string,
+  cid: string,
+) => {
+  return apiRequest(`Appointment`, "GET", {
+    where: { clinicId: cid, doctorId: did },
   });
 };

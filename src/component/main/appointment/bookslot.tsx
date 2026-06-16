@@ -160,9 +160,9 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
         appointmentDate: selectedDate?.date.toISOString() || "",
       });
 
-      await updateSlotStatus(selectedSlot.id, {
-        isBooked: true,
-      });
+      // await updateSlotStatus(selectedSlot.id, {
+      //   isBooked: true,
+      // });
 
       await fetchClinic();
       onClose();
