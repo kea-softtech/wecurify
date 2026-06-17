@@ -13,11 +13,14 @@ import {
   Heading,
   HStack,
   Icon,
+  IconButton,
   SimpleGrid,
   Stack,
   Text,
+  Tooltip,
   VStack,
 } from "@chakra-ui/react";
+import { FaRegCalendarPlus } from "react-icons/fa";
 
 import {
   FiCalendar,
@@ -84,18 +87,32 @@ export default function PatientProfile({ patient, onEdit, onBooking }: Props) {
               </VStack>
             </HStack>
 
-            <VStack>
-              <Button leftIcon={<FiEdit />} colorScheme="blue" onClick={onEdit}>
-                Edit Profile
-              </Button>
-              <Button
-                leftIcon={<FiEdit />}
+            <HStack>
+              {/* <Button leftIcon={<FiEdit />} colorScheme="blue" onClick={onEdit}> Edit Profile </Button> */}
+              <Tooltip label="Edit profile">
+                <IconButton
+                  aria-label="Edit Profile"
+                  icon={<FiEdit />}
+                  colorScheme="blue"
+                  onClick={onEdit}
+                />
+              </Tooltip>
+              {/* <Button
+                leftIcon={<FaRegCalendarPlus />}
                 colorScheme="blue"
                 onClick={onBooking}
               >
                 Book Appointment
-              </Button>
-            </VStack>
+              </Button> */}
+              <Tooltip label="Book appointment">
+                <IconButton
+                  aria-label="Book appointment"
+                  icon={<FaRegCalendarPlus />}
+                  colorScheme="blue"
+                  onClick={onBooking}
+                />
+              </Tooltip>
+            </HStack>
           </Flex>
         </CardBody>
       </Card>

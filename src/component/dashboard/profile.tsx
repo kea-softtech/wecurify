@@ -20,6 +20,7 @@ export default function DoctorProfileCard({
 }: DoctorProfileCardProps) {
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [apt, setApt] = useState(0);
+  // connst[(PatientCard, setspt)];
   useEffect(() => {
     async function fetchDoctor() {
       try {

@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 
 const page = () => {
   const params = useParams();
-  const id = params.id as string;
+  const id = params.clinicId as string;
   const [docs, setDocs] = useState<Docs[]>([]);
   useEffect(() => {
     const fetch = async () => {

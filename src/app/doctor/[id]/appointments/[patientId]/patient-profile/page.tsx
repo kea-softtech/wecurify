@@ -9,7 +9,7 @@ const PatientProfilePage = () => {
   const params = useParams();
   const id = params.patientId as string;
   const docId = params.id as string;
-  const [patient, setPatient] = useState<Patient | null>(null);
+  const [patient, setPatient] = useState<Patient>();
 
   useEffect(() => {
     const fetch = async () => {
@@ -28,9 +28,9 @@ const PatientProfilePage = () => {
   };
   return (
     <>
-      {patient && (
+      {patient ? (
         <PatientProfile patient={patient} onBooking={handleBooking} />
-      )}
+      ) : null}
     </>
   );
 };

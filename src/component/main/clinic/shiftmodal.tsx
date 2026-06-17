@@ -30,13 +30,12 @@ import {
   createShift,
   updateShift,
   deleteShift,
-  deleteSlot,
   getSlotByShiftId,
-  getShiftBySchedule,
 } from "@/src/app/api/clinicapi";
 import { ClinicShiftPayload, ClinicSlot } from "../../constants/wecurify";
 import { formatTimeForInput } from "@/src/lib/helperfunction";
 import SlotModal from "./shiftslotmodal";
+import SlotEditorModal from "./sloteditor";
 
 interface ShiftModalProps {
   isOpen: boolean;
@@ -64,10 +63,40 @@ export default function ShiftModal({
   });
 
   const [slots, setSlots] = useState<ClinicSlot[]>([]);
-  const [selectedSlot, setSelectedSlot] = useState<ClinicSlot | null>(null);
 
-  const [isSlotModalOpen, setIsSlotModalOpen] = useState(false);
+  const generatedSlots = (() => {
+    if (!formData.startTime || !formData.endTime || !formData.slotDuration)
+      return [];
 
+    const result = [];
+
+    const start = new Date(`2000-01-01T${formData.startTime}:00`);
+
+    const end = new Date(`2000-01-01T${formData.endTime}:00`);
+
+    let current = new Date(start);
+
+    while (current < end) {
+      const slotStart = new Date(current);
+
+      current = new Date(current.getTime() + formData.slotDuration * 60000);
+
+      if (current > end) break;
+
+      result.push({
+        start: slotStart.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        end: current.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      });
+    }
+
+    return result;
+  })();
   useEffect(() => {
     if (shift) {
       setFormData({
@@ -92,11 +121,16 @@ export default function ShiftModal({
       setSlots([]);
     }
   }, [shift, scheduleId, isOpen]);
-
+  useEffect(() => {
+    if (shift?.id) {
+      fetchSlots();
+    }
+  }, [shift?.id]);
   const fetchSlots = async () => {
+    if (!shift?.id) return;
+
     try {
-      const res = await getSlotByShiftId(shift?.id!);
-      const schedule = await getShiftBySchedule(scheduleId);
+      const res = await getSlotByShiftId(shift.id);
       setSlots(res.data);
     } catch (error) {
       console.error(error);
@@ -115,7 +149,8 @@ export default function ShiftModal({
           slotDuration: formData.slotDuration,
           scheduleId,
         });
-        fetchSlots();
+
+        await fetchSlots();
       } else {
         await createShift({
           scheduleId,
@@ -124,7 +159,6 @@ export default function ShiftModal({
           endTime: formData.endTime,
           slotDuration: formData.slotDuration,
         });
-        fetchSlots();
       }
 
       await onSuccess();
@@ -167,21 +201,6 @@ export default function ShiftModal({
     onClose();
   };
 
-  const handleDeleteSlot = async (slotId: string) => {
-    try {
-      await deleteSlot(slotId);
-      fetchSlots();
-      await onSuccess();
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleEditSlot = (slotId: string) => {
-    console.log("edit slot", slotId);
-
-    // open SlotModal here later
-  };
   return (
     <>
       <Modal isOpen={isOpen} onClose={handleClose} size="4xl">
@@ -256,7 +275,7 @@ export default function ShiftModal({
 
               <VStack width="100%" align="stretch">
                 <HStack justify="space-between">
-                  <Text fontWeight="bold" fontSize="md">
+                  {/* <Text fontWeight="bold" fontSize="md">
                     Slots
                   </Text>
 
@@ -269,69 +288,56 @@ export default function ShiftModal({
                     }}
                   >
                     Add Slot
-                  </Button>
+                  </Button> */}
+                  <HStack justify="space-between">
+                    <Text fontWeight="bold" fontSize="md">
+                      Slots
+                    </Text>
+
+                    <Text fontSize="sm" color="gray.500">
+                      {shift ? "Generated slots" : "Preview of generated slots"}
+                    </Text>
+                  </HStack>
                 </HStack>
 
-                <TableContainer
-                  borderWidth="1px"
-                  borderRadius="md"
-                  maxH="250px"
-                  overflowY="auto"
-                >
-                  <Table size="sm">
-                    <Thead>
+                <Table size="sm">
+                  <Thead>
+                    <Tr>
+                      <Th>Start</Th>
+                      <Th>End</Th>
+                      <Th>Status</Th>
+                    </Tr>
+                  </Thead>
+
+                  <Tbody>
+                    {shift
+                      ? slots.map((slot) => (
+                          <Tr key={slot.id}>
+                            <Td>{formatTimeForInput(slot.startTime)}</Td>
+
+                            <Td>{formatTimeForInput(slot.endTime)}</Td>
+
+                            <Td>{slot.isBooked ? "Booked" : "Available"}</Td>
+                          </Tr>
+                        ))
+                      : generatedSlots.map((slot, index) => (
+                          <Tr key={index}>
+                            <Td>{slot.start}</Td>
+                            <Td>{slot.end}</Td>
+                            <Td>Available</Td>
+                          </Tr>
+                        ))}
+
+                    {((shift && slots.length === 0) ||
+                      (!shift && generatedSlots.length === 0)) && (
                       <Tr>
-                        <Th>Start</Th>
-                        <Th>End</Th>
-                        <Th>Booked</Th>
-                        <Th>Actions</Th>
+                        <Td colSpan={3} textAlign="center">
+                          No slots generated
+                        </Td>
                       </Tr>
-                    </Thead>
-
-                    <Tbody>
-                      {slots.map((slot) => (
-                        <Tr key={slot.id}>
-                          <Td>{formatTimeForInput(slot.startTime)}</Td>
-
-                          <Td>{formatTimeForInput(slot.endTime)}</Td>
-
-                          <Td>{slot.isBooked ? "Yes" : "No"}</Td>
-
-                          <Td>
-                            <HStack>
-                              <IconButton
-                                aria-label="Edit Slot"
-                                icon={<EditIcon />}
-                                size="xs"
-                                colorScheme="blue"
-                                onClick={() => {
-                                  setSelectedSlot(slot);
-                                  setIsSlotModalOpen(true);
-                                }}
-                              />
-
-                              <IconButton
-                                size="xs"
-                                aria-label="Delete Slot"
-                                icon={<DeleteIcon />}
-                                colorScheme="red"
-                                onClick={() => handleDeleteSlot(slot.id)}
-                              />
-                            </HStack>
-                          </Td>
-                        </Tr>
-                      ))}
-
-                      {slots.length === 0 && (
-                        <Tr>
-                          <Td colSpan={4} textAlign="center">
-                            No slots found
-                          </Td>
-                        </Tr>
-                      )}
-                    </Tbody>
-                  </Table>
-                </TableContainer>
+                    )}
+                  </Tbody>
+                </Table>
               </VStack>
             </VStack>
           </ModalBody>
@@ -362,19 +368,6 @@ export default function ShiftModal({
           </ModalFooter>
         </ModalContent>
       </Modal>
-
-      <SlotModal
-        isOpen={isSlotModalOpen}
-        onClose={() => {
-          setIsSlotModalOpen(false);
-          setSelectedSlot(null);
-        }}
-        shiftId={shift?.id ?? ""}
-        slot={selectedSlot}
-        onSuccess={async () => {
-          await onSuccess();
-        }}
-      />
     </>
   );
 }

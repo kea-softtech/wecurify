@@ -65,7 +65,7 @@ export async function uploadDocument(params: UploadDocumentParams) {
 
     //console.log("api--------", data);
     return data;
-  } catch (error: any) {
+  } catch (error) {
     console.error("uploadDocument error:", error);
     throw error;
   }

@@ -3,9 +3,11 @@ import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
 import {
   createClinic,
+  createShiftWithSlots,
   insertClinicScheduleWithSlots,
   updateClinicScheduleWithSlots,
   updateClinicServices,
+  updateShiftWithSlots,
 } from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
@@ -64,6 +66,10 @@ export async function POST(
       return NextResponse.json({ data: schedule });
     }
 
+    if (validmodel === "ClinicShift") {
+      const shift = await createShiftWithSlots(body);
+      return NextResponse.json({ data: shift });
+    }
     console.log("MODEL RECEIVED:", model);
     console.log("PRISMA OBJECT:", prisma[model as keyof typeof prisma]);
     const created = await crud.create(validmodel as keyof typeof prisma, body);
@@ -290,6 +296,13 @@ export async function PUT(
         updatedData,
       );
 
+      return NextResponse.json({
+        data: update,
+      });
+    }
+    if (validmodel === "ClinicShift") {
+      const id = where?.id;
+      const update = updateShiftWithSlots(id, updatedData);
       return NextResponse.json({
         data: update,
       });

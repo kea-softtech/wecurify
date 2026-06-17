@@ -2,13 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 
-import { useDisclosure } from "@chakra-ui/react";
+import { IconButton, Tooltip, useDisclosure } from "@chakra-ui/react";
 
 import { getAllClinics, getDocorClinics } from "@/src/app/api/clinicapi";
 
 import DataTable from "../ui/table";
 import ClinicScheduleDrawer from "../ui/slotModal";
 import { useRouter } from "next/navigation";
+import { TimeIcon } from "@chakra-ui/icons";
 
 export interface Slot {
   id: string;
@@ -95,6 +96,10 @@ const ClinicList = ({ doctorId }: props) => {
     },
   ];
 
+  const hadndleSchedule = (clinic: ClinicData) => {
+    router.push(`/doctor/${doctorId}/clinic/${clinic.id}/edit/schedule`);
+  };
+
   return (
     <>
       <DataTable
@@ -105,6 +110,23 @@ const ClinicList = ({ doctorId }: props) => {
         onEdit={handleEdit}
         loading={loading}
         addButton={{ label: "Add Clinic", onClick: handleAdd }}
+        extraActions={(row: ClinicData) => (
+          <>
+            <Tooltip label="Manage Schedule" fontSize="sm">
+              <IconButton
+                aria-label="Manage Schedule"
+                icon={<TimeIcon />}
+                size="sm"
+                variant="ghost"
+                onClick={() => hadndleSchedule(row)}
+                _hover={{
+                  bg: "blue.400",
+                  color: "white",
+                }}
+              />
+            </Tooltip>
+          </>
+        )}
       />
 
       <ClinicScheduleDrawer

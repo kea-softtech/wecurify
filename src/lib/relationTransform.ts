@@ -1,5 +1,8 @@
 import { prisma } from "@/src/lib/dbconnection";
-import { ClinicSchedulePayload } from "../component/constants/wecurify";
+import {
+  ClinicSchedulePayload,
+  ClinicShiftPayload,
+} from "../component/constants/wecurify";
 import { generateSlots } from "./helperfunction";
 // import { ClinicPayload } from "../app/api/clinicapi";
 export function transformRelations(model: string, body: any) {
@@ -254,8 +257,8 @@ export const updateClinicScheduleWithSlots = async (
       where: {
         scheduleId,
       },
-      select: {
-        id: true,
+      include: {
+        slots: true,
       },
     });
 
@@ -265,28 +268,55 @@ export const updateClinicScheduleWithSlots = async (
       (shift) => !incomingIds.includes(shift.id),
     );
 
-    if (shiftsToDelete.length > 0) {
+    // Delete removed shifts
+    for (const shift of shiftsToDelete) {
+      const bookedSlots = shift.slots.filter((slot) => slot.isBooked);
+
+      if (bookedSlots.length > 0) {
+        throw new Error(
+          `Cannot delete shift "${shift.shiftName}" because it contains booked slots.`,
+        );
+      }
+
       await tx.clinicSlots.deleteMany({
         where: {
-          shiftId: {
-            in: shiftsToDelete.map((s) => s.id),
-          },
+          shiftId: shift.id,
         },
       });
 
-      await tx.clinicShift.deleteMany({
+      await tx.clinicShift.delete({
         where: {
-          id: {
-            in: shiftsToDelete.map((s) => s.id),
-          },
+          id: shift.id,
         },
       });
     }
 
+    // Update/Create shifts
     for (const shift of payload.shifts) {
       let shiftId = shift.id;
 
       if (shiftId) {
+        const existingShift = existingShifts.find((s) => s.id === shiftId);
+
+        if (!existingShift) continue;
+
+        const timingsChanged =
+          existingShift.startTime !== shift.startTime ||
+          existingShift.endTime !== shift.endTime ||
+          existingShift.slotDuration !== shift.slotDuration;
+
+        if (timingsChanged) {
+          const bookedSlots = existingShift.slots.filter(
+            (slot) => slot.isBooked,
+          );
+
+          if (bookedSlots.length > 0) {
+            throw new Error(
+              `Cannot modify timing of shift "${shift.shiftName}" because booked appointments exist.`,
+            );
+          }
+        }
+
         await tx.clinicShift.update({
           where: {
             id: shiftId,
@@ -300,11 +330,28 @@ export const updateClinicScheduleWithSlots = async (
           },
         });
 
-        await tx.clinicSlots.deleteMany({
-          where: {
-            shiftId,
-          },
-        });
+        if (timingsChanged) {
+          await tx.clinicSlots.deleteMany({
+            where: {
+              shiftId,
+            },
+          });
+
+          const slots = generateSlots(
+            shift.startTime,
+            shift.endTime,
+            shift.slotDuration,
+          );
+
+          await tx.clinicSlots.createMany({
+            data: slots.map((slot) => ({
+              shiftId,
+              startTime: slot.startTime,
+              endTime: slot.endTime,
+            })),
+            skipDuplicates: true,
+          });
+        }
       } else {
         const createdShift = await tx.clinicShift.create({
           data: {
@@ -317,24 +364,157 @@ export const updateClinicScheduleWithSlots = async (
           },
         });
 
-        shiftId = createdShift.id;
+        const slots = generateSlots(
+          shift.startTime,
+          shift.endTime,
+          shift.slotDuration,
+        );
+
+        await tx.clinicSlots.createMany({
+          data: slots.map((slot) => ({
+            shiftId: createdShift.id,
+            startTime: slot.startTime,
+            endTime: slot.endTime,
+          })),
+          skipDuplicates: true,
+        });
       }
-
-      const slots = generateSlots(
-        shift.startTime,
-        shift.endTime,
-        shift.slotDuration,
-      );
-
-      await tx.clinicSlots.createMany({
-        data: slots.map((slot) => ({
-          shiftId,
-          startTime: slot.startTime,
-          endTime: slot.endTime,
-        })),
-      });
     }
 
     return true;
   });
+};
+
+export const createShiftWithSlots = async (payload: ClinicShiftPayload) => {
+  return prisma.$transaction(async (tx) => {
+    const shift = await tx.clinicShift.create({
+      data: {
+        scheduleId: payload.scheduleId,
+        shiftName: payload.shiftName,
+        startTime: payload.startTime,
+        endTime: payload.endTime,
+        slotDuration: payload.slotDuration,
+        isActive: true,
+      },
+    });
+
+    const slots = generateSlots(
+      payload.startTime,
+      payload.endTime,
+      payload.slotDuration,
+    );
+
+    if (slots.length > 0) {
+      await tx.clinicSlots.createMany({
+        data: slots.map((slot) => ({
+          shiftId: shift.id,
+          startTime: slot.startTime,
+          endTime: slot.endTime,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    return tx.clinicShift.findUnique({
+      where: {
+        id: shift.id,
+      },
+      include: {
+        slots: {
+          orderBy: {
+            startTime: "asc",
+          },
+        },
+      },
+    });
+  });
+};
+
+export const updateShiftWithSlots = async (
+  shiftId: string,
+  payload: ClinicShiftPayload,
+) => {
+  return prisma.$transaction(
+    async (tx) => {
+      const existingShift = await tx.clinicShift.findUnique({
+        where: {
+          id: shiftId,
+        },
+        include: {
+          slots: true,
+        },
+      });
+
+      if (!existingShift) {
+        throw new Error("Shift not found");
+      }
+
+      const timingChanged =
+        existingShift.startTime !== payload.startTime ||
+        existingShift.endTime !== payload.endTime ||
+        existingShift.slotDuration !== payload.slotDuration;
+
+      if (timingChanged) {
+        const bookedSlots = existingShift.slots.filter((slot) => slot.isBooked);
+
+        if (bookedSlots.length > 0) {
+          throw new Error(
+            "Cannot change shift timing because booked slots exist.",
+          );
+        }
+      }
+
+      const updatedShift = await tx.clinicShift.update({
+        where: {
+          id: shiftId,
+        },
+        data: {
+          shiftName: payload.shiftName,
+          startTime: payload.startTime,
+          endTime: payload.endTime,
+          slotDuration: payload.slotDuration,
+        },
+      });
+
+      if (timingChanged) {
+        await tx.clinicSlots.deleteMany({
+          where: {
+            shiftId,
+          },
+        });
+
+        const slots = generateSlots(
+          payload.startTime,
+          payload.endTime,
+          payload.slotDuration,
+        );
+
+        await tx.clinicSlots.createMany({
+          data: slots.map((slot) => ({
+            shiftId,
+            startTime: slot.startTime,
+            endTime: slot.endTime,
+          })),
+          skipDuplicates: true,
+        });
+      }
+
+      return tx.clinicShift.findUnique({
+        where: {
+          id: shiftId,
+        },
+        include: {
+          slots: {
+            orderBy: {
+              startTime: "asc",
+            },
+          },
+        },
+      });
+    },
+    {
+      timeout: 15000, // 15 sec
+      maxWait: 10000,
+    },
+  );
 };

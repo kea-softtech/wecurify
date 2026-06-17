@@ -189,6 +189,7 @@ export default function ClinicForm({
           position: "top-right",
           duration: 3000,
         });
+        console.log(res);
         router.push(`/doctor/${doctorId}/clinic/${res.data.id}/media-upload`);
 
         resetForm();

@@ -21,19 +21,26 @@ import {
   VStack,
 } from "@chakra-ui/react";
 
-import { AddIcon, DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import { AddIcon, DeleteIcon, EditIcon, TimeIcon } from "@chakra-ui/icons";
+import { MdCalendarMonth } from "react-icons/md";
 import ClinicScheduleModal from "./schedulemodal";
 import {
   ClinicSchedulePayload,
+  ClinicShiftPayload,
+  ClinicSlot,
+  formatDate,
+  formatTime,
   ShiftIB,
   ShiftPayload,
 } from "../../constants/wecurify";
 import { useState } from "react";
 import {
   createClinicSchedule,
+  deleteShift,
   getClinicScheduleById,
 } from "@/src/app/api/clinicapi";
 import ShiftModal from "./shiftmodal";
+import SlotEditorModal from "./sloteditor";
 
 interface ClinicScheduleProps {
   clinic: any;
@@ -55,6 +62,12 @@ export default function ClinicSchedule({
 
   const [selectedShift, setSelectedShift] = useState<ShiftIB | null>(null);
 
+  // const [selectedShift, setSelectedShift] = useState<ClinicShiftPayload | null>(
+  //   null,
+  // );
+
+  const [isSlotEditorOpen, setIsSlotEditorOpen] = useState(false);
+
   const fetchSchedules = async () => {
     try {
       const res = await getClinicScheduleById(clinicId!);
@@ -74,6 +87,18 @@ export default function ClinicSchedule({
       setIsScheduleModalOpen(false);
     } catch (error) {
       console.error(error);
+    }
+  };
+  const handleDelete = async (shiftId: string) => {
+    try {
+      setLoading(true);
+
+      await deleteShift(shiftId);
+      fetchSchedules();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -139,7 +164,7 @@ export default function ClinicSchedule({
                 </Button>
 
                 <VStack spacing={5} align="stretch">
-                  {schedule.shifts.map((shift: any) => (
+                  {schedule.shifts.map((shift: ShiftIB) => (
                     <Box
                       key={shift.id}
                       border="1px solid"
@@ -150,7 +175,7 @@ export default function ClinicSchedule({
                       {/* HEADER */}
                       <Flex justify="space-between" mb={5}>
                         <HStack>
-                          <Text fontWeight="bold">Shift {shift.shiftName}</Text>
+                          <Text fontWeight="bold">{shift.shiftName}</Text>
 
                           <Switch
                             colorScheme="green"
@@ -159,6 +184,15 @@ export default function ClinicSchedule({
                         </HStack>
 
                         <HStack>
+                          <IconButton
+                            aria-label="Manage Slots"
+                            icon={<TimeIcon />}
+                            colorScheme="purple"
+                            onClick={() => {
+                              setSelectedShift(shift);
+                              setIsSlotEditorOpen(true);
+                            }}
+                          />
                           <IconButton
                             aria-label="edit"
                             icon={<EditIcon />}
@@ -174,6 +208,9 @@ export default function ClinicSchedule({
                             icon={<DeleteIcon />}
                             size="sm"
                             colorScheme="red"
+                            onClick={() => {
+                              handleDelete(shift.id);
+                            }}
                           />
                         </HStack>
                       </Flex>
@@ -209,7 +246,7 @@ export default function ClinicSchedule({
                         </Text>
 
                         <Flex wrap="wrap" gap={2}>
-                          {shift.slots.map((slot: any, idx: number) => (
+                          {shift.slots.map((slot: ClinicSlot, idx: number) => (
                             <Box
                               key={idx}
                               px={3}
@@ -220,17 +257,9 @@ export default function ClinicSchedule({
                               borderColor="blue.200"
                               fontSize="sm"
                             >
-                              {new Date(slot.startTime).toLocaleTimeString([], {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
-
+                              {formatTime(slot.startTime)}
                               {" - "}
-
-                              {new Date(slot.endTime).toLocaleTimeString([], {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
+                              {formatTime(slot.endTime)}
                             </Box>
                           ))}
                         </Flex>
@@ -273,6 +302,18 @@ export default function ClinicSchedule({
             : null
         }
         onSuccess={fetchSchedules}
+      />
+
+      <SlotEditorModal
+        isOpen={isSlotEditorOpen}
+        onClose={() => {
+          setIsSlotEditorOpen(false);
+          setSelectedShift(null);
+        }}
+        shiftId={selectedShift?.id ?? ""}
+        onSuccess={async () => {
+          await fetchSchedules();
+        }}
       />
     </>
   );
