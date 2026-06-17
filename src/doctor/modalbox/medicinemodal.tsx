@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 "use client";
 import { addMedicine } from "@/src/app/api/doctorapi";
 import {

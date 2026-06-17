@@ -86,7 +86,7 @@ export async function deleteDocument(
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Delete failed");
+      throw new Error(data.error || "Delete failed");n
     }
 
     return data; // { success: true }

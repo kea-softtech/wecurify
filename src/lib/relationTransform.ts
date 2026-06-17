@@ -293,7 +293,7 @@ export const updateClinicScheduleWithSlots = async (
 
     // Update/Create shifts
     for (const shift of payload.shifts) {
-      let shiftId = shift.id;
+      const shiftId = shift.id;
 
       if (shiftId) {
         const existingShift = existingShifts.find((s) => s.id === shiftId);
