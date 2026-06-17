@@ -9,18 +9,9 @@ import {
   TabPanels,
   Tab,
   TabPanel,
-  Button,
 } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
 import DoctorDetails from "@/src/doctor/adddetails";
-import DoctorEducationScreen from "@/src/doctor/education";
-import DoctorExperienceScreen from "@/src/doctor/experience";
-import DoctorTreatmentScreen from "@/src/doctor/treatment";
-import AddMedicineScreen from "@/src/doctor/addmedicine";
-import Sidebar from "@/src/component/ui/sidebar";
-import MainNav from "@/src/component/ui/mainNav";
-import { ArrowLeftIcon } from "@chakra-ui/icons";
-import AddClinicPage from "../clinic/add/page";
 import MedicineList from "@/src/component/lists/medicinelist";
 import TreatmentList from "@/src/component/lists/treatmentlist";
 import DoctorEducationList from "@/src/component/lists/educationlist";

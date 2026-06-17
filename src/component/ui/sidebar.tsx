@@ -43,7 +43,11 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       icon: FiDroplet,
     },
     { label: "Calendar", path: "/calendar", icon: FiList },
-    { label: "Add Doctors", path: "/doctors/add", icon: FiUserPlus },
+    {
+      label: "Add Doctors",
+      path: `/doctor/${doctorId}/childdoctor`,
+      icon: FiUserPlus,
+    },
     { label: "Clinic", path: `/doctor/${doctorId}/clinic`, icon: BiClinic },
     {
       label: "Patients",

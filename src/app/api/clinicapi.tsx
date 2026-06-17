@@ -23,9 +23,9 @@ export const updateClinic = async (data: ClinicPayload) => {
 };
 export const getAllClinics = () => apiRequest("Clinic", "GET");
 
-export const getDocorClinics = (docId: string) =>
-  apiRequest(`Clinic?doctorId=${docId}`, "GET");
-
+export const getDocorClinics = (docId: string) => {
+  return apiRequest(`Clinic?docId=${docId}`, "GET");
+};
 export const getClinicById = async (clinicId: string) => {
   return apiRequest(`Clinic?id=${clinicId}`, "GET");
 };
@@ -197,7 +197,7 @@ export const deleteSlot = async (slotId: string) => {
 };
 
 export const getScheduleByClinic = async (clinicId: string) => {
-  apiRequest(`ClinicSchedule?clinicId=${clinicId}`, "GET");
+  return apiRequest(`ClinicSchedule?clinicId=${clinicId}`, "GET");
 };
 export const getSlotByShiftId = async (shiftId: string) => {
   return apiRequest(`ClinicSlots?shiftId=${shiftId}`, "GET");

@@ -68,11 +68,9 @@ import { prisma } from "@/src/lib/dbconnection";
 //   }
 // }
 
-
 export async function POST(req: Request) {
   try {
-    const { mobile, mpin } = await req.json();
-
+    const { mobile, mpin, parentDoctorId } = await req.json();
     // Check existing doctor
     const existingDoctor = await prisma.doctors.findUnique({
       where: { mobile },
@@ -84,7 +82,7 @@ export async function POST(req: Request) {
           success: false,
           error: "Doctor already registered",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -96,6 +94,7 @@ export async function POST(req: Request) {
       data: {
         mobile,
         mpin: hashedMpin,
+        parentDoctorId: parentDoctorId || null,
       },
     });
 
@@ -106,7 +105,6 @@ export async function POST(req: Request) {
       throw new Error("JWT_SECRET missing");
     }
 
-    // Create token
     const token = jwt.sign(
       {
         id: doctor.id,
@@ -116,7 +114,7 @@ export async function POST(req: Request) {
       secret,
       {
         expiresIn: "7d",
-      }
+      },
     );
 
     // Response
@@ -125,7 +123,7 @@ export async function POST(req: Request) {
         success: true,
         doctor,
       },
-      { status: 201 }
+      { status: 201 },
     );
 
     // Store cookie
@@ -138,7 +136,6 @@ export async function POST(req: Request) {
     });
 
     return response;
-
   } catch (error: any) {
     console.log("ACTUAL SIGNUP ERROR =====>", error);
 
@@ -147,7 +144,7 @@ export async function POST(req: Request) {
         success: false,
         error: error.message || "Signup failed",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

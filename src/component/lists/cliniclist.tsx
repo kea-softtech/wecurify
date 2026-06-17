@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 
 import { useDisclosure } from "@chakra-ui/react";
 
-import { getAllClinics, getDocorClinics } from "@/src/app/api/clinicapi";
+import { getDocorClinics } from "@/src/app/api/clinicapi";
 
 import DataTable from "../ui/table";
 import ClinicScheduleDrawer from "../ui/slotModal";
@@ -51,20 +51,19 @@ const ClinicList = ({ doctorId }: props) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   useEffect(() => {
+    const fetchAllClinics = async () => {
+      try {
+        setLoading(true);
+        const res = await getDocorClinics(doctorId);
+        setData(res.data);
+        setLoading(false);
+      } catch (error) {
+        console.log(error);
+      }
+    };
     fetchAllClinics();
-  }, []);
-
-  const fetchAllClinics = async () => {
-    try {
-      setLoading(true);
-      const res = await getDocorClinics(doctorId);
-      setData(res.data);
-      setLoading(false);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
+  }, [doctorId]);
+  
   const handleView = (clinic: ClinicData) => {
     setSelectedClinic(clinic);
 

@@ -156,6 +156,11 @@ model doctors {
   namespace        String?
   personalEmail    String?
   photo            String?
+
+  parentDoctorId    String?
+  parentDoctor      doctors?           @relation("DoctorHierarchy", fields: [parentDoctorId], references: [id])
+  childDoctors      doctors[]          @relation("DoctorHierarchy")
+
   appointments Appointment[]
   clinics Clinic[]
   labwork LaboratoryWork[]
