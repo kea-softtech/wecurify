@@ -152,6 +152,7 @@ export interface ShiftIB {
   endTime: string;
   slotDuration: number;
   isActive: boolean;
+  slots: ClinicSlot[];
 }
 
 export interface ClinicSchedulePayload {

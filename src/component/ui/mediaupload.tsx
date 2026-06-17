@@ -38,6 +38,10 @@ export default function DocumentUpload({
   const toast = useToast();
   const router = useRouter();
   console.log("entityId   :", entityId);
+  console.log({
+    entityId,
+    entityType,
+  });
 
   const [selectedFile, setSelectedFile] = useState<File[]>([]);
   const [docType, setDocType] = useState(docTypes[0]?.value || "");
@@ -121,6 +125,7 @@ export default function DocumentUpload({
                   ),
                 );
 
+                console.log(uploadResult);
                 setUploadedDocs((prev) => [...prev, ...uploadResult]);
 
                 uploadResult.forEach((res) => onUploadSuccess?.(res));
