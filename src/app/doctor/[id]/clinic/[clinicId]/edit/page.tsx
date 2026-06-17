@@ -2,13 +2,12 @@
 
 import { getClinicById, updateClinicServices } from "@/src/app/api/clinicapi";
 import { fetchAllServices } from "@/src/app/api/servicesapi";
-import { ClinicServicesIB } from "@/src/component/constants/wecurify";
 import ClinicSchedule from "@/src/component/main/clinic/clinicschedule";
 import ClinicServices from "@/src/component/main/clinic/clinicservice";
 import ClinicInfo from "@/src/component/main/clinic/generalinfo";
-import ClinicEditor, { ClinicResponse } from "@/src/component/main/clinicedit";
-import { Box, Grid, useToast, VStack } from "@chakra-ui/react";
-import { ClinicService, Service } from "@prisma/client";
+import { ClinicResponse } from "@/src/component/main/clinicedit";
+import { Box, Grid, useToast } from "@chakra-ui/react";
+import { Service } from "@prisma/client";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 

@@ -14,7 +14,6 @@ import {
   FiHome,
   FiCalendar,
   FiClock,
-  FiUserCheck,
 } from "react-icons/fi";
 import { formatDate, formatTime } from "../constants/wecurify";
 import { FaUserDoctor } from "react-icons/fa6";

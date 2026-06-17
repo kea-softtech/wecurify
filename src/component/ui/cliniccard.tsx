@@ -15,7 +15,7 @@ import {
 } from "@chakra-ui/react";
 
 import { FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
-import { Clinic, ClinicPayload } from "../constants/wecurify";
+import { Clinic } from "../constants/wecurify";
 
 interface ClinicCardProps {
   clinic: Clinic;

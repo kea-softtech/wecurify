@@ -1,12 +1,9 @@
 "use client";
 import { useHeader } from "@/src/component/ui/headercontext";
-import MainNav from "@/src/component/ui/mainNav";
-import Sidebar from "@/src/component/ui/sidebar";
 import {
   Box,
   Flex,
   Heading,
-  Button,
   Select,
   Text,
   Tabs,

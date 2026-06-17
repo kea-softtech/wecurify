@@ -6,15 +6,11 @@ import {
   AccordionIcon,
   AccordionItem,
   AccordionPanel,
-  Avatar,
   Box,
   Button,
   Flex,
-  Heading,
-  HStack,
   Spinner,
   Text,
-  VStack,
 } from "@chakra-ui/react";
 import { useEffect, useMemo, useState } from "react";
 import Calendar from "react-calendar";

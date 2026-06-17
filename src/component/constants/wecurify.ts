@@ -1,4 +1,3 @@
-import { DoctorData } from "@/src/app/api/doctorapi";
 import {
   DoctorDegree,
   doctors,

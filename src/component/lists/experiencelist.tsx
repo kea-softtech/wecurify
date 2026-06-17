@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { ExperienceIB, formatDate } from "../constants/wecurify";
 import DataTable from "../ui/table";
-import EducationModal from "@/src/doctor/modalbox/educationmodal";
 import { deleteExperience, getDoctorExperience } from "@/src/app/api/doctorapi";
 import { useToast } from "@chakra-ui/react";
 import ExperienceModal from "@/src/doctor/modalbox/experiencemodal";

@@ -9,7 +9,6 @@ import {
   Badge,
   Box,
   Button,
-  Divider,
   Flex,
   Grid,
   HStack,
@@ -17,21 +16,16 @@ import {
   Input,
   Switch,
   Text,
-  useDisclosure,
   VStack,
 } from "@chakra-ui/react";
 
 import { AddIcon, DeleteIcon, EditIcon, TimeIcon } from "@chakra-ui/icons";
-import { MdCalendarMonth } from "react-icons/md";
 import ClinicScheduleModal from "./schedulemodal";
 import {
   ClinicSchedulePayload,
-  ClinicShiftPayload,
   ClinicSlot,
-  formatDate,
   formatTime,
   ShiftIB,
-  ShiftPayload,
 } from "../../constants/wecurify";
 import { useState } from "react";
 import {

@@ -2,7 +2,6 @@
 import {
   getClinicAppointmets,
   getDocorClinics,
-  getDoctorAppointments,
 } from "@/src/app/api/clinicapi";
 import {
   Appointment,
@@ -11,8 +10,6 @@ import {
 } from "@/src/component/constants/wecurify";
 import ConsultationCard from "@/src/component/ui/consultationcard";
 import { useHeader } from "@/src/component/ui/headercontext";
-import MainNav from "@/src/component/ui/mainNav";
-import Sidebar from "@/src/component/ui/sidebar";
 import {
   Box,
   Flex,

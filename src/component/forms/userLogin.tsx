@@ -1,5 +1,4 @@
 "use client";
-import { loginDoctor } from "@/src/app/api/doctorapi";
 import {
   Box,
   Button,
@@ -10,11 +9,9 @@ import {
   Input,
   VStack,
   Text,
-  Link as ChakraLink,
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
-import NextLink from "next/link";
-import React, { FormEvent, useState } from "react";
+import React, { useState } from "react";
 import { createPatientMpin } from "@/src/app/api/patientApi";
 
 const UsersLogin = () => {

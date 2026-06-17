@@ -7,9 +7,6 @@ import {
   Flex,
   Grid,
   Heading,
-  List,
-  ListIcon,
-  ListItem,
   Modal,
   ModalBody,
   ModalContent,
@@ -20,7 +17,6 @@ import {
   useDisclosure,
 } from "@chakra-ui/react";
 
-import { CheckCircleIcon } from "@chakra-ui/icons";
 import { FaRupeeSign } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";

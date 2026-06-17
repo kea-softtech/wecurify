@@ -3,23 +3,15 @@
 import {
   deleteLaboratoryWork,
   getDoctorLaboratoryWork,
-  getDoctorLabs,
-  getDoctorWork,
 } from "@/src/app/api/labworkapi";
 import { LaboratoryWork } from "@/src/component/constants/wecurify";
 import AddLabModal from "@/src/component/ui/addlabmodal";
 import AddLabWorkModal from "@/src/component/ui/addlabwork";
 import AddWorkModal from "@/src/component/ui/addwork";
 import { useHeader } from "@/src/component/ui/headercontext";
-import MainNav from "@/src/component/ui/mainNav";
 import DataTable from "@/src/component/ui/table";
 
 import {
-  Box,
-  Button,
-  Flex,
-  Heading,
-  Text,
   useDisclosure,
 } from "@chakra-ui/react";
 import { useParams } from "next/navigation";

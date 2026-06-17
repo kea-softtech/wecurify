@@ -4,7 +4,6 @@ import {
   Badge,
   Box,
   Button,
-  Divider,
   Drawer,
   DrawerBody,
   DrawerContent,

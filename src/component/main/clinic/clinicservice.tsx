@@ -10,7 +10,6 @@ import {
 } from "@chakra-ui/react";
 import { Service } from "@prisma/client";
 import { useEffect, useState } from "react";
-import { ClinicServicesIB } from "../../constants/wecurify";
 
 interface ClinicServicesProps {
   clinic: any;

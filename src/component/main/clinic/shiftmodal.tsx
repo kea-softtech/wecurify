@@ -14,9 +14,7 @@ import {
   VStack,
   Divider,
   HStack,
-  IconButton,
   Table,
-  TableContainer,
   Tbody,
   Td,
   Text,
@@ -25,7 +23,6 @@ import {
   Tr,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   createShift,
   updateShift,
@@ -34,8 +31,6 @@ import {
 } from "@/src/app/api/clinicapi";
 import { ClinicShiftPayload, ClinicSlot } from "../../constants/wecurify";
 import { formatTimeForInput } from "@/src/lib/helperfunction";
-import SlotModal from "./shiftslotmodal";
-import SlotEditorModal from "./sloteditor";
 
 interface ShiftModalProps {
   isOpen: boolean;

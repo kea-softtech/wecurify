@@ -4,8 +4,6 @@ import {
   Box,
   Button,
   Flex,
-  Grid,
-  GridItem,
   Heading,
   Image,
   SimpleGrid,
@@ -19,10 +17,9 @@ import { useEffect, useMemo, useState } from "react";
 import {
   createAppointment,
   getClinicById,
-  updateSlotStatus,
 } from "@/src/app/api/clinicapi";
 import BookingConfirmationModal from "./bookslotmodal";
-import { ClinicSlot, Schedule, Shift } from "../../constants/wecurify";
+import { ClinicSlot, Schedule } from "../../constants/wecurify";
 
 interface Props {
   clinicId: string;

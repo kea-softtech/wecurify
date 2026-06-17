@@ -1,11 +1,7 @@
 "use client";
 
-import { Flex, Grid, GridItem, Tooltip } from "@chakra-ui/react";
-import Sidebar from "@/src/component/ui/sidebar";
-import MainNav from "@/src/component/ui/mainNav";
-import DashboardCalendar from "@/src/component/dashboard/calendar";
+import { Flex, Grid, GridItem } from "@chakra-ui/react";
 import DoctorProfileCard from "@/src/component/dashboard/profile";
-import { EditIcon } from "@chakra-ui/icons";
 import { useParams, useRouter } from "next/navigation";
 import { useHeader } from "@/src/component/ui/headercontext";
 import { useEffect } from "react";

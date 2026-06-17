@@ -5,7 +5,6 @@ import {
   Flex,
   Heading,
   Input,
-  Button,
   Text,
   VStack,
   Link as ChakraLink,

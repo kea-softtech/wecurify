@@ -1,6 +1,5 @@
 "use client";
 import DoctorClinicList from "@/src/component/lists/doctorClinicList";
-import LoginPage from "@/src/component/ui/login";
 import { useParams } from "next/navigation";
 import React from "react";
 

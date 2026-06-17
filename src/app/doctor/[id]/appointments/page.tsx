@@ -1,9 +1,6 @@
 "use client";
 import { useHeader } from "@/src/component/ui/headercontext";
-import MainNav from "@/src/component/ui/mainNav";
-import Sidebar from "@/src/component/ui/sidebar";
-import { ArrowLeftIcon } from "@chakra-ui/icons";
-import { Box, Flex, Heading, Button, Select, Text } from "@chakra-ui/react";
+import { Box, Flex, Heading, Select, Text } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
