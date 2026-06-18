@@ -341,3 +341,34 @@ export interface Education {
   college: string;
   completionYear: string;
 }
+export interface CreateClinicPayload {
+  clinicName: string;
+  address?: string;
+  clinicNumber?: string;
+  accountNumber?: string;
+  IFSCcode?: string;
+  doctorId?: string;
+
+  services?: {
+    serviceId: string;
+  }[];
+
+  schedules?: {
+    dayOfWeek:
+      | "MONDAY"
+      | "TUESDAY"
+      | "WEDNESDAY"
+      | "THURSDAY"
+      | "FRIDAY"
+      | "SATURDAY"
+      | "SUNDAY";
+
+    shifts: {
+      shiftName?: string;
+      startTime: string;
+      endTime: string;
+      slotDuration: number;
+      isActive?: boolean;
+    }[];
+  }[];
+}

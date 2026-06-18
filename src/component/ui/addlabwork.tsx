@@ -69,10 +69,6 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
     doctorId: doctorId,
   });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -95,7 +91,9 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
     }
   };
 
-  // HANDLE CHANGE
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleChange = (
     e:

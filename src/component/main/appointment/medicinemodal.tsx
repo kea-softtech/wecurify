@@ -22,6 +22,10 @@ import {
 } from "@chakra-ui/react";
 import { AddIcon, CloseIcon } from "@chakra-ui/icons";
 
+interface props{
+  isOpen:boolean;
+  onClose:()=>void;
+}
 const defaultMedicine = {
   name: "",
   take: "",
@@ -36,7 +40,7 @@ const defaultMedicine = {
   },
 };
 
-const MedicinesModal = ({ isOpen, onClose }: any) => {
+const MedicinesModal = ({ isOpen, onClose }: props) => {
   const [medicines, setMedicines] = useState([defaultMedicine]);
 
   // Add new medicine

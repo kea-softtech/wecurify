@@ -1,5 +1,7 @@
 "use client";
 
+import { searchPatients } from "@/src/app/api/patientApi";
+import { SearchIcon } from "@chakra-ui/icons";
 import {
   Box,
   Button,
@@ -15,10 +17,8 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { SearchIcon } from "@chakra-ui/icons";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { searchPatients } from "@/src/app/api/patientApi";
+import { useEffect, useState } from "react";
 import { Patient } from "../../constants/wecurify";
 import PatientCard from "../../ui/patientCard";
 
@@ -35,7 +35,6 @@ export default function PatientSearch({ doctorId }: Props) {
 
   useEffect(() => {
     if (!search.trim()) {
-      setPatients([]);
       return;
     }
 
@@ -47,7 +46,6 @@ export default function PatientSearch({ doctorId }: Props) {
 
         setPatients(res.data || []);
       } catch (error) {
-        console.error(error);
       } finally {
         setLoading(false);
       }
