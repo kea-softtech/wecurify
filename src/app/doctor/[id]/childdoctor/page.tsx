@@ -1,9 +1,6 @@
 "use client";
 
-<<<<<<< HEAD
 import { useHeader } from "@/src/component/ui/headercontext";
-=======
->>>>>>> 6515a7e (Initial import)
 import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import {
   Box,
@@ -18,31 +15,22 @@ import {
   Stack,
   useToast,
 } from "@chakra-ui/react";
-<<<<<<< HEAD
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-=======
-import { useParams } from "next/navigation";
-import { useState } from "react";
->>>>>>> 6515a7e (Initial import)
 
 export default function ChildDoctorPage() {
   const params = useParams();
   const toast = useToast();
-<<<<<<< HEAD
   const parentDoctorId = params.id as string;
-=======
 
   const parentDoctorId = params.id as string;
 
->>>>>>> 6515a7e (Initial import)
   const [mobile, setMobile] = useState("");
   const [mpin, setMpin] = useState("");
   const [confirmMpin, setConfirmMpin] = useState("");
   const [showMpin, setShowMpin] = useState(false);
   const [showConfirmMpin, setShowConfirmMpin] = useState(false);
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
   const router = useRouter();
 
   const { setHeader } = useHeader();
@@ -52,8 +40,6 @@ export default function ChildDoctorPage() {
       title: "Add Doctor",
     });
   }, []);
-=======
->>>>>>> 6515a7e (Initial import)
 
   const handleCreateDoctor = async () => {
     if (mpin !== confirmMpin) {
@@ -82,10 +68,6 @@ export default function ChildDoctorPage() {
       });
 
       const data = await res.json();
-<<<<<<< HEAD
-=======
-
->>>>>>> 6515a7e (Initial import)
       if (!res.ok) {
         toast({
           title: data.error || "Failed to create doctor",
@@ -102,7 +84,6 @@ export default function ChildDoctorPage() {
         duration: 3000,
         isClosable: true,
       });
-<<<<<<< HEAD
       router.push(
         `/doctor/${parentDoctorId}/childdoctor/${data.doctor.id}/adddetails`,
       );
@@ -110,15 +91,12 @@ export default function ChildDoctorPage() {
       setMpin("");
       setConfirmMpin("");
     } catch {
-=======
-
       setMobile("");
       setMpin("");
       setConfirmMpin("");
     } catch (error) {
       console.error(error);
 
->>>>>>> 6515a7e (Initial import)
       toast({
         title: "Something went wrong",
         status: "error",
@@ -143,11 +121,7 @@ export default function ChildDoctorPage() {
     >
       <Stack spacing={5}>
         <Heading size="md" textAlign="center">
-<<<<<<< HEAD
           Add Doctor
-=======
-          Add Child Doctor
->>>>>>> 6515a7e (Initial import)
         </Heading>
 
         <FormControl isRequired>
@@ -169,10 +143,7 @@ export default function ChildDoctorPage() {
               value={mpin}
               onChange={(e) => setMpin(e.target.value)}
               placeholder="Enter MPIN"
-<<<<<<< HEAD
               maxLength={6}
-=======
->>>>>>> 6515a7e (Initial import)
             />
 
             <InputRightElement>
@@ -196,10 +167,7 @@ export default function ChildDoctorPage() {
               value={confirmMpin}
               onChange={(e) => setConfirmMpin(e.target.value)}
               placeholder="Confirm MPIN"
-<<<<<<< HEAD
               maxLength={6}
-=======
->>>>>>> 6515a7e (Initial import)
             />
 
             <InputRightElement>

@@ -2,17 +2,17 @@
 
 import {
   Box,
+  Link as ChakraLink,
   Flex,
+  FormControl,
+  FormLabel,
   Heading,
   Input,
   Text,
   VStack,
-  Link as ChakraLink,
-  FormControl,
-  FormLabel,
 } from "@chakra-ui/react";
-import { useState, FormEvent } from "react";
 import NextLink from "next/link";
+import { FormEvent, useState } from "react";
 
 export default function ForgotDrMpin() {
   const [mobile, setMobile] = useState<string>("");

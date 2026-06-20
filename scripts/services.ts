@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
+import cuid from "cuid";
 import fs from "fs";
 import path from "path";
-import cuid from "cuid";
 
 const prisma = new PrismaClient();
 
