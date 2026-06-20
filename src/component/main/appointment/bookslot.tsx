@@ -99,10 +99,6 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
     });
   }, [clinic, weekOffset]);
 
-<<<<<<< HEAD
-  
-=======
->>>>>>> 6515a7e (Initial import)
   const availableDates = useMemo(() => {
     if (!clinic?.schedules) return [];
 
@@ -159,10 +155,6 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
         doctorId,
         appointmentDate: selectedDate?.date.toISOString() || "",
       });
-
-      // await updateSlotStatus(selectedSlot.id, {
-      //   isBooked: true,
-      // });
 
       await fetchClinic();
       onClose();
