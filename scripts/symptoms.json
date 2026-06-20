@@ -1,0 +1,160 @@
+[{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d0d"
+  },
+  "name": "Eyelid Swelling"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d19"
+  },
+  "name": "Muscle Aches"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d08"
+  },
+  "name": "Chest Pain"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d0e"
+  },
+  "name": "Green Poop"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d11"
+  },
+  "name": "Numbness in Legs"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d06"
+  },
+  "name": "Blister on Lips"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d09"
+  },
+  "name": "Cloudy Urine"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d0f"
+  },
+  "name": "Lower Abdominal Pain"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d15"
+  },
+  "name": "Stomach Rash"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d25"
+  },
+  "name": "abdominal_pains"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d13"
+  },
+  "name": "Pelvic Pain"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d14"
+  },
+  "name": "Red Spots on Skin"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d24"
+  },
+  "name": "diarrhea"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d2b"
+  },
+  "name": "bruises"
+},
+{
+  "_id": {
+    "$oid": "644ba51a532c19cd41939d2d"
+  },
+  "name": "unexplained_bleedings"
+},
+{
+  "_id": {
+    "$oid": "645cdab1d6fd660c20194005"
+  },
+  "name": "fungle infection",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6464921e35e024396cf452c2"
+  },
+  "name": "throat infection",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65181871224c933358e69373"
+  },
+  "name": "intense_fatigue",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65181f62224c933358e6c172"
+  },
+  "name": "muscular pain",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65182129224c933358e6ce6d"
+  },
+  "name": "Toe Pain",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65182200224c933358e6d49b"
+  },
+  "name": "Tick Bite",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6518237b224c933358e6df78"
+  },
+  "name": "sore_throat",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "651826c1224c933358e6eaf7"
+  },
+  "name": "Vomiting",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "651a704734ce951fb09c4389"
+  },
+  "name": "White Spots in Throat",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65215af59ca0153f48eabce8"
+  },
+  "name": "Blood in Stool",
+  "__v": 0
+}]
