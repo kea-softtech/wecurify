@@ -1,0 +1,54 @@
+[{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea41"
+  },
+  "name": "Primary Care"
+},
+{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea42"
+  },
+  "name": "Specialized Clinic"
+},
+{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea43"
+  },
+  "name": "Sexual Health"
+},
+{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea44"
+  },
+  "name": "Mental Health"
+},
+{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea45"
+  },
+  "name": "Community Health"
+},
+{
+  "_id": {
+    "$oid": "654b2c94da5e3a1eeb13ea46"
+  },
+  "name": "Addiction Services"
+},
+{
+  "_id": {
+    "$oid": "668536c8e157845f4cdac971"
+  },
+  "name": "Dental Fillings"
+},
+{
+  "_id": {
+    "$oid": "6685370be157845f4cdac975"
+  },
+  "name": "Treatment of Bad Breath"
+},
+{
+  "_id": {
+    "$oid": "6685376fe157845f4cdac97e"
+  },
+  "name": "Treatment of Broken Teeth"
+}]

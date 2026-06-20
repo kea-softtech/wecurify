@@ -1,0 +1,90 @@
+[{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d998413d"
+  },
+  "degree": "BOT - Bachelor of Occupational Therapy"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d998413a"
+  },
+  "degree": "B.V.Sc & AH - Bachelor of Veterinary Sciences & Animal Husbandry"
+},
+{
+  "_id": {
+    "$oid": "63ad376581b7f32d1c5fe917"
+  },
+  "degree": "DYA - Diploma in application of Yoga in Ayurveda "
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984135"
+  },
+  "degree": "BDS - Bachelor of Dental Sciences"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984134"
+  },
+  "degree": "MBBS - Bachelor of Medicine and Bachelor of Surgery"
+},
+{
+  "_id": {
+    "$oid": "63ad384581b7f32d1c5fe919"
+  },
+  "degree": "DIHM - Diploma in Industrial Health Management "
+},
+{
+  "_id": {
+    "$oid": "63ad38e881b7f32d1c5fe91a"
+  },
+  "degree": "DNHE - DIPLOMA IN NUTRITION AND HEALTH EDUCATION"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d998413e"
+  },
+  "degree": "BMLT - Bachelor of Medical Laboratory Technology"
+},
+{
+  "_id": {
+    "$oid": "63ad37ff81b7f32d1c5fe918"
+  },
+  "degree": "DEMS - Diploma of Electro Homoeopathic Medicine System "
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984139"
+  },
+  "degree": "BUMS - Bachelor in Unani Medicine"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d998413f"
+  },
+  "degree": "BPT - Bachelor of Physiotherapy"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984137"
+  },
+  "degree": "MBAMS - Bachelor of Ayurvedic Medicine and SurgeryBBCh"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984141"
+  },
+  "degree": "BNYS - Bachelor of Naturopathy and Yogic Sciencesy"
+},
+{
+  "_id": {
+    "$oid": "61050e58e93bd4c0d9984140"
+  },
+  "degree": "B.Sc. Nursing - Bachelor of Science in Nursing"
+},
+{
+  "_id": {
+    "$oid": "668527aee157845f4cdac96e"
+  },
+  "degree": "Dentist"
+}]
