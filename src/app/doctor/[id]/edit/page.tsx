@@ -20,7 +20,6 @@ import ClinicList from "@/src/component/lists/cliniclist";
 
 export default function EditDoctor() {
   const params = useParams();
-  const router = useRouter();
   const doctorId = params?.id as string;
   const [tabValue, setTabValue] = useState(0);
 

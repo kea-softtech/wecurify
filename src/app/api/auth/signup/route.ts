@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { prisma } from "@/src/lib/dbconnection";
+import { NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { NextResponse } from "next/server";
+import { prisma } from "@/src/lib/dbconnection";
 
 // export async function POST(req: Request) {
 //   try {

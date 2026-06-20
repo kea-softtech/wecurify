@@ -5,6 +5,9 @@ import DataTable from "../ui/table";
 import EducationModal from "@/src/doctor/modalbox/educationmodal";
 import { deleteEducation, getDoctorEducation } from "@/src/app/api/doctorapi";
 import { useToast } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { Education, EducationIB } from "../constants/wecurify";
+import DataTable from "../ui/table";
 interface props {
   docId: string;
 }
@@ -39,7 +42,34 @@ const DoctorEducationList = ({ docId }: props) => {
 
   const handleAdd = () => {
     setIsOpen(true);
+    FetchExperience();
+=======
     fetch();
+  }, []);
+
+  const fetch = async () => {
+    try {
+      setLoading(true);
+      const res = await getDoctorEducation(docId);
+      const formatData: [] = res.data.map((edu: Education) => ({
+        ...edu,
+        degree: edu.degree?.name,
+        specialization: edu.specialization?.specialization,
+      }));
+      console.log(formatData);
+      setData(formatData);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAdd = () => {
+    setIsOpen(true);
+    fetch();
+>>>>>>> 6515a7e (Initial import)
   };
 
   const handleDelete = async (row: Education) => {

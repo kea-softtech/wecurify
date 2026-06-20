@@ -18,7 +18,7 @@ async function run() {
     for (let i = 0; i < data.length; i += BATCH_SIZE) {
       const chunk = data.slice(i, i + BATCH_SIZE);
 
-      const transformed = chunk.map((doc: { allergy: string; }) => ({
+      const transformed = chunk.map((doc: { allergy: string }) => ({
         id: cuid(),
         allergy: doc.allergy?.trim(),
       }));
@@ -31,7 +31,6 @@ async function run() {
       console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
 
-<<<<<<< ours
   } catch (err) {
     return err;
 =======
