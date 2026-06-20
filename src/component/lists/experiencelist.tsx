@@ -14,11 +14,7 @@ const ExperienceList = ({ docId }: props) => {
   const [isOpen, setIsOpen] = useState(false);
   const toast = useToast();
 
-  useEffect(() => {
-    fetch();
-  }, []);
-
-  const fetch = async () => {
+  const fetchExperience = async () => {
     try {
       setLoading(true);
       const res = await getDoctorExperience(docId);
@@ -37,9 +33,17 @@ const ExperienceList = ({ docId }: props) => {
     }
   };
 
+  useEffect(() => {
+    const loadExperience = async () => {
+      await fetchExperience();
+    };
+
+    void loadExperience();
+  }, [docId]);
+
   const handleAdd = () => {
     setIsOpen(true);
-    fetch();
+    fetchExperience();
   };
 
   const handleDelete = async (row: ExperienceIB) => {
@@ -51,7 +55,7 @@ const ExperienceList = ({ docId }: props) => {
         status: "success",
         position: "top-right",
       });
-      fetch;
+      fetchExperience();
     } catch (error) {
       console.log(error);
     }

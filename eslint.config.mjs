@@ -15,7 +15,6 @@ const eslintConfig = defineConfig([
     rules: {
       // Remove unused imports automatically
       "unused-imports/no-unused-imports": "error",
-
       // Warn about unused variables, but allow names starting with "_"
       "unused-imports/no-unused-vars": [
         "warn",
@@ -26,7 +25,6 @@ const eslintConfig = defineConfig([
           argsIgnorePattern: "^_",
         },
       ],
-
       // Your other ESLint rules
       "no-console": "warn",
     },

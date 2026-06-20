@@ -10,7 +10,7 @@ import {
   Tab,
   TabPanel,
 } from "@chakra-ui/react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import DoctorDetails from "@/src/doctor/adddetails";
 import MedicineList from "@/src/component/lists/medicinelist";
 import TreatmentList from "@/src/component/lists/treatmentlist";
@@ -20,7 +20,6 @@ import ClinicList from "@/src/component/lists/cliniclist";
 
 export default function EditDoctor() {
   const params = useParams();
-  const router = useRouter();
   const doctorId = params?.id as string;
   const [tabValue, setTabValue] = useState(0);
 
@@ -29,10 +28,10 @@ export default function EditDoctor() {
   };
 
   const goToEducation = () => setTabValue(1);
-  const goToExperience = () => setTabValue(2);
-  const goToClinic = () => setTabValue(3);
-  const goToTreatment = () => setTabValue(4);
-  const goToMedicine = () => setTabValue(5);
+  // const goToExperience = () => setTabValue(2);
+  // const goToClinic = () => setTabValue(3);
+  // const goToTreatment = () => setTabValue(4);
+  // const goToMedicine = () => setTabValue(5);
 
   return (
     <Flex minH="100vh" maxW="100vw">

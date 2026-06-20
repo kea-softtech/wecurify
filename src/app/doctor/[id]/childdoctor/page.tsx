@@ -1,5 +1,6 @@
 "use client";
 
+import { useHeader } from "@/src/component/ui/headercontext";
 import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import {
   Box,
@@ -14,21 +15,28 @@ import {
   Stack,
   useToast,
 } from "@chakra-ui/react";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function ChildDoctorPage() {
   const params = useParams();
   const toast = useToast();
-
   const parentDoctorId = params.id as string;
-
   const [mobile, setMobile] = useState("");
   const [mpin, setMpin] = useState("");
   const [confirmMpin, setConfirmMpin] = useState("");
   const [showMpin, setShowMpin] = useState(false);
   const [showConfirmMpin, setShowConfirmMpin] = useState(false);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const { setHeader } = useHeader();
+
+  useEffect(() => {
+    setHeader({
+      title: "Add Doctor",
+    });
+  }, []);
 
   const handleCreateDoctor = async () => {
     if (mpin !== confirmMpin) {
@@ -57,7 +65,6 @@ export default function ChildDoctorPage() {
       });
 
       const data = await res.json();
-
       if (!res.ok) {
         toast({
           title: data.error || "Failed to create doctor",
@@ -74,13 +81,13 @@ export default function ChildDoctorPage() {
         duration: 3000,
         isClosable: true,
       });
-
+      router.push(
+        `/doctor/${parentDoctorId}/childdoctor/${data.doctor.id}/adddetails`,
+      );
       setMobile("");
       setMpin("");
       setConfirmMpin("");
-    } catch (error) {
-      console.error(error);
-
+    } catch {
       toast({
         title: "Something went wrong",
         status: "error",
@@ -105,7 +112,7 @@ export default function ChildDoctorPage() {
     >
       <Stack spacing={5}>
         <Heading size="md" textAlign="center">
-          Add Child Doctor
+          Add Doctor
         </Heading>
 
         <FormControl isRequired>
@@ -127,6 +134,7 @@ export default function ChildDoctorPage() {
               value={mpin}
               onChange={(e) => setMpin(e.target.value)}
               placeholder="Enter MPIN"
+              maxLength={6}
             />
 
             <InputRightElement>
@@ -150,6 +158,7 @@ export default function ChildDoctorPage() {
               value={confirmMpin}
               onChange={(e) => setConfirmMpin(e.target.value)}
               placeholder="Confirm MPIN"
+              maxLength={6}
             />
 
             <InputRightElement>

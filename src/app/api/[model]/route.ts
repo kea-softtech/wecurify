@@ -111,6 +111,7 @@ export async function GET(
       "scheduleId",
       "doctorId",
       "status",
+      "parentDoctorId",
     ];
 
     queryFields.forEach((field) => {

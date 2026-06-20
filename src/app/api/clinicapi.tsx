@@ -66,7 +66,6 @@ export async function uploadDocument(params: UploadDocumentParams) {
     //console.log("api--------", data);
     return data;
   } catch (error) {
-    console.error("uploadDocument error:", error);
     throw error;
   }
 }
@@ -86,12 +85,11 @@ export async function deleteDocument(
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Delete failed");n
+      throw new Error(data.error || "Delete failed");
     }
 
     return data; // { success: true }
-  } catch (error: any) {
-    console.error("deleteDocument error:", error);
+  } catch (error) {
     throw error;
   }
 }

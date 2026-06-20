@@ -18,7 +18,7 @@ async function run() {
     for (let i = 0; i < data.length; i += BATCH_SIZE) {
       const chunk = data.slice(i, i + BATCH_SIZE);
 
-      const transformed = chunk.map((doc: any) => ({
+      const transformed = chunk.map((doc: { degree: string; }) => ({
         id: cuid(),
         name: doc.degree?.trim(),
       }));

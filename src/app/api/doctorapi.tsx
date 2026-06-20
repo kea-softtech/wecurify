@@ -53,6 +53,10 @@ export const loginDoctor = async (data: { mobile: string; mpin: string }) => {
 export const getDoctor = async (id: string) => {
   return apiRequest("doctors", "GET", { id });
 };
+export const getChildDoctor = async (parentDoctorId: string) => {
+  return apiRequest(`doctors?parentDoctorId=${parentDoctorId}`, "GET");
+};
+
 export const getDegree = async () => {
   return apiRequest("DoctorDegree?page=1&limit=100", "GET");
 };

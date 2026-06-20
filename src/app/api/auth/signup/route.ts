@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { NextResponse } from "next/server";
+import { prisma } from "@/src/lib/dbconnection";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { prisma } from "@/src/lib/dbconnection";
+import { NextResponse } from "next/server";
 
 // export async function POST(req: Request) {
 //   try {
@@ -72,6 +72,12 @@ export async function POST(req: Request) {
   try {
     const { mobile, mpin, parentDoctorId } = await req.json();
     // Check existing doctor
+    console.log(
+      "Received signup request for mobile:",
+      mobile,
+      mpin,
+      parentDoctorId,
+    );
     const existingDoctor = await prisma.doctors.findUnique({
       where: { mobile },
     });
