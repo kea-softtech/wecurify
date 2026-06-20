@@ -14,10 +14,7 @@ import {
 } from "@chakra-ui/react";
 import { useEffect, useMemo, useState } from "react";
 
-import {
-  createAppointment,
-  getClinicById,
-} from "@/src/app/api/clinicapi";
+import { createAppointment, getClinicById } from "@/src/app/api/clinicapi";
 import BookingConfirmationModal from "./bookslotmodal";
 import { ClinicSlot, Schedule } from "../../constants/wecurify";
 
@@ -101,7 +98,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
       };
     });
   }, [clinic, weekOffset]);
-  
+
   const availableDates = useMemo(() => {
     if (!clinic?.schedules) return [];
 
@@ -135,7 +132,6 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
 
     return dates;
   }, [clinic]);
-
   const formatTime = (time: string) => {
     return new Date(time).toLocaleTimeString("en-IN", {
       hour: "2-digit",

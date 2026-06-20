@@ -16,30 +16,31 @@ import NextLink from "next/link";
 
 export default function ForgotDrMpin() {
   const [mobile, setMobile] = useState<string>("");
+  // const [loginData, setLoginData] = useState<any>([]);
   const [isError, setIsError] = useState<string | boolean>(false);
+  // const [showOTP, setShowOTP] = useState<boolean>(false);
   const [message, setMessage] = useState<boolean>(false);
-
 
   const getOTPSection = async (e: FormEvent) => {
     e.preventDefault();
 
     if (mobile.length < 10) {
       setIsError("Mobile number must be 10 digits");
-    // } else {
-    //   try {
-    //     // const response = await ForgetMpinLogin({ mobile });
-    //     // if (response.data.isLoggedIn === true) {
-    //     //   setIsError(false);
-    //     //   setShowOTP(true);
-    //     //   setMessage(true);
-    //     //   alert(response.data.otp);
-    //     // } else {
-    //     //   setIsError("Entered mobile number is not registered");
-    //     // }
-    //     // setLoginData(response.data);
-    //   } catch {
-    //     setIsError("Something went wrong. Try again.");
-    //   }
+      // } else {
+      //   try {
+      //     // const response = await ForgetMpinLogin({ mobile });
+      //     // if (response.data.isLoggedIn === true) {
+      //     //   setIsError(false);
+      //     //   setShowOTP(true);
+      //     //   setMessage(true);
+      //     //   alert(response.data.otp);
+      //     // } else {
+      //     //   setIsError("Entered mobile number is not registered");
+      //     // }
+      //     // setLoginData(response.data);
+      //   } catch {
+      //     setIsError("Something went wrong. Try again.");
+      //   }
     }
   };
 

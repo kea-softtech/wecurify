@@ -1,10 +1,10 @@
 "use client";
-import { deleteEducation, getDoctorEducation } from "@/src/app/api/doctorapi";
-import EducationModal from "@/src/doctor/modalbox/educationmodal";
-import { useToast } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
-import { Education, EducationIB } from "../constants/wecurify";
+import React, { useEffect, useState } from "react";
+import { EducationIB, Education } from "../constants/wecurify";
 import DataTable from "../ui/table";
+import EducationModal from "@/src/doctor/modalbox/educationmodal";
+import { deleteEducation, getDoctorEducation } from "@/src/app/api/doctorapi";
+import { useToast } from "@chakra-ui/react";
 interface props {
   docId: string;
 }
@@ -15,31 +15,31 @@ const DoctorEducationList = ({ docId }: props) => {
   const toast = useToast();
 
   useEffect(() => {
-    const FetchExperience = async () => {
-      try {
-        setLoading(true);
-        const res = await getDoctorEducation(docId);
-        const formatData: [] = res.data.map((edu: Education) => ({
-          ...edu,
-          degree: edu.degree?.name,
-          specialization: edu.specialization?.specialization,
-        }));
-        console.log(formatData);
-        setData(formatData);
-        setLoading(false);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    FetchExperience();
+    fetch();
   }, []);
+
+  const fetch = async () => {
+    try {
+      setLoading(true);
+      const res = await getDoctorEducation(docId);
+      const formatData: [] = res.data.map((edu: Education) => ({
+        ...edu,
+        degree: edu.degree?.name,
+        specialization: edu.specialization?.specialization,
+      }));
+      console.log(formatData);
+      setData(formatData);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleAdd = () => {
     setIsOpen(true);
-    FetchExperience();
+    fetch();
   };
 
   const handleDelete = async (row: Education) => {
@@ -51,7 +51,7 @@ const DoctorEducationList = ({ docId }: props) => {
         status: "success",
         position: "top-right",
       });
-      FetchExperience;
+      fetch;
     } catch (error) {
       console.log(error);
     }

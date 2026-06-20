@@ -89,7 +89,12 @@ export async function deleteDocument(
     }
 
     return data; // { success: true }
+<<<<<<< ours
   } catch (error) {
+=======
+  } catch (error: any) {
+    console.error("deleteDocument error:", error);
+>>>>>>> theirs
     throw error;
   }
 }
