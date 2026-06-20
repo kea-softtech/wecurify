@@ -14,13 +14,14 @@ import {
   HStack,
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { Docs } from "../constants/wecurify";
 
 interface DocumentUploadProps {
   entityType: "CLINIC" | "CONSULTATION";
   entityId: string;
   docTypes?: { label: string; value: string }[];
-  initialDocs?: any[];
+  initialDocs?: Docs[];
   onUploadSuccess?: (doc: any) => void;
   onDeleteSuccess?: (fileId: string) => void;
   redirectPath?: string;
@@ -37,22 +38,17 @@ export default function DocumentUpload({
 }: DocumentUploadProps) {
   const toast = useToast();
   const router = useRouter();
-  console.log("entityId   :", entityId);
-  console.log({
-    entityId,
-    entityType,
-  });
+  // console.log("entityId   :", entityId);
+  // console.log({
+  //   entityId,
+  //   entityType,
+  // });
 
   const [selectedFile, setSelectedFile] = useState<File[]>([]);
   const [docType, setDocType] = useState(docTypes[0]?.value || "");
-  const [uploadedDocs, setUploadedDocs] = useState<any[]>(initialDocs);
+  const [uploadedDocs, setUploadedDocs] = useState<Docs[]>(initialDocs);
   const [uploading, setUploading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string[]>([]);
-  useEffect(() => {
-    if (initialDocs.length !== uploadedDocs.length) {
-      setUploadedDocs(initialDocs);
-    }
-  }, [initialDocs]);
 
   const handleDelete = async (fileId: string, fileUrl: string) => {
     try {
@@ -68,10 +64,10 @@ export default function DocumentUpload({
         position: "top-right",
         duration: 3000,
       });
-    } catch (err: any) {
+    } catch (error) {
       toast({
         title: "Delete failed",
-        description: err.message,
+        description: "error",
         status: "error",
         position: "top-right",
         duration: 3000,

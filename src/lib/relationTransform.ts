@@ -2,10 +2,14 @@ import { prisma } from "@/src/lib/dbconnection";
 import {
   ClinicSchedulePayload,
   ClinicShiftPayload,
+  CreateClinicPayload,
+  Schedule,
+  Shift,
 } from "../component/constants/wecurify";
 import { generateSlots } from "./helperfunction";
+import { ClinicCreateInput } from "../generated/prisma/models";
 // import { ClinicPayload } from "../app/api/clinicapi";
-export function transformRelations(model: string, body: any) {
+export function transformRelations(model: string, body: ClinicCreateInput) {
   const data = { ...body };
 
   if (model === "Clinic" && Array.isArray(body.services)) {
@@ -20,11 +24,11 @@ export function transformRelations(model: string, body: any) {
 
   if (model === "Clinic" && Array.isArray(body.schedules)) {
     data.schedules = {
-      create: body.schedules.map((schedule: any) => ({
+      create: body.schedules.map((schedule: Schedule) => ({
         dayOfWeek: schedule.dayOfWeek,
 
         shifts: {
-          create: schedule.shifts.map((shift: any) => ({
+          create: schedule.shifts.map((shift: Shift) => ({
             shiftName: shift.shiftName,
 
             startTime: shift.startTime,
@@ -89,7 +93,7 @@ export async function generateShiftSlots({
   return slots;
 }
 
-export async function createClinic(body: any) {
+export async function createClinic(body: ClinicCreateInput) {
   const clinic = await prisma.clinic.create({
     data: transformRelations("Clinic", body),
 

@@ -19,6 +19,7 @@ import {
   Tooltip,
   VStack,
 } from "@chakra-ui/react";
+import type { ElementType } from "react";
 import { FaRegCalendarPlus } from "react-icons/fa";
 
 import {
@@ -43,7 +44,7 @@ const InfoRow = ({
   label,
   value,
 }: {
-  icon: any;
+  icon: ElementType;
   label: string;
   value?: string | number | null;
 }) => (
