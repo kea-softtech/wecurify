@@ -16,7 +16,7 @@ import NextLink from "next/link";
 
 export default function ForgotDrMpin() {
   const [mobile, setMobile] = useState<string>("");
-  const [loginData, setLoginData] = useState<any>([]);
+  const [loginData, setLoginData] = useState([]);
   const [isError, setIsError] = useState<string | boolean>(false);
   const [showOTP, setShowOTP] = useState<boolean>(false);
   const [message, setMessage] = useState<boolean>(false);
