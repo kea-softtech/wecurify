@@ -50,13 +50,6 @@ export interface ClinicResponse {
   labwork: LaboratoryWork[];
 }
 
-<<<<<<< HEAD
-=======
-// ---------------------------------------------------
-// SERVICES
-// ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
 export interface ClinicService {
   id: string;
   clinicId: string;
@@ -71,13 +64,6 @@ export interface Service {
   createdAt: string;
 }
 
-<<<<<<< HEAD
-=======
-// ---------------------------------------------------
-// SCHEDULES
-// ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
 export interface ClinicSchedule {
   id: string;
   clinicId: string;
@@ -117,13 +103,6 @@ export interface ClinicSlot {
   shiftId: string;
 }
 
-<<<<<<< HEAD
-=======
-// ---------------------------------------------------
-// DOCUMENTS
-// ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
 export interface ClinicDocument {
   id: string;
 
@@ -144,26 +123,12 @@ export interface ClinicDocument {
   updatedAt: string;
 }
 
-<<<<<<< HEAD
-=======
-// ---------------------------------------------------
-// LABWORK
-// ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
 export interface LaboratoryWork {
   id?: string;
 
   [key: string]: any;
 }
 
-<<<<<<< HEAD
-=======
-// ---------------------------------------------------
-// ENUMS
-// ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
 export type DayOfWeek =
   | "MONDAY"
   | "TUESDAY"
@@ -180,13 +145,6 @@ interface Props {
 export default function ClinicEditor({ initialData }: Props) {
   const [clinic, setClinic] = useState<ClinicResponse>(initialData);
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // CLINIC BASIC INFO
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const updateClinicField = (field: string, value: any) => {
     setClinic((prev: any) => ({
       ...prev,
@@ -194,13 +152,6 @@ export default function ClinicEditor({ initialData }: Props) {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // SERVICES
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const addService = () => {
     setClinic((prev: any) => ({
       ...prev,
@@ -243,13 +194,6 @@ export default function ClinicEditor({ initialData }: Props) {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // SCHEDULES
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const addSchedule = () => {
     setClinic((prev: any) => ({
       ...prev,
@@ -284,13 +228,6 @@ export default function ClinicEditor({ initialData }: Props) {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // SHIFTS
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const addShift = (scheduleIndex: number) => {
     const updated = [...clinic.schedules];
 
@@ -320,10 +257,6 @@ export default function ClinicEditor({ initialData }: Props) {
   ) => {
     const updated = [...clinic.schedules];
 
-<<<<<<< HEAD
-=======
-    // use a cast to any to allow dynamic field assignment without TS index signature error
->>>>>>> 6515a7e (Initial import)
     (updated[scheduleIndex].shifts[shiftIndex] as any)[field] = value;
 
     setClinic((prev: any) => ({
@@ -345,13 +278,6 @@ export default function ClinicEditor({ initialData }: Props) {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // SLOTS
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const addSlot = (scheduleIndex: number, shiftIndex: number) => {
     const updated = [...clinic.schedules];
 
@@ -405,13 +331,6 @@ export default function ClinicEditor({ initialData }: Props) {
     }));
   };
 
-<<<<<<< HEAD
-=======
-  // ---------------------------------------------------
-  // SAVE
-  // ---------------------------------------------------
-
->>>>>>> 6515a7e (Initial import)
   const handleSave = async () => {
     console.log(clinic);
 
@@ -421,13 +340,6 @@ export default function ClinicEditor({ initialData }: Props) {
   return (
     <Box p={6}>
       <VStack spacing={6} align="stretch">
-<<<<<<< HEAD
-=======
-        {/* ------------------------------------------------ */}
-        {/* BASIC INFO */}
-        {/* ------------------------------------------------ */}
-
->>>>>>> 6515a7e (Initial import)
         <Card>
           <CardBody>
             <Text fontSize="xl" fontWeight="bold" mb={5}>
@@ -475,13 +387,6 @@ export default function ClinicEditor({ initialData }: Props) {
           </CardBody>
         </Card>
 
-<<<<<<< HEAD
-=======
-        {/* ------------------------------------------------ */}
-        {/* SERVICES */}
-        {/* ------------------------------------------------ */}
-
->>>>>>> 6515a7e (Initial import)
         <Card>
           <CardBody>
             <Flex justify="space-between" mb={5}>
@@ -517,13 +422,6 @@ export default function ClinicEditor({ initialData }: Props) {
           </CardBody>
         </Card>
 
-<<<<<<< HEAD
-=======
-        {/* ------------------------------------------------ */}
-        {/* SCHEDULES */}
-        {/* ------------------------------------------------ */}
-
->>>>>>> 6515a7e (Initial import)
         <Card>
           <CardBody>
             <Flex justify="space-between" mb={5}>
@@ -762,13 +660,6 @@ export default function ClinicEditor({ initialData }: Props) {
           </CardBody>
         </Card>
 
-<<<<<<< HEAD
-=======
-        {/* ------------------------------------------------ */}
-        {/* SAVE */}
-        {/* ------------------------------------------------ */}
-
->>>>>>> 6515a7e (Initial import)
         <Flex justify="end">
           <Button colorScheme="blue" size="lg" onClick={handleSave}>
             Save Clinic

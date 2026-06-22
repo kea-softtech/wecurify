@@ -99,10 +99,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
     });
   }, [clinic, weekOffset]);
 
-<<<<<<< HEAD
   
-=======
->>>>>>> 6515a7e (Initial import)
   const availableDates = useMemo(() => {
     if (!clinic?.schedules) return [];
 

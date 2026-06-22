@@ -30,14 +30,8 @@ async function run() {
 
       console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
-
   } catch (err) {
     return err;
-=======
-    console.log(" Allergy import completed");
-  } catch (err) {
-    console.error(" Import failed:", err);
->>>>>>> theirs
   } finally {
     await prisma.$disconnect();
   }
