@@ -16,7 +16,6 @@ import { FormEvent, useState } from "react";
 
 export default function ForgotDrMpin() {
   const [mobile, setMobile] = useState<string>("");
-  const [loginData, setLoginData] = useState<any>([]);
   const [isError, setIsError] = useState<string | boolean>(false);
   const [showOTP, setShowOTP] = useState<boolean>(false);
   const [message, setMessage] = useState<boolean>(false);

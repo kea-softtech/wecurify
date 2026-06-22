@@ -23,8 +23,6 @@ export default function ChildDoctorPage() {
   const toast = useToast();
   const parentDoctorId = params.id as string;
 
-  const parentDoctorId = params.id as string;
-
   const [mobile, setMobile] = useState("");
   const [mpin, setMpin] = useState("");
   const [confirmMpin, setConfirmMpin] = useState("");
@@ -94,9 +92,6 @@ export default function ChildDoctorPage() {
       setMobile("");
       setMpin("");
       setConfirmMpin("");
-    } catch (error) {
-      console.error(error);
-
       toast({
         title: "Something went wrong",
         status: "error",
