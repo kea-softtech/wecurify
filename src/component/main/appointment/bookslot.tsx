@@ -15,8 +15,13 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { createAppointment, getClinicById } from "@/src/app/api/clinicapi";
+import {
+  BookSlotClinic,
+  ClinicSlot,
+  Schedule,
+  ShiftIB,
+} from "../../constants/wecurify";
 import BookingConfirmationModal from "./bookslotmodal";
-import { ClinicSlot, Schedule } from "../../constants/wecurify";
 
 interface Props {
   clinicId: string;
@@ -25,11 +30,11 @@ interface Props {
 }
 
 export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
-  const [clinic, setClinic] = useState<any>(null);
+  const [clinic, setClinic] = useState<BookSlotClinic>();
   const [loading, setLoading] = useState(true);
 
-  const [selectedDay, setSelectedDay] = useState<any>(null);
-  const [selectedSlot, setSelectedSlot] = useState<any>(null);
+  const [selectedDay, setSelectedDay] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState<ClinicSlot | null>(null);
 
   const [selectedDate, setSelectedDate] = useState<{
     date: Date;
@@ -67,8 +72,8 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
     }
   };
 
-  const groupedShifts = useMemo(() => {
-    return selectedDate?.schedule?.shifts || [];
+  const groupedShifts = useMemo<ShiftIB[]>(() => {
+    return (selectedDate?.schedule?.shifts as ShiftIB[]) || [];
   }, [selectedDate]);
 
   const next7Days = useMemo(() => {
@@ -99,7 +104,6 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
     });
   }, [clinic, weekOffset]);
 
-  
   const availableDates = useMemo(() => {
     if (!clinic?.schedules) return [];
 
@@ -310,7 +314,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
 
           {/* Slots */}
           <VStack align="stretch" spacing={8}>
-            {groupedShifts.map((shift: any) => (
+            {groupedShifts.map((shift: ShiftIB) => (
               <Box key={shift.id}>
                 <Heading size="sm" mb={4}>
                   {shift.shiftName}

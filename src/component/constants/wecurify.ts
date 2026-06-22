@@ -372,3 +372,22 @@ export interface CreateClinicPayload {
     }[];
   }[];
 }
+
+export interface BookSlotClinic {
+  id?: string;
+  clinicName: string;
+  address?: string;
+  clinicNumber?: string;
+  accountNumber?: string;
+  IFSCcode?: string;
+  services: string[];
+  schedules: Schedule[];
+  doctorId: string;
+  document?: {
+    entityType: "CLINIC";
+    docType: string;
+    fileId: string;
+    fileUrl: string;
+    fileName?: string;
+  }[];
+}
