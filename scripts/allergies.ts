@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
+import cuid from "cuid";
 import fs from "fs";
 import path from "path";
-import cuid from "cuid";
 
 const prisma = new PrismaClient();
 
@@ -30,15 +30,9 @@ async function run() {
 
       console.log(` Inserted batch ${i / BATCH_SIZE + 1}`);
     }
-
   } catch (err) {
     return err;
-=======
-    console.log(" Allergy import completed");
-  } catch (err) {
     console.error(" Import failed:", err);
->>>>>>> theirs
-  } finally {
     await prisma.$disconnect();
   }
 }
