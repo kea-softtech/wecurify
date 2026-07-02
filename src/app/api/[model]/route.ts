@@ -38,6 +38,10 @@ const allowedModels = [
   "Treatment",
   "DoctorMedicine",
   "Appointment",
+  "accessModules",
+  "AccessModule",
+  "Assistant",
+  "assistantModule",
 ];
 
 function validateModel(model: string) {
@@ -70,12 +74,35 @@ export async function POST(
       const shift = await createShiftWithSlots(body);
       return NextResponse.json({ data: shift });
     }
-    console.log("MODEL RECEIVED:", model);
-    console.log("PRISMA OBJECT:", prisma[model as keyof typeof prisma]);
+    if (validmodel === "Assistant") {
+      const assistant = await prisma.assistant.create({
+        data: {
+          doctorId: body.doctorId,
+          username: body.username,
+          password: body.password,
+          email: body.email,
+          mobile: body.mobile,
+        },
+      });
+
+      if (body.moduleIds?.length) {
+        await prisma.assistantModule.createMany({
+          data: body.moduleIds.map((moduleId: string) => ({
+            assistantId: assistant.id,
+            moduleId,
+          })),
+        });
+      }
+      return NextResponse.json({ data: assistant });
+    }
+
+    // Generic create for all other models
     const created = await crud.create(validmodel as keyof typeof prisma, body);
+
     return NextResponse.json({ data: created });
   } catch (error) {
     console.error("POST error:", error);
+
     return NextResponse.json(
       {
         message: error instanceof Error ? error.message : "Unknown error",
@@ -185,6 +212,13 @@ export async function GET(
       DoctorEducation: {
         degree: true,
         specialization: true,
+      },
+      Assistant: {
+        assistantModule: {
+          include: {
+            accessModules: true,
+          },
+        },
       },
     };
 

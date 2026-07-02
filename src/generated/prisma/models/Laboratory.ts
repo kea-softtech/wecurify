@@ -174,8 +174,8 @@ export type LaboratoryWhereInput = {
   labName?: Prisma.StringFilter<"Laboratory"> | string
   labContact?: Prisma.StringFilter<"Laboratory"> | string
   doctorId?: Prisma.StringFilter<"Laboratory"> | string
-  labwork?: Prisma.LaboratoryWorkListRelationFilter
   doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  labwork?: Prisma.LaboratoryWorkListRelationFilter
 }
 
 export type LaboratoryOrderByWithRelationInput = {
@@ -183,8 +183,8 @@ export type LaboratoryOrderByWithRelationInput = {
   labName?: Prisma.SortOrder
   labContact?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  labwork?: Prisma.LaboratoryWorkOrderByRelationAggregateInput
   doctor?: Prisma.doctorsOrderByWithRelationInput
+  labwork?: Prisma.LaboratoryWorkOrderByRelationAggregateInput
   _relevance?: Prisma.LaboratoryOrderByRelevanceInput
 }
 
@@ -196,8 +196,8 @@ export type LaboratoryWhereUniqueInput = Prisma.AtLeast<{
   labName?: Prisma.StringFilter<"Laboratory"> | string
   labContact?: Prisma.StringFilter<"Laboratory"> | string
   doctorId?: Prisma.StringFilter<"Laboratory"> | string
-  labwork?: Prisma.LaboratoryWorkListRelationFilter
   doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  labwork?: Prisma.LaboratoryWorkListRelationFilter
 }, "id">
 
 export type LaboratoryOrderByWithAggregationInput = {
@@ -224,8 +224,8 @@ export type LaboratoryCreateInput = {
   id?: string
   labName: string
   labContact: string
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutLabInput
   doctor: Prisma.doctorsCreateNestedOneWithoutLabsInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutLabInput
 }
 
 export type LaboratoryUncheckedCreateInput = {
@@ -240,8 +240,8 @@ export type LaboratoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   labName?: Prisma.StringFieldUpdateOperationsInput | string
   labContact?: Prisma.StringFieldUpdateOperationsInput | string
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutLabNestedInput
   doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabsNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutLabNestedInput
 }
 
 export type LaboratoryUncheckedUpdateInput = {
@@ -526,8 +526,8 @@ export type LaboratorySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   labName?: boolean
   labContact?: boolean
   doctorId?: boolean
-  labwork?: boolean | Prisma.Laboratory$labworkArgs<ExtArgs>
   doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  labwork?: boolean | Prisma.Laboratory$labworkArgs<ExtArgs>
   _count?: boolean | Prisma.LaboratoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["laboratory"]>
 
@@ -542,16 +542,16 @@ export type LaboratorySelectScalar = {
 
 export type LaboratoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "labName" | "labContact" | "doctorId", ExtArgs["result"]["laboratory"]>
 export type LaboratoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  labwork?: boolean | Prisma.Laboratory$labworkArgs<ExtArgs>
   doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  labwork?: boolean | Prisma.Laboratory$labworkArgs<ExtArgs>
   _count?: boolean | Prisma.LaboratoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $LaboratoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Laboratory"
   objects: {
-    labwork: Prisma.$LaboratoryWorkPayload<ExtArgs>[]
     doctor: Prisma.$doctorsPayload<ExtArgs>
+    labwork: Prisma.$LaboratoryWorkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -898,8 +898,8 @@ readonly fields: LaboratoryFieldRefs;
  */
 export interface Prisma__LaboratoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  labwork<T extends Prisma.Laboratory$labworkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Laboratory$labworkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  labwork<T extends Prisma.Laboratory$labworkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Laboratory$labworkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

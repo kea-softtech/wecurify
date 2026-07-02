@@ -37,34 +37,34 @@ export type DoctorEducationSumAggregateOutputType = {
 export type DoctorEducationMinAggregateOutputType = {
   id: string | null
   doctorId: string | null
-  degreeId: string | null
-  specializationId: string | null
   college: string | null
   completionYear: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  degreeId: string | null
+  specializationId: string | null
 }
 
 export type DoctorEducationMaxAggregateOutputType = {
   id: string | null
   doctorId: string | null
-  degreeId: string | null
-  specializationId: string | null
   college: string | null
   completionYear: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  degreeId: string | null
+  specializationId: string | null
 }
 
 export type DoctorEducationCountAggregateOutputType = {
   id: number
   doctorId: number
-  degreeId: number
-  specializationId: number
   college: number
   completionYear: number
   createdAt: number
   updatedAt: number
+  degreeId: number
+  specializationId: number
   _all: number
 }
 
@@ -80,34 +80,34 @@ export type DoctorEducationSumAggregateInputType = {
 export type DoctorEducationMinAggregateInputType = {
   id?: true
   doctorId?: true
-  degreeId?: true
-  specializationId?: true
   college?: true
   completionYear?: true
   createdAt?: true
   updatedAt?: true
+  degreeId?: true
+  specializationId?: true
 }
 
 export type DoctorEducationMaxAggregateInputType = {
   id?: true
   doctorId?: true
-  degreeId?: true
-  specializationId?: true
   college?: true
   completionYear?: true
   createdAt?: true
   updatedAt?: true
+  degreeId?: true
+  specializationId?: true
 }
 
 export type DoctorEducationCountAggregateInputType = {
   id?: true
   doctorId?: true
-  degreeId?: true
-  specializationId?: true
   college?: true
   completionYear?: true
   createdAt?: true
   updatedAt?: true
+  degreeId?: true
+  specializationId?: true
   _all?: true
 }
 
@@ -200,12 +200,12 @@ export type DoctorEducationGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type DoctorEducationGroupByOutputType = {
   id: string
   doctorId: string
-  degreeId: string
-  specializationId: string
   college: string | null
   completionYear: number | null
   createdAt: Date
   updatedAt: Date
+  degreeId: string
+  specializationId: string
   _count: DoctorEducationCountAggregateOutputType | null
   _avg: DoctorEducationAvgAggregateOutputType | null
   _sum: DoctorEducationSumAggregateOutputType | null
@@ -234,28 +234,28 @@ export type DoctorEducationWhereInput = {
   NOT?: Prisma.DoctorEducationWhereInput | Prisma.DoctorEducationWhereInput[]
   id?: Prisma.StringFilter<"DoctorEducation"> | string
   doctorId?: Prisma.StringFilter<"DoctorEducation"> | string
-  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
-  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
   college?: Prisma.StringNullableFilter<"DoctorEducation"> | string | null
   completionYear?: Prisma.IntNullableFilter<"DoctorEducation"> | number | null
   createdAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
+  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
   degree?: Prisma.XOR<Prisma.DoctorDegreeScalarRelationFilter, Prisma.DoctorDegreeWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   specialization?: Prisma.XOR<Prisma.SpecializationScalarRelationFilter, Prisma.specializationWhereInput>
 }
 
 export type DoctorEducationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  degreeId?: Prisma.SortOrder
-  specializationId?: Prisma.SortOrder
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   completionYear?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  doctor?: Prisma.doctorsOrderByWithRelationInput
+  degreeId?: Prisma.SortOrder
+  specializationId?: Prisma.SortOrder
   degree?: Prisma.DoctorDegreeOrderByWithRelationInput
+  doctor?: Prisma.doctorsOrderByWithRelationInput
   specialization?: Prisma.specializationOrderByWithRelationInput
   _relevance?: Prisma.DoctorEducationOrderByRelevanceInput
 }
@@ -266,26 +266,26 @@ export type DoctorEducationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DoctorEducationWhereInput[]
   NOT?: Prisma.DoctorEducationWhereInput | Prisma.DoctorEducationWhereInput[]
   doctorId?: Prisma.StringFilter<"DoctorEducation"> | string
-  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
-  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
   college?: Prisma.StringNullableFilter<"DoctorEducation"> | string | null
   completionYear?: Prisma.IntNullableFilter<"DoctorEducation"> | number | null
   createdAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
+  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
   degree?: Prisma.XOR<Prisma.DoctorDegreeScalarRelationFilter, Prisma.DoctorDegreeWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   specialization?: Prisma.XOR<Prisma.SpecializationScalarRelationFilter, Prisma.specializationWhereInput>
 }, "id">
 
 export type DoctorEducationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  degreeId?: Prisma.SortOrder
-  specializationId?: Prisma.SortOrder
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   completionYear?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  degreeId?: Prisma.SortOrder
+  specializationId?: Prisma.SortOrder
   _count?: Prisma.DoctorEducationCountOrderByAggregateInput
   _avg?: Prisma.DoctorEducationAvgOrderByAggregateInput
   _max?: Prisma.DoctorEducationMaxOrderByAggregateInput
@@ -299,12 +299,12 @@ export type DoctorEducationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DoctorEducationScalarWhereWithAggregatesInput | Prisma.DoctorEducationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
   doctorId?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
-  degreeId?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
-  specializationId?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
   college?: Prisma.StringNullableWithAggregatesFilter<"DoctorEducation"> | string | null
   completionYear?: Prisma.IntNullableWithAggregatesFilter<"DoctorEducation"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DoctorEducation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DoctorEducation"> | Date | string
+  degreeId?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
+  specializationId?: Prisma.StringWithAggregatesFilter<"DoctorEducation"> | string
 }
 
 export type DoctorEducationCreateInput = {
@@ -313,20 +313,20 @@ export type DoctorEducationCreateInput = {
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  doctor: Prisma.doctorsCreateNestedOneWithoutDoctorEducationsInput
   degree: Prisma.DoctorDegreeCreateNestedOneWithoutEduactionInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutDoctorEducationsInput
   specialization: Prisma.specializationCreateNestedOneWithoutEducationInput
 }
 
 export type DoctorEducationUncheckedCreateInput = {
   id?: string
   doctorId: string
-  degreeId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
+  specializationId: string
 }
 
 export type DoctorEducationUpdateInput = {
@@ -335,31 +335,31 @@ export type DoctorEducationUpdateInput = {
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorEducationsNestedInput
   degree?: Prisma.DoctorDegreeUpdateOneRequiredWithoutEduactionNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorEducationsNestedInput
   specialization?: Prisma.specializationUpdateOneRequiredWithoutEducationNestedInput
 }
 
 export type DoctorEducationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationCreateManyInput = {
   id?: string
   doctorId: string
-  degreeId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
+  specializationId: string
 }
 
 export type DoctorEducationUpdateManyMutationInput = {
@@ -373,12 +373,12 @@ export type DoctorEducationUpdateManyMutationInput = {
 export type DoctorEducationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationListRelationFilter = {
@@ -400,12 +400,12 @@ export type DoctorEducationOrderByRelevanceInput = {
 export type DoctorEducationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  degreeId?: Prisma.SortOrder
-  specializationId?: Prisma.SortOrder
   college?: Prisma.SortOrder
   completionYear?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  degreeId?: Prisma.SortOrder
+  specializationId?: Prisma.SortOrder
 }
 
 export type DoctorEducationAvgOrderByAggregateInput = {
@@ -415,23 +415,23 @@ export type DoctorEducationAvgOrderByAggregateInput = {
 export type DoctorEducationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  degreeId?: Prisma.SortOrder
-  specializationId?: Prisma.SortOrder
   college?: Prisma.SortOrder
   completionYear?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  degreeId?: Prisma.SortOrder
+  specializationId?: Prisma.SortOrder
 }
 
 export type DoctorEducationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
-  degreeId?: Prisma.SortOrder
-  specializationId?: Prisma.SortOrder
   college?: Prisma.SortOrder
   completionYear?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  degreeId?: Prisma.SortOrder
+  specializationId?: Prisma.SortOrder
 }
 
 export type DoctorEducationSumOrderByAggregateInput = {
@@ -577,11 +577,11 @@ export type DoctorEducationCreateWithoutDegreeInput = {
 export type DoctorEducationUncheckedCreateWithoutDegreeInput = {
   id?: string
   doctorId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  specializationId: string
 }
 
 export type DoctorEducationCreateOrConnectWithoutDegreeInput = {
@@ -616,12 +616,12 @@ export type DoctorEducationScalarWhereInput = {
   NOT?: Prisma.DoctorEducationScalarWhereInput | Prisma.DoctorEducationScalarWhereInput[]
   id?: Prisma.StringFilter<"DoctorEducation"> | string
   doctorId?: Prisma.StringFilter<"DoctorEducation"> | string
-  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
-  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
   college?: Prisma.StringNullableFilter<"DoctorEducation"> | string | null
   completionYear?: Prisma.IntNullableFilter<"DoctorEducation"> | number | null
   createdAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DoctorEducation"> | Date | string
+  degreeId?: Prisma.StringFilter<"DoctorEducation"> | string
+  specializationId?: Prisma.StringFilter<"DoctorEducation"> | string
 }
 
 export type DoctorEducationCreateWithoutDoctorInput = {
@@ -636,12 +636,12 @@ export type DoctorEducationCreateWithoutDoctorInput = {
 
 export type DoctorEducationUncheckedCreateWithoutDoctorInput = {
   id?: string
-  degreeId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
+  specializationId: string
 }
 
 export type DoctorEducationCreateOrConnectWithoutDoctorInput = {
@@ -676,18 +676,18 @@ export type DoctorEducationCreateWithoutSpecializationInput = {
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  doctor: Prisma.doctorsCreateNestedOneWithoutDoctorEducationsInput
   degree: Prisma.DoctorDegreeCreateNestedOneWithoutEduactionInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutDoctorEducationsInput
 }
 
 export type DoctorEducationUncheckedCreateWithoutSpecializationInput = {
   id?: string
   doctorId: string
-  degreeId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
 }
 
 export type DoctorEducationCreateOrConnectWithoutSpecializationInput = {
@@ -719,11 +719,11 @@ export type DoctorEducationUpdateManyWithWhereWithoutSpecializationInput = {
 export type DoctorEducationCreateManyDegreeInput = {
   id?: string
   doctorId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  specializationId: string
 }
 
 export type DoctorEducationUpdateWithoutDegreeInput = {
@@ -739,31 +739,31 @@ export type DoctorEducationUpdateWithoutDegreeInput = {
 export type DoctorEducationUncheckedUpdateWithoutDegreeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationUncheckedUpdateManyWithoutDegreeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationCreateManyDoctorInput = {
   id?: string
-  degreeId: string
-  specializationId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
+  specializationId: string
 }
 
 export type DoctorEducationUpdateWithoutDoctorInput = {
@@ -778,32 +778,32 @@ export type DoctorEducationUpdateWithoutDoctorInput = {
 
 export type DoctorEducationUncheckedUpdateWithoutDoctorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationUncheckedUpdateManyWithoutDoctorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
-  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
+  specializationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationCreateManySpecializationInput = {
   id?: string
   doctorId: string
-  degreeId: string
   college?: string | null
   completionYear?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  degreeId: string
 }
 
 export type DoctorEducationUpdateWithoutSpecializationInput = {
@@ -812,28 +812,28 @@ export type DoctorEducationUpdateWithoutSpecializationInput = {
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorEducationsNestedInput
   degree?: Prisma.DoctorDegreeUpdateOneRequiredWithoutEduactionNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorEducationsNestedInput
 }
 
 export type DoctorEducationUncheckedUpdateWithoutSpecializationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type DoctorEducationUncheckedUpdateManyWithoutSpecializationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  degreeId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -841,14 +841,14 @@ export type DoctorEducationUncheckedUpdateManyWithoutSpecializationInput = {
 export type DoctorEducationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   doctorId?: boolean
-  degreeId?: boolean
-  specializationId?: boolean
   college?: boolean
   completionYear?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  degreeId?: boolean
+  specializationId?: boolean
   degree?: boolean | Prisma.DoctorDegreeDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   specialization?: boolean | Prisma.specializationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["doctorEducation"]>
 
@@ -857,37 +857,37 @@ export type DoctorEducationSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type DoctorEducationSelectScalar = {
   id?: boolean
   doctorId?: boolean
-  degreeId?: boolean
-  specializationId?: boolean
   college?: boolean
   completionYear?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  degreeId?: boolean
+  specializationId?: boolean
 }
 
-export type DoctorEducationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "doctorId" | "degreeId" | "specializationId" | "college" | "completionYear" | "createdAt" | "updatedAt", ExtArgs["result"]["doctorEducation"]>
+export type DoctorEducationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "doctorId" | "college" | "completionYear" | "createdAt" | "updatedAt" | "degreeId" | "specializationId", ExtArgs["result"]["doctorEducation"]>
 export type DoctorEducationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   degree?: boolean | Prisma.DoctorDegreeDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   specialization?: boolean | Prisma.specializationDefaultArgs<ExtArgs>
 }
 
 export type $DoctorEducationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DoctorEducation"
   objects: {
-    doctor: Prisma.$doctorsPayload<ExtArgs>
     degree: Prisma.$DoctorDegreePayload<ExtArgs>
+    doctor: Prisma.$doctorsPayload<ExtArgs>
     specialization: Prisma.$specializationPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     doctorId: string
-    degreeId: string
-    specializationId: string
     college: string | null
     completionYear: number | null
     createdAt: Date
     updatedAt: Date
+    degreeId: string
+    specializationId: string
   }, ExtArgs["result"]["doctorEducation"]>
   composites: {}
 }
@@ -1228,8 +1228,8 @@ readonly fields: DoctorEducationFieldRefs;
  */
 export interface Prisma__DoctorEducationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   degree<T extends Prisma.DoctorDegreeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DoctorDegreeDefaultArgs<ExtArgs>>): Prisma.Prisma__DoctorDegreeClient<runtime.Types.Result.GetResult<Prisma.$DoctorDegreePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   specialization<T extends Prisma.specializationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.specializationDefaultArgs<ExtArgs>>): Prisma.Prisma__specializationClient<runtime.Types.Result.GetResult<Prisma.$specializationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1262,12 +1262,12 @@ export interface Prisma__DoctorEducationClient<T, Null = never, ExtArgs extends 
 export interface DoctorEducationFieldRefs {
   readonly id: Prisma.FieldRef<"DoctorEducation", 'String'>
   readonly doctorId: Prisma.FieldRef<"DoctorEducation", 'String'>
-  readonly degreeId: Prisma.FieldRef<"DoctorEducation", 'String'>
-  readonly specializationId: Prisma.FieldRef<"DoctorEducation", 'String'>
   readonly college: Prisma.FieldRef<"DoctorEducation", 'String'>
   readonly completionYear: Prisma.FieldRef<"DoctorEducation", 'Int'>
   readonly createdAt: Prisma.FieldRef<"DoctorEducation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"DoctorEducation", 'DateTime'>
+  readonly degreeId: Prisma.FieldRef<"DoctorEducation", 'String'>
+  readonly specializationId: Prisma.FieldRef<"DoctorEducation", 'String'>
 }
     
 

@@ -78,6 +78,16 @@ export type ClinicSlots = Prisma.ClinicSlotsModel
  */
 export type doctors = Prisma.doctorsModel
 /**
+ * Model Assistant
+ * 
+ */
+export type Assistant = Prisma.AssistantModel
+/**
+ * Model AccessModule
+ * 
+ */
+export type AccessModule = Prisma.AccessModuleModel
+/**
  * Model DoctorEducation
  * 
  */
@@ -137,3 +147,48 @@ export type LaboratoryWork = Prisma.LaboratoryWorkModel
  * 
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model assistantModule
+ * 
+ */
+export type assistantModule = Prisma.assistantModuleModel
+/**
+ * Model consultation
+ * 
+ */
+export type consultation = Prisma.consultationModel
+/**
+ * Model consultation_medicine
+ * 
+ */
+export type consultation_medicine = Prisma.consultation_medicineModel
+/**
+ * Model consultation_symptom
+ * 
+ */
+export type consultation_symptom = Prisma.consultation_symptomModel
+/**
+ * Model consultation_test
+ * 
+ */
+export type consultation_test = Prisma.consultation_testModel
+/**
+ * Model consultation_treatment
+ * 
+ */
+export type consultation_treatment = Prisma.consultation_treatmentModel
+/**
+ * Model followup
+ * 
+ */
+export type followup = Prisma.followupModel
+/**
+ * Model general_info
+ * 
+ */
+export type general_info = Prisma.general_infoModel
+/**
+ * Model premedication
+ * 
+ */
+export type premedication = Prisma.premedicationModel

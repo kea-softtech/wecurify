@@ -273,10 +273,10 @@ export type LaboratoryWorkWhereInput = {
   patientId?: Prisma.StringFilter<"LaboratoryWork"> | string
   doctorId?: Prisma.StringFilter<"LaboratoryWork"> | string
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   lab?: Prisma.XOR<Prisma.LaboratoryScalarRelationFilter, Prisma.LaboratoryWhereInput>
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   work?: Prisma.XOR<Prisma.WorkScalarRelationFilter, Prisma.WorkWhereInput>
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
 }
 
 export type LaboratoryWorkOrderByWithRelationInput = {
@@ -293,10 +293,10 @@ export type LaboratoryWorkOrderByWithRelationInput = {
   patientId?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
   clinic?: Prisma.ClinicOrderByWithRelationInput
+  doctor?: Prisma.doctorsOrderByWithRelationInput
   lab?: Prisma.LaboratoryOrderByWithRelationInput
   patient?: Prisma.PatientOrderByWithRelationInput
   work?: Prisma.WorkOrderByWithRelationInput
-  doctor?: Prisma.doctorsOrderByWithRelationInput
   _relevance?: Prisma.LaboratoryWorkOrderByRelevanceInput
 }
 
@@ -317,10 +317,10 @@ export type LaboratoryWorkWhereUniqueInput = Prisma.AtLeast<{
   patientId?: Prisma.StringFilter<"LaboratoryWork"> | string
   doctorId?: Prisma.StringFilter<"LaboratoryWork"> | string
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   lab?: Prisma.XOR<Prisma.LaboratoryScalarRelationFilter, Prisma.LaboratoryWhereInput>
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   work?: Prisma.XOR<Prisma.WorkScalarRelationFilter, Prisma.WorkWhereInput>
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
 }, "id">
 
 export type LaboratoryWorkOrderByWithAggregationInput = {
@@ -370,10 +370,10 @@ export type LaboratoryWorkCreateInput = {
   givenDate: Date | string
   workName: string
   clinic: Prisma.ClinicCreateNestedOneWithoutLabworkInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
   lab: Prisma.LaboratoryCreateNestedOneWithoutLabworkInput
   patient: Prisma.PatientCreateNestedOneWithoutLabworkInput
   work: Prisma.WorkCreateNestedOneWithoutLabworkInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
 }
 
 export type LaboratoryWorkUncheckedCreateInput = {
@@ -400,10 +400,10 @@ export type LaboratoryWorkUpdateInput = {
   givenDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workName?: Prisma.StringFieldUpdateOperationsInput | string
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutLabworkNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
   lab?: Prisma.LaboratoryUpdateOneRequiredWithoutLabworkNestedInput
   patient?: Prisma.PatientUpdateOneRequiredWithoutLabworkNestedInput
   work?: Prisma.WorkUpdateOneRequiredWithoutLabworkNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
 }
 
 export type LaboratoryWorkUncheckedUpdateInput = {
@@ -756,10 +756,10 @@ export type LaboratoryWorkCreateWithoutClinicInput = {
   comment?: string | null
   givenDate: Date | string
   workName: string
+  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
   lab: Prisma.LaboratoryCreateNestedOneWithoutLabworkInput
   patient: Prisma.PatientCreateNestedOneWithoutLabworkInput
   work: Prisma.WorkCreateNestedOneWithoutLabworkInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
 }
 
 export type LaboratoryWorkUncheckedCreateWithoutClinicInput = {
@@ -883,9 +883,9 @@ export type LaboratoryWorkCreateWithoutPatientInput = {
   givenDate: Date | string
   workName: string
   clinic: Prisma.ClinicCreateNestedOneWithoutLabworkInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
   lab: Prisma.LaboratoryCreateNestedOneWithoutLabworkInput
   work: Prisma.WorkCreateNestedOneWithoutLabworkInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
 }
 
 export type LaboratoryWorkUncheckedCreateWithoutPatientInput = {
@@ -937,9 +937,9 @@ export type LaboratoryWorkCreateWithoutWorkInput = {
   givenDate: Date | string
   workName: string
   clinic: Prisma.ClinicCreateNestedOneWithoutLabworkInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
   lab: Prisma.LaboratoryCreateNestedOneWithoutLabworkInput
   patient: Prisma.PatientCreateNestedOneWithoutLabworkInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
 }
 
 export type LaboratoryWorkUncheckedCreateWithoutWorkInput = {
@@ -991,9 +991,9 @@ export type LaboratoryWorkCreateWithoutLabInput = {
   givenDate: Date | string
   workName: string
   clinic: Prisma.ClinicCreateNestedOneWithoutLabworkInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
   patient: Prisma.PatientCreateNestedOneWithoutLabworkInput
   work: Prisma.WorkCreateNestedOneWithoutLabworkInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutLabworkInput
 }
 
 export type LaboratoryWorkUncheckedCreateWithoutLabInput = {
@@ -1058,10 +1058,10 @@ export type LaboratoryWorkUpdateWithoutClinicInput = {
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   givenDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workName?: Prisma.StringFieldUpdateOperationsInput | string
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
   lab?: Prisma.LaboratoryUpdateOneRequiredWithoutLabworkNestedInput
   patient?: Prisma.PatientUpdateOneRequiredWithoutLabworkNestedInput
   work?: Prisma.WorkUpdateOneRequiredWithoutLabworkNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
 }
 
 export type LaboratoryWorkUncheckedUpdateWithoutClinicInput = {
@@ -1171,9 +1171,9 @@ export type LaboratoryWorkUpdateWithoutPatientInput = {
   givenDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workName?: Prisma.StringFieldUpdateOperationsInput | string
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutLabworkNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
   lab?: Prisma.LaboratoryUpdateOneRequiredWithoutLabworkNestedInput
   work?: Prisma.WorkUpdateOneRequiredWithoutLabworkNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
 }
 
 export type LaboratoryWorkUncheckedUpdateWithoutPatientInput = {
@@ -1227,9 +1227,9 @@ export type LaboratoryWorkUpdateWithoutWorkInput = {
   givenDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workName?: Prisma.StringFieldUpdateOperationsInput | string
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutLabworkNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
   lab?: Prisma.LaboratoryUpdateOneRequiredWithoutLabworkNestedInput
   patient?: Prisma.PatientUpdateOneRequiredWithoutLabworkNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
 }
 
 export type LaboratoryWorkUncheckedUpdateWithoutWorkInput = {
@@ -1283,9 +1283,9 @@ export type LaboratoryWorkUpdateWithoutLabInput = {
   givenDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workName?: Prisma.StringFieldUpdateOperationsInput | string
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutLabworkNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
   patient?: Prisma.PatientUpdateOneRequiredWithoutLabworkNestedInput
   work?: Prisma.WorkUpdateOneRequiredWithoutLabworkNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutLabworkNestedInput
 }
 
 export type LaboratoryWorkUncheckedUpdateWithoutLabInput = {
@@ -1332,10 +1332,10 @@ export type LaboratoryWorkSelect<ExtArgs extends runtime.Types.Extensions.Intern
   patientId?: boolean
   doctorId?: boolean
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   lab?: boolean | Prisma.LaboratoryDefaultArgs<ExtArgs>
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   work?: boolean | Prisma.WorkDefaultArgs<ExtArgs>
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["laboratoryWork"]>
 
 
@@ -1358,20 +1358,20 @@ export type LaboratoryWorkSelectScalar = {
 export type LaboratoryWorkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workId" | "labId" | "price" | "contact" | "clinicId" | "receivedDate" | "comment" | "givenDate" | "workName" | "patientId" | "doctorId", ExtArgs["result"]["laboratoryWork"]>
 export type LaboratoryWorkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   lab?: boolean | Prisma.LaboratoryDefaultArgs<ExtArgs>
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   work?: boolean | Prisma.WorkDefaultArgs<ExtArgs>
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
 }
 
 export type $LaboratoryWorkPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "LaboratoryWork"
   objects: {
     clinic: Prisma.$ClinicPayload<ExtArgs>
+    doctor: Prisma.$doctorsPayload<ExtArgs>
     lab: Prisma.$LaboratoryPayload<ExtArgs>
     patient: Prisma.$PatientPayload<ExtArgs>
     work: Prisma.$WorkPayload<ExtArgs>
-    doctor: Prisma.$doctorsPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1727,10 +1727,10 @@ readonly fields: LaboratoryWorkFieldRefs;
 export interface Prisma__LaboratoryWorkClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   clinic<T extends Prisma.ClinicDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicDefaultArgs<ExtArgs>>): Prisma.Prisma__ClinicClient<runtime.Types.Result.GetResult<Prisma.$ClinicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lab<T extends Prisma.LaboratoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LaboratoryDefaultArgs<ExtArgs>>): Prisma.Prisma__LaboratoryClient<runtime.Types.Result.GetResult<Prisma.$LaboratoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   work<T extends Prisma.WorkDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkClient<runtime.Types.Result.GetResult<Prisma.$WorkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

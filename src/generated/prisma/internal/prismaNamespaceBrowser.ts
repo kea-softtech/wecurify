@@ -61,6 +61,8 @@ export const ModelName = {
   ClinicService: 'ClinicService',
   ClinicSlots: 'ClinicSlots',
   doctors: 'doctors',
+  Assistant: 'Assistant',
+  AccessModule: 'AccessModule',
   DoctorEducation: 'DoctorEducation',
   DoctorExperience: 'DoctorExperience',
   Treatment: 'Treatment',
@@ -72,7 +74,16 @@ export const ModelName = {
   Work: 'Work',
   Laboratory: 'Laboratory',
   LaboratoryWork: 'LaboratoryWork',
-  Appointment: 'Appointment'
+  Appointment: 'Appointment',
+  assistantModule: 'assistantModule',
+  consultation: 'consultation',
+  consultation_medicine: 'consultation_medicine',
+  consultation_symptom: 'consultation_symptom',
+  consultation_test: 'consultation_test',
+  consultation_treatment: 'consultation_treatment',
+  followup: 'followup',
+  general_info: 'general_info',
+  premedication: 'premedication'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -237,15 +248,37 @@ export const DoctorsScalarFieldEnum = {
 export type DoctorsScalarFieldEnum = (typeof DoctorsScalarFieldEnum)[keyof typeof DoctorsScalarFieldEnum]
 
 
+export const AssistantScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  username: 'username',
+  password: 'password',
+  email: 'email',
+  mobile: 'mobile',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssistantScalarFieldEnum = (typeof AssistantScalarFieldEnum)[keyof typeof AssistantScalarFieldEnum]
+
+
+export const AccessModuleScalarFieldEnum = {
+  id: 'id',
+  moduleName: 'moduleName'
+} as const
+
+export type AccessModuleScalarFieldEnum = (typeof AccessModuleScalarFieldEnum)[keyof typeof AccessModuleScalarFieldEnum]
+
+
 export const DoctorEducationScalarFieldEnum = {
   id: 'id',
   doctorId: 'doctorId',
-  degreeId: 'degreeId',
-  specializationId: 'specializationId',
   college: 'college',
   completionYear: 'completionYear',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  degreeId: 'degreeId',
+  specializationId: 'specializationId'
 } as const
 
 export type DoctorEducationScalarFieldEnum = (typeof DoctorEducationScalarFieldEnum)[keyof typeof DoctorEducationScalarFieldEnum]
@@ -397,6 +430,102 @@ export const AppointmentScalarFieldEnum = {
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
 
 
+export const AssistantModuleScalarFieldEnum = {
+  id: 'id',
+  assistantId: 'assistantId',
+  moduleId: 'moduleId'
+} as const
+
+export type AssistantModuleScalarFieldEnum = (typeof AssistantModuleScalarFieldEnum)[keyof typeof AssistantModuleScalarFieldEnum]
+
+
+export const ConsultationScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConsultationScalarFieldEnum = (typeof ConsultationScalarFieldEnum)[keyof typeof ConsultationScalarFieldEnum]
+
+
+export const Consultation_medicineScalarFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  medicineId: 'medicineId',
+  dosage: 'dosage',
+  frequency: 'frequency',
+  duration: 'duration',
+  instructions: 'instructions'
+} as const
+
+export type Consultation_medicineScalarFieldEnum = (typeof Consultation_medicineScalarFieldEnum)[keyof typeof Consultation_medicineScalarFieldEnum]
+
+
+export const Consultation_symptomScalarFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  symptomId: 'symptomId'
+} as const
+
+export type Consultation_symptomScalarFieldEnum = (typeof Consultation_symptomScalarFieldEnum)[keyof typeof Consultation_symptomScalarFieldEnum]
+
+
+export const Consultation_testScalarFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  testId: 'testId'
+} as const
+
+export type Consultation_testScalarFieldEnum = (typeof Consultation_testScalarFieldEnum)[keyof typeof Consultation_testScalarFieldEnum]
+
+
+export const Consultation_treatmentScalarFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  treatmentId: 'treatmentId'
+} as const
+
+export type Consultation_treatmentScalarFieldEnum = (typeof Consultation_treatmentScalarFieldEnum)[keyof typeof Consultation_treatmentScalarFieldEnum]
+
+
+export const FollowupScalarFieldEnum = {
+  id: 'id',
+  followUpDate: 'followUpDate',
+  slotId: 'slotId',
+  isCompleted: 'isCompleted',
+  appointmentId: 'appointmentId'
+} as const
+
+export type FollowupScalarFieldEnum = (typeof FollowupScalarFieldEnum)[keyof typeof FollowupScalarFieldEnum]
+
+
+export const General_infoScalarFieldEnum = {
+  id: 'id',
+  age: 'age',
+  temp: 'temp',
+  bp: 'bp',
+  pulse: 'pulse',
+  weight: 'weight',
+  height: 'height',
+  bmi: 'bmi',
+  problem: 'problem',
+  appointmentId: 'appointmentId'
+} as const
+
+export type General_infoScalarFieldEnum = (typeof General_infoScalarFieldEnum)[keyof typeof General_infoScalarFieldEnum]
+
+
+export const PremedicationScalarFieldEnum = {
+  id: 'id',
+  premedicarionNote: 'premedicarionNote',
+  investigationNote: 'investigationNote',
+  consultationId: 'consultationId'
+} as const
+
+export type PremedicationScalarFieldEnum = (typeof PremedicationScalarFieldEnum)[keyof typeof PremedicationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -534,12 +663,32 @@ export const doctorsOrderByRelevanceFieldEnum = {
 export type doctorsOrderByRelevanceFieldEnum = (typeof doctorsOrderByRelevanceFieldEnum)[keyof typeof doctorsOrderByRelevanceFieldEnum]
 
 
+export const AssistantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  username: 'username',
+  password: 'password',
+  email: 'email',
+  mobile: 'mobile'
+} as const
+
+export type AssistantOrderByRelevanceFieldEnum = (typeof AssistantOrderByRelevanceFieldEnum)[keyof typeof AssistantOrderByRelevanceFieldEnum]
+
+
+export const AccessModuleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  moduleName: 'moduleName'
+} as const
+
+export type AccessModuleOrderByRelevanceFieldEnum = (typeof AccessModuleOrderByRelevanceFieldEnum)[keyof typeof AccessModuleOrderByRelevanceFieldEnum]
+
+
 export const DoctorEducationOrderByRelevanceFieldEnum = {
   id: 'id',
   doctorId: 'doctorId',
+  college: 'college',
   degreeId: 'degreeId',
-  specializationId: 'specializationId',
-  college: 'college'
+  specializationId: 'specializationId'
 } as const
 
 export type DoctorEducationOrderByRelevanceFieldEnum = (typeof DoctorEducationOrderByRelevanceFieldEnum)[keyof typeof DoctorEducationOrderByRelevanceFieldEnum]
@@ -660,4 +809,90 @@ export const AppointmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type AppointmentOrderByRelevanceFieldEnum = (typeof AppointmentOrderByRelevanceFieldEnum)[keyof typeof AppointmentOrderByRelevanceFieldEnum]
+
+
+export const assistantModuleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  assistantId: 'assistantId',
+  moduleId: 'moduleId'
+} as const
+
+export type assistantModuleOrderByRelevanceFieldEnum = (typeof assistantModuleOrderByRelevanceFieldEnum)[keyof typeof assistantModuleOrderByRelevanceFieldEnum]
+
+
+export const consultationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId'
+} as const
+
+export type consultationOrderByRelevanceFieldEnum = (typeof consultationOrderByRelevanceFieldEnum)[keyof typeof consultationOrderByRelevanceFieldEnum]
+
+
+export const consultation_medicineOrderByRelevanceFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  medicineId: 'medicineId',
+  dosage: 'dosage',
+  frequency: 'frequency',
+  duration: 'duration',
+  instructions: 'instructions'
+} as const
+
+export type consultation_medicineOrderByRelevanceFieldEnum = (typeof consultation_medicineOrderByRelevanceFieldEnum)[keyof typeof consultation_medicineOrderByRelevanceFieldEnum]
+
+
+export const consultation_symptomOrderByRelevanceFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  symptomId: 'symptomId'
+} as const
+
+export type consultation_symptomOrderByRelevanceFieldEnum = (typeof consultation_symptomOrderByRelevanceFieldEnum)[keyof typeof consultation_symptomOrderByRelevanceFieldEnum]
+
+
+export const consultation_testOrderByRelevanceFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  testId: 'testId'
+} as const
+
+export type consultation_testOrderByRelevanceFieldEnum = (typeof consultation_testOrderByRelevanceFieldEnum)[keyof typeof consultation_testOrderByRelevanceFieldEnum]
+
+
+export const consultation_treatmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  consultationId: 'consultationId',
+  treatmentId: 'treatmentId'
+} as const
+
+export type consultation_treatmentOrderByRelevanceFieldEnum = (typeof consultation_treatmentOrderByRelevanceFieldEnum)[keyof typeof consultation_treatmentOrderByRelevanceFieldEnum]
+
+
+export const followupOrderByRelevanceFieldEnum = {
+  id: 'id',
+  slotId: 'slotId',
+  appointmentId: 'appointmentId'
+} as const
+
+export type followupOrderByRelevanceFieldEnum = (typeof followupOrderByRelevanceFieldEnum)[keyof typeof followupOrderByRelevanceFieldEnum]
+
+
+export const general_infoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  bp: 'bp',
+  problem: 'problem',
+  appointmentId: 'appointmentId'
+} as const
+
+export type general_infoOrderByRelevanceFieldEnum = (typeof general_infoOrderByRelevanceFieldEnum)[keyof typeof general_infoOrderByRelevanceFieldEnum]
+
+
+export const premedicationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  premedicarionNote: 'premedicarionNote',
+  investigationNote: 'investigationNote',
+  consultationId: 'consultationId'
+} as const
+
+export type premedicationOrderByRelevanceFieldEnum = (typeof premedicationOrderByRelevanceFieldEnum)[keyof typeof premedicationOrderByRelevanceFieldEnum]
 

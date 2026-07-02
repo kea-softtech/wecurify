@@ -214,10 +214,13 @@ export type AppointmentWhereInput = {
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
-  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   slot?: Prisma.XOR<Prisma.ClinicSlotsScalarRelationFilter, Prisma.ClinicSlotsWhereInput>
+  consultation?: Prisma.ConsultationListRelationFilter
+  followup?: Prisma.FollowupListRelationFilter
+  general_info?: Prisma.XOR<Prisma.General_infoNullableScalarRelationFilter, Prisma.general_infoWhereInput> | null
 }
 
 export type AppointmentOrderByWithRelationInput = {
@@ -230,10 +233,13 @@ export type AppointmentOrderByWithRelationInput = {
   appointmentDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  patient?: Prisma.PatientOrderByWithRelationInput
-  doctor?: Prisma.doctorsOrderByWithRelationInput
   clinic?: Prisma.ClinicOrderByWithRelationInput
+  doctor?: Prisma.doctorsOrderByWithRelationInput
+  patient?: Prisma.PatientOrderByWithRelationInput
   slot?: Prisma.ClinicSlotsOrderByWithRelationInput
+  consultation?: Prisma.consultationOrderByRelationAggregateInput
+  followup?: Prisma.followupOrderByRelationAggregateInput
+  general_info?: Prisma.general_infoOrderByWithRelationInput
   _relevance?: Prisma.AppointmentOrderByRelevanceInput
 }
 
@@ -250,10 +256,13 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
-  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
-  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   slot?: Prisma.XOR<Prisma.ClinicSlotsScalarRelationFilter, Prisma.ClinicSlotsWhereInput>
+  consultation?: Prisma.ConsultationListRelationFilter
+  followup?: Prisma.FollowupListRelationFilter
+  general_info?: Prisma.XOR<Prisma.General_infoNullableScalarRelationFilter, Prisma.general_infoWhereInput> | null
 }, "id">
 
 export type AppointmentOrderByWithAggregationInput = {
@@ -292,10 +301,13 @@ export type AppointmentCreateInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
   clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
   slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateInput = {
@@ -308,6 +320,9 @@ export type AppointmentUncheckedCreateInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUpdateInput = {
@@ -316,10 +331,13 @@ export type AppointmentUpdateInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
   slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateInput = {
@@ -332,6 +350,9 @@ export type AppointmentUncheckedUpdateInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateManyInput = {
@@ -416,6 +437,16 @@ export type AppointmentMinOrderByAggregateInput = {
   appointmentDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AppointmentScalarRelationFilter = {
+  is?: Prisma.AppointmentWhereInput
+  isNot?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentNullableScalarRelationFilter = {
+  is?: Prisma.AppointmentWhereInput | null
+  isNot?: Prisma.AppointmentWhereInput | null
 }
 
 export type AppointmentCreateNestedManyWithoutClinicInput = {
@@ -590,15 +621,62 @@ export type EnumAppointmentStatusFieldUpdateOperationsInput = {
   set?: $Enums.AppointmentStatus
 }
 
+export type AppointmentCreateNestedOneWithoutConsultationInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutConsultationInput, Prisma.AppointmentUncheckedCreateWithoutConsultationInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutConsultationInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutConsultationNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutConsultationInput, Prisma.AppointmentUncheckedCreateWithoutConsultationInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutConsultationInput
+  upsert?: Prisma.AppointmentUpsertWithoutConsultationInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutConsultationInput, Prisma.AppointmentUpdateWithoutConsultationInput>, Prisma.AppointmentUncheckedUpdateWithoutConsultationInput>
+}
+
+export type AppointmentCreateNestedOneWithoutFollowupInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowupInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneWithoutFollowupNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowupInput
+  upsert?: Prisma.AppointmentUpsertWithoutFollowupInput
+  disconnect?: Prisma.AppointmentWhereInput | boolean
+  delete?: Prisma.AppointmentWhereInput | boolean
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutFollowupInput, Prisma.AppointmentUpdateWithoutFollowupInput>, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
+}
+
+export type AppointmentCreateNestedOneWithoutGeneral_infoInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedCreateWithoutGeneral_infoInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutGeneral_infoInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutGeneral_infoNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedCreateWithoutGeneral_infoInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutGeneral_infoInput
+  upsert?: Prisma.AppointmentUpsertWithoutGeneral_infoInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutGeneral_infoInput, Prisma.AppointmentUpdateWithoutGeneral_infoInput>, Prisma.AppointmentUncheckedUpdateWithoutGeneral_infoInput>
+}
+
 export type AppointmentCreateWithoutClinicInput = {
   id?: string
   status?: $Enums.AppointmentStatus
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
   doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
   slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutClinicInput = {
@@ -610,6 +688,9 @@ export type AppointmentUncheckedCreateWithoutClinicInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutClinicInput = {
@@ -659,9 +740,12 @@ export type AppointmentCreateWithoutSlotInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
-  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
   clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutSlotInput = {
@@ -673,6 +757,9 @@ export type AppointmentUncheckedCreateWithoutSlotInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutSlotInput = {
@@ -707,9 +794,12 @@ export type AppointmentCreateWithoutDoctorInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
   clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
   slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutDoctorInput = {
@@ -721,6 +811,9 @@ export type AppointmentUncheckedCreateWithoutDoctorInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutDoctorInput = {
@@ -755,9 +848,12 @@ export type AppointmentCreateWithoutPatientInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
   clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
   slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutPatientInput = {
@@ -769,6 +865,9 @@ export type AppointmentUncheckedCreateWithoutPatientInput = {
   appointmentDate: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutPatientInput = {
@@ -797,6 +896,222 @@ export type AppointmentUpdateManyWithWhereWithoutPatientInput = {
   data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutPatientInput>
 }
 
+export type AppointmentCreateWithoutConsultationInput = {
+  id?: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
+  slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutConsultationInput = {
+  id?: string
+  doctorId: string
+  clinicId: string
+  slotId: string
+  patientId: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutConsultationInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutConsultationInput, Prisma.AppointmentUncheckedCreateWithoutConsultationInput>
+}
+
+export type AppointmentUpsertWithoutConsultationInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutConsultationInput, Prisma.AppointmentUncheckedUpdateWithoutConsultationInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutConsultationInput, Prisma.AppointmentUncheckedCreateWithoutConsultationInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutConsultationInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutConsultationInput, Prisma.AppointmentUncheckedUpdateWithoutConsultationInput>
+}
+
+export type AppointmentUpdateWithoutConsultationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+  slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutConsultationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  clinicId?: Prisma.StringFieldUpdateOperationsInput | string
+  slotId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutFollowupInput = {
+  id?: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
+  slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoCreateNestedOneWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutFollowupInput = {
+  id?: string
+  doctorId: string
+  clinicId: string
+  slotId: string
+  patientId: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  general_info?: Prisma.general_infoUncheckedCreateNestedOneWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutFollowupInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+}
+
+export type AppointmentUpsertWithoutFollowupInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowupInput, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutFollowupInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowupInput, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
+}
+
+export type AppointmentUpdateWithoutFollowupInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+  slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutFollowupInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  clinicId?: Prisma.StringFieldUpdateOperationsInput | string
+  slotId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutGeneral_infoInput = {
+  id?: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clinic: Prisma.ClinicCreateNestedOneWithoutAppointmentsInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAppointmentsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAppointmentsInput
+  slot: Prisma.ClinicSlotsCreateNestedOneWithoutAppointmentsInput
+  consultation?: Prisma.consultationCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutGeneral_infoInput = {
+  id?: string
+  doctorId: string
+  clinicId: string
+  slotId: string
+  patientId: string
+  status?: $Enums.AppointmentStatus
+  appointmentDate: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consultation?: Prisma.consultationUncheckedCreateNestedManyWithoutAppointmentInput
+  followup?: Prisma.followupUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutGeneral_infoInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedCreateWithoutGeneral_infoInput>
+}
+
+export type AppointmentUpsertWithoutGeneral_infoInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedUpdateWithoutGeneral_infoInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedCreateWithoutGeneral_infoInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutGeneral_infoInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutGeneral_infoInput, Prisma.AppointmentUncheckedUpdateWithoutGeneral_infoInput>
+}
+
+export type AppointmentUpdateWithoutGeneral_infoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+  slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutGeneral_infoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  clinicId?: Prisma.StringFieldUpdateOperationsInput | string
+  slotId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
 export type AppointmentCreateManyClinicInput = {
   id?: string
   doctorId: string
@@ -814,9 +1129,12 @@ export type AppointmentUpdateWithoutClinicInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
   doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
   slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutClinicInput = {
@@ -828,6 +1146,9 @@ export type AppointmentUncheckedUpdateWithoutClinicInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutClinicInput = {
@@ -858,9 +1179,12 @@ export type AppointmentUpdateWithoutSlotInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutSlotInput = {
@@ -872,6 +1196,9 @@ export type AppointmentUncheckedUpdateWithoutSlotInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutSlotInput = {
@@ -902,9 +1229,12 @@ export type AppointmentUpdateWithoutDoctorInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAppointmentsNestedInput
   slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDoctorInput = {
@@ -916,6 +1246,9 @@ export type AppointmentUncheckedUpdateWithoutDoctorInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutDoctorInput = {
@@ -946,9 +1279,12 @@ export type AppointmentUpdateWithoutPatientInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutAppointmentsNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAppointmentsNestedInput
   slot?: Prisma.ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput
+  consultation?: Prisma.consultationUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutPatientInput = {
@@ -960,6 +1296,9 @@ export type AppointmentUncheckedUpdateWithoutPatientInput = {
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.consultationUncheckedUpdateManyWithoutAppointmentNestedInput
+  followup?: Prisma.followupUncheckedUpdateManyWithoutAppointmentNestedInput
+  general_info?: Prisma.general_infoUncheckedUpdateOneWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
@@ -974,6 +1313,44 @@ export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
 }
 
 
+/**
+ * Count Type AppointmentCountOutputType
+ */
+
+export type AppointmentCountOutputType = {
+  consultation: number
+  followup: number
+}
+
+export type AppointmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  consultation?: boolean | AppointmentCountOutputTypeCountConsultationArgs
+  followup?: boolean | AppointmentCountOutputTypeCountFollowupArgs
+}
+
+/**
+ * AppointmentCountOutputType without action
+ */
+export type AppointmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AppointmentCountOutputType
+   */
+  select?: Prisma.AppointmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AppointmentCountOutputType without action
+ */
+export type AppointmentCountOutputTypeCountConsultationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.consultationWhereInput
+}
+
+/**
+ * AppointmentCountOutputType without action
+ */
+export type AppointmentCountOutputTypeCountFollowupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.followupWhereInput
+}
+
 
 export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -985,10 +1362,14 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   appointmentDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   slot?: boolean | Prisma.ClinicSlotsDefaultArgs<ExtArgs>
+  consultation?: boolean | Prisma.Appointment$consultationArgs<ExtArgs>
+  followup?: boolean | Prisma.Appointment$followupArgs<ExtArgs>
+  general_info?: boolean | Prisma.Appointment$general_infoArgs<ExtArgs>
+  _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
 
@@ -1007,19 +1388,26 @@ export type AppointmentSelectScalar = {
 
 export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "doctorId" | "clinicId" | "slotId" | "patientId" | "status" | "appointmentDate" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
-  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   slot?: boolean | Prisma.ClinicSlotsDefaultArgs<ExtArgs>
+  consultation?: boolean | Prisma.Appointment$consultationArgs<ExtArgs>
+  followup?: boolean | Prisma.Appointment$followupArgs<ExtArgs>
+  general_info?: boolean | Prisma.Appointment$general_infoArgs<ExtArgs>
+  _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Appointment"
   objects: {
-    patient: Prisma.$PatientPayload<ExtArgs>
-    doctor: Prisma.$doctorsPayload<ExtArgs>
     clinic: Prisma.$ClinicPayload<ExtArgs>
+    doctor: Prisma.$doctorsPayload<ExtArgs>
+    patient: Prisma.$PatientPayload<ExtArgs>
     slot: Prisma.$ClinicSlotsPayload<ExtArgs>
+    consultation: Prisma.$consultationPayload<ExtArgs>[]
+    followup: Prisma.$followupPayload<ExtArgs>[]
+    general_info: Prisma.$general_infoPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1371,10 +1759,13 @@ readonly fields: AppointmentFieldRefs;
  */
 export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   clinic<T extends Prisma.ClinicDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicDefaultArgs<ExtArgs>>): Prisma.Prisma__ClinicClient<runtime.Types.Result.GetResult<Prisma.$ClinicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   slot<T extends Prisma.ClinicSlotsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicSlotsDefaultArgs<ExtArgs>>): Prisma.Prisma__ClinicSlotsClient<runtime.Types.Result.GetResult<Prisma.$ClinicSlotsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  consultation<T extends Prisma.Appointment$consultationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$consultationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$consultationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  followup<T extends Prisma.Appointment$followupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$followupArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$followupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  general_info<T extends Prisma.Appointment$general_infoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$general_infoArgs<ExtArgs>>): Prisma.Prisma__general_infoClient<runtime.Types.Result.GetResult<Prisma.$general_infoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1753,6 +2144,73 @@ export type AppointmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Appointments to delete.
    */
   limit?: number
+}
+
+/**
+ * Appointment.consultation
+ */
+export type Appointment$consultationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the consultation
+   */
+  select?: Prisma.consultationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the consultation
+   */
+  omit?: Prisma.consultationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.consultationInclude<ExtArgs> | null
+  where?: Prisma.consultationWhereInput
+  orderBy?: Prisma.consultationOrderByWithRelationInput | Prisma.consultationOrderByWithRelationInput[]
+  cursor?: Prisma.consultationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsultationScalarFieldEnum | Prisma.ConsultationScalarFieldEnum[]
+}
+
+/**
+ * Appointment.followup
+ */
+export type Appointment$followupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the followup
+   */
+  select?: Prisma.followupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the followup
+   */
+  omit?: Prisma.followupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.followupInclude<ExtArgs> | null
+  where?: Prisma.followupWhereInput
+  orderBy?: Prisma.followupOrderByWithRelationInput | Prisma.followupOrderByWithRelationInput[]
+  cursor?: Prisma.followupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FollowupScalarFieldEnum | Prisma.FollowupScalarFieldEnum[]
+}
+
+/**
+ * Appointment.general_info
+ */
+export type Appointment$general_infoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the general_info
+   */
+  select?: Prisma.general_infoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the general_info
+   */
+  omit?: Prisma.general_infoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.general_infoInclude<ExtArgs> | null
+  where?: Prisma.general_infoWhereInput
 }
 
 /**

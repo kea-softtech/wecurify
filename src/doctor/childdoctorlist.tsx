@@ -127,21 +127,12 @@ export default function DoctorPractitionarList({ doctorId }: DoctorListProps) {
         flexWrap="wrap"
         gap={4}
       >
-        <Box>
+        {/* <Box>
           <Heading size="lg">Practitioners</Heading>
-
           <Text color="gray.500">Manage all registered doctors</Text>
-        </Box>
+        </Box> */}
 
-        <Badge
-          colorScheme="blue"
-          px={4}
-          py={2}
-          borderRadius="full"
-          fontSize="sm"
-        >
-          {doctorList.length} Doctors
-        </Badge>
+        
       </Flex>
 
       <Grid

@@ -34,6 +34,7 @@ export const registerDoctor = async (data: {
 
   return result;
 };
+
 export const loginDoctor = async (data: { mobile: string; mpin: string }) => {
   const res = await fetch("/api/auth/signin", {
     method: "POST",
@@ -46,13 +47,13 @@ export const loginDoctor = async (data: { mobile: string; mpin: string }) => {
   if (!res.ok) {
     throw new Error(result.error || "Login failed");
   }
-
   return result;
 };
 
 export const getDoctor = async (id: string) => {
   return apiRequest("doctors", "GET", { id });
 };
+
 export const getChildDoctor = async (parentDoctorId: string) => {
   return apiRequest(`doctors?parentDoctorId=${parentDoctorId}`, "GET");
 };

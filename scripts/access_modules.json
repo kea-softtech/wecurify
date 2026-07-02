@@ -1,0 +1,36 @@
+[{
+  "_id": {
+    "$oid": "66026ba10fe9a0a5300f586a"
+  },
+  "moduleName": "Reports"
+},{
+  "_id": {
+    "$oid": "66026ba10fe9a0a5300f5867"
+  },
+  "moduleName": "Appointments"
+},{
+  "_id": {
+    "$oid": "66026ba10fe9a0a5300f5868"
+  },
+  "moduleName": "Appointment-History"
+},{
+  "_id": {
+    "$oid": "665ee634ec481b7c1641207b"
+  },
+  "moduleName": "LabWork"
+},{
+  "_id": {
+    "$oid": "6780fbd441a01c7faf730312"
+  },
+  "moduleName": "Packages"
+},{
+  "_id": {
+    "$oid": "67875e5a116e536acec65a72"
+  },
+  "moduleName": "Profile-Management"
+},{
+  "_id": {
+    "$oid": "67c7056e66f8311a7d013e64"
+  },
+  "moduleName": "Inventory"
+}]

@@ -332,6 +332,7 @@ export type LabTestWhereInput = {
   status?: Prisma.IntNullableFilter<"LabTest"> | number | null
   created?: Prisma.DateTimeNullableFilter<"LabTest"> | Date | string | null
   modified?: Prisma.DateTimeNullableFilter<"LabTest"> | Date | string | null
+  consultation_test?: Prisma.Consultation_testListRelationFilter
 }
 
 export type LabTestOrderByWithRelationInput = {
@@ -352,6 +353,7 @@ export type LabTestOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created?: Prisma.SortOrderInput | Prisma.SortOrder
   modified?: Prisma.SortOrderInput | Prisma.SortOrder
+  consultation_test?: Prisma.consultation_testOrderByRelationAggregateInput
   _relevance?: Prisma.LabTestOrderByRelevanceInput
 }
 
@@ -376,6 +378,7 @@ export type LabTestWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.IntNullableFilter<"LabTest"> | number | null
   created?: Prisma.DateTimeNullableFilter<"LabTest"> | Date | string | null
   modified?: Prisma.DateTimeNullableFilter<"LabTest"> | Date | string | null
+  consultation_test?: Prisma.Consultation_testListRelationFilter
 }, "id">
 
 export type LabTestOrderByWithAggregationInput = {
@@ -444,6 +447,7 @@ export type LabTestCreateInput = {
   status?: number | null
   created?: Date | string | null
   modified?: Date | string | null
+  consultation_test?: Prisma.consultation_testCreateNestedManyWithoutLab_testsInput
 }
 
 export type LabTestUncheckedCreateInput = {
@@ -464,6 +468,7 @@ export type LabTestUncheckedCreateInput = {
   status?: number | null
   created?: Date | string | null
   modified?: Date | string | null
+  consultation_test?: Prisma.consultation_testUncheckedCreateNestedManyWithoutLab_testsInput
 }
 
 export type LabTestUpdateInput = {
@@ -484,6 +489,7 @@ export type LabTestUpdateInput = {
   status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consultation_test?: Prisma.consultation_testUpdateManyWithoutLab_testsNestedInput
 }
 
 export type LabTestUncheckedUpdateInput = {
@@ -504,6 +510,7 @@ export type LabTestUncheckedUpdateInput = {
   status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consultation_test?: Prisma.consultation_testUncheckedUpdateManyWithoutLab_testsNestedInput
 }
 
 export type LabTestCreateManyInput = {
@@ -650,6 +657,11 @@ export type LabTestSumOrderByAggregateInput = {
   status?: Prisma.SortOrder
 }
 
+export type LabTestScalarRelationFilter = {
+  is?: Prisma.LabTestWhereInput
+  isNot?: Prisma.LabTestWhereInput
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -674,6 +686,145 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type LabTestCreateNestedOneWithoutConsultation_testInput = {
+  create?: Prisma.XOR<Prisma.LabTestCreateWithoutConsultation_testInput, Prisma.LabTestUncheckedCreateWithoutConsultation_testInput>
+  connectOrCreate?: Prisma.LabTestCreateOrConnectWithoutConsultation_testInput
+  connect?: Prisma.LabTestWhereUniqueInput
+}
+
+export type LabTestUpdateOneRequiredWithoutConsultation_testNestedInput = {
+  create?: Prisma.XOR<Prisma.LabTestCreateWithoutConsultation_testInput, Prisma.LabTestUncheckedCreateWithoutConsultation_testInput>
+  connectOrCreate?: Prisma.LabTestCreateOrConnectWithoutConsultation_testInput
+  upsert?: Prisma.LabTestUpsertWithoutConsultation_testInput
+  connect?: Prisma.LabTestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LabTestUpdateToOneWithWhereWithoutConsultation_testInput, Prisma.LabTestUpdateWithoutConsultation_testInput>, Prisma.LabTestUncheckedUpdateWithoutConsultation_testInput>
+}
+
+export type LabTestCreateWithoutConsultation_testInput = {
+  id?: string
+  lab_test_id?: number | null
+  lab_id?: number | null
+  category?: string | null
+  test_name: string
+  test_code?: string | null
+  test_method?: string | null
+  specimen_type?: string | null
+  test_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actual_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increased_by_10?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  age?: string | null
+  test_img?: string | null
+  about_test?: string | null
+  status?: number | null
+  created?: Date | string | null
+  modified?: Date | string | null
+}
+
+export type LabTestUncheckedCreateWithoutConsultation_testInput = {
+  id?: string
+  lab_test_id?: number | null
+  lab_id?: number | null
+  category?: string | null
+  test_name: string
+  test_code?: string | null
+  test_method?: string | null
+  specimen_type?: string | null
+  test_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actual_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increased_by_10?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  age?: string | null
+  test_img?: string | null
+  about_test?: string | null
+  status?: number | null
+  created?: Date | string | null
+  modified?: Date | string | null
+}
+
+export type LabTestCreateOrConnectWithoutConsultation_testInput = {
+  where: Prisma.LabTestWhereUniqueInput
+  create: Prisma.XOR<Prisma.LabTestCreateWithoutConsultation_testInput, Prisma.LabTestUncheckedCreateWithoutConsultation_testInput>
+}
+
+export type LabTestUpsertWithoutConsultation_testInput = {
+  update: Prisma.XOR<Prisma.LabTestUpdateWithoutConsultation_testInput, Prisma.LabTestUncheckedUpdateWithoutConsultation_testInput>
+  create: Prisma.XOR<Prisma.LabTestCreateWithoutConsultation_testInput, Prisma.LabTestUncheckedCreateWithoutConsultation_testInput>
+  where?: Prisma.LabTestWhereInput
+}
+
+export type LabTestUpdateToOneWithWhereWithoutConsultation_testInput = {
+  where?: Prisma.LabTestWhereInput
+  data: Prisma.XOR<Prisma.LabTestUpdateWithoutConsultation_testInput, Prisma.LabTestUncheckedUpdateWithoutConsultation_testInput>
+}
+
+export type LabTestUpdateWithoutConsultation_testInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lab_test_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lab_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_name?: Prisma.StringFieldUpdateOperationsInput | string
+  test_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specimen_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actual_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increased_by_10?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_img?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_test?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LabTestUncheckedUpdateWithoutConsultation_testInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lab_test_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lab_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_name?: Prisma.StringFieldUpdateOperationsInput | string
+  test_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specimen_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actual_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increased_by_10?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  test_img?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_test?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type LabTestCountOutputType
+ */
+
+export type LabTestCountOutputType = {
+  consultation_test: number
+}
+
+export type LabTestCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  consultation_test?: boolean | LabTestCountOutputTypeCountConsultation_testArgs
+}
+
+/**
+ * LabTestCountOutputType without action
+ */
+export type LabTestCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LabTestCountOutputType
+   */
+  select?: Prisma.LabTestCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * LabTestCountOutputType without action
+ */
+export type LabTestCountOutputTypeCountConsultation_testArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.consultation_testWhereInput
+}
 
 
 export type LabTestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -694,6 +845,8 @@ export type LabTestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   status?: boolean
   created?: boolean
   modified?: boolean
+  consultation_test?: boolean | Prisma.LabTest$consultation_testArgs<ExtArgs>
+  _count?: boolean | Prisma.LabTestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["labTest"]>
 
 
@@ -719,10 +872,16 @@ export type LabTestSelectScalar = {
 }
 
 export type LabTestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lab_test_id" | "lab_id" | "category" | "test_name" | "test_code" | "test_method" | "specimen_type" | "test_price" | "actual_amount" | "increased_by_10" | "age" | "test_img" | "about_test" | "status" | "created" | "modified", ExtArgs["result"]["labTest"]>
+export type LabTestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  consultation_test?: boolean | Prisma.LabTest$consultation_testArgs<ExtArgs>
+  _count?: boolean | Prisma.LabTestCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $LabTestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "LabTest"
-  objects: {}
+  objects: {
+    consultation_test: Prisma.$consultation_testPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     lab_test_id: number | null
@@ -1081,6 +1240,7 @@ readonly fields: LabTestFieldRefs;
  */
 export interface Prisma__LabTestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  consultation_test<T extends Prisma.LabTest$consultation_testArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LabTest$consultation_testArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$consultation_testPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1144,6 +1304,10 @@ export type LabTestFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * Filter, which LabTest to fetch.
    */
   where: Prisma.LabTestWhereUniqueInput
@@ -1162,6 +1326,10 @@ export type LabTestFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * Filter, which LabTest to fetch.
    */
   where: Prisma.LabTestWhereUniqueInput
@@ -1179,6 +1347,10 @@ export type LabTestFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the LabTest
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
   /**
    * Filter, which LabTest to fetch.
    */
@@ -1228,6 +1400,10 @@ export type LabTestFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * Filter, which LabTest to fetch.
    */
   where?: Prisma.LabTestWhereInput
@@ -1276,6 +1452,10 @@ export type LabTestFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * Filter, which LabTests to fetch.
    */
   where?: Prisma.LabTestWhereInput
@@ -1319,6 +1499,10 @@ export type LabTestCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * The data needed to create a LabTest.
    */
   data: Prisma.XOR<Prisma.LabTestCreateInput, Prisma.LabTestUncheckedCreateInput>
@@ -1347,6 +1531,10 @@ export type LabTestUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the LabTest
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
   /**
    * The data needed to update a LabTest.
    */
@@ -1388,6 +1576,10 @@ export type LabTestUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * The filter to search for the LabTest to update in case it exists.
    */
   where: Prisma.LabTestWhereUniqueInput
@@ -1414,6 +1606,10 @@ export type LabTestDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
+  /**
    * Filter which LabTest to delete.
    */
   where: Prisma.LabTestWhereUniqueInput
@@ -1434,6 +1630,30 @@ export type LabTestDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * LabTest.consultation_test
+ */
+export type LabTest$consultation_testArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the consultation_test
+   */
+  select?: Prisma.consultation_testSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the consultation_test
+   */
+  omit?: Prisma.consultation_testOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.consultation_testInclude<ExtArgs> | null
+  where?: Prisma.consultation_testWhereInput
+  orderBy?: Prisma.consultation_testOrderByWithRelationInput | Prisma.consultation_testOrderByWithRelationInput[]
+  cursor?: Prisma.consultation_testWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Consultation_testScalarFieldEnum | Prisma.Consultation_testScalarFieldEnum[]
+}
+
+/**
  * LabTest without action
  */
 export type LabTestDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1445,4 +1665,8 @@ export type LabTestDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the LabTest
    */
   omit?: Prisma.LabTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LabTestInclude<ExtArgs> | null
 }

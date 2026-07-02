@@ -1,20 +1,20 @@
 "use client";
 
-import { VStack, Box, Link, HStack, Text, Divider } from "@chakra-ui/react";
+import { Box, Divider, HStack, Link, Text, VStack } from "@chakra-ui/react";
 import NextLink from "next/link";
+import { BiClinic } from "react-icons/bi";
 import {
-  FiHome,
+  FiArchive,
   FiCalendar,
   FiClock,
+  FiCpu,
   FiDroplet,
+  FiFileText,
+  FiHome,
   FiList,
   FiUserPlus,
-  FiCpu,
-  FiFileText,
-  FiArchive,
   FiUsers,
 } from "react-icons/fi";
-import { BiClinic } from "react-icons/bi";
 interface SidebarProps {
   doctorId?: string;
 }
@@ -32,11 +32,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       path: `/doctor/${doctorId}/appointments/history`,
       icon: FiClock,
     },
-    {
-      label: "Tourist Appointments",
-      path: `/doctor/${doctorId}/touristapt`,
-      icon: FiCalendar,
-    },
+
     {
       label: "Lab Work",
       path: `/doctor/${doctorId}/lab-work`,
@@ -45,7 +41,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
     { label: "Calendar", path: "/calendar", icon: FiList },
     {
       label: "Add Doctors",
-      path: `/doctor/${doctorId}/childdoctor`,
+      path: `/doctor/${doctorId}/doctorpractitionars`,
       icon: FiUserPlus,
     },
     { label: "Clinic", path: `/doctor/${doctorId}/clinic`, icon: BiClinic },
@@ -54,7 +50,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       path: `/doctor/${doctorId}/patients`,
       icon: FiUsers,
     },
-    { label: "Assistant", path: "/assistant", icon: FiCpu },
+    { label: "Assistant", path: `/doctor/${doctorId}/assistant`, icon: FiCpu },
     { label: "Reports", path: "/reports", icon: FiFileText },
     { label: "Inventory", path: "/inventory", icon: FiArchive },
   ];

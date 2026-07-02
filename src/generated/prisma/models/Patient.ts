@@ -304,8 +304,8 @@ export type PatientWhereInput = {
   height?: Prisma.FloatNullableFilter<"Patient"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
-  labwork?: Prisma.LaboratoryWorkListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
+  labwork?: Prisma.LaboratoryWorkListRelationFilter
 }
 
 export type PatientOrderByWithRelationInput = {
@@ -324,8 +324,8 @@ export type PatientOrderByWithRelationInput = {
   height?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  labwork?: Prisma.LaboratoryWorkOrderByRelationAggregateInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  labwork?: Prisma.LaboratoryWorkOrderByRelationAggregateInput
   _relevance?: Prisma.PatientOrderByRelevanceInput
 }
 
@@ -348,8 +348,8 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   height?: Prisma.FloatNullableFilter<"Patient"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
-  labwork?: Prisma.LaboratoryWorkListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
+  labwork?: Prisma.LaboratoryWorkListRelationFilter
 }, "id" | "mobile">
 
 export type PatientOrderByWithAggregationInput = {
@@ -412,8 +412,8 @@ export type PatientCreateInput = {
   height?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateInput = {
@@ -432,8 +432,8 @@ export type PatientUncheckedCreateInput = {
   height?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUpdateInput = {
@@ -452,8 +452,8 @@ export type PatientUpdateInput = {
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateInput = {
@@ -472,8 +472,8 @@ export type PatientUncheckedUpdateInput = {
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateManyInput = {
@@ -833,13 +833,13 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
  */
 
 export type PatientCountOutputType = {
-  labwork: number
   appointments: number
+  labwork: number
 }
 
 export type PatientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  labwork?: boolean | PatientCountOutputTypeCountLabworkArgs
   appointments?: boolean | PatientCountOutputTypeCountAppointmentsArgs
+  labwork?: boolean | PatientCountOutputTypeCountLabworkArgs
 }
 
 /**
@@ -855,15 +855,15 @@ export type PatientCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * PatientCountOutputType without action
  */
-export type PatientCountOutputTypeCountLabworkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.LaboratoryWorkWhereInput
+export type PatientCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AppointmentWhereInput
 }
 
 /**
  * PatientCountOutputType without action
  */
-export type PatientCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AppointmentWhereInput
+export type PatientCountOutputTypeCountLabworkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LaboratoryWorkWhereInput
 }
 
 
@@ -883,8 +883,8 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   height?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  labwork?: boolean | Prisma.Patient$labworkArgs<ExtArgs>
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
+  labwork?: boolean | Prisma.Patient$labworkArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["patient"]>
 
@@ -910,16 +910,16 @@ export type PatientSelectScalar = {
 
 export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "mobile" | "mpin" | "address" | "birthdate" | "age" | "bloodGroup" | "email" | "emergencyContact" | "gender" | "weight" | "height" | "createdAt" | "updatedAt", ExtArgs["result"]["patient"]>
 export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  labwork?: boolean | Prisma.Patient$labworkArgs<ExtArgs>
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
+  labwork?: boolean | Prisma.Patient$labworkArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Patient"
   objects: {
-    labwork: Prisma.$LaboratoryWorkPayload<ExtArgs>[]
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    labwork: Prisma.$LaboratoryWorkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1277,8 +1277,8 @@ readonly fields: PatientFieldRefs;
  */
 export interface Prisma__PatientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  labwork<T extends Prisma.Patient$labworkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$labworkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointments<T extends Prisma.Patient$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  labwork<T extends Prisma.Patient$labworkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$labworkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1666,30 +1666,6 @@ export type PatientDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Patient.labwork
- */
-export type Patient$labworkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the LaboratoryWork
-   */
-  select?: Prisma.LaboratoryWorkSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the LaboratoryWork
-   */
-  omit?: Prisma.LaboratoryWorkOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LaboratoryWorkInclude<ExtArgs> | null
-  where?: Prisma.LaboratoryWorkWhereInput
-  orderBy?: Prisma.LaboratoryWorkOrderByWithRelationInput | Prisma.LaboratoryWorkOrderByWithRelationInput[]
-  cursor?: Prisma.LaboratoryWorkWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.LaboratoryWorkScalarFieldEnum | Prisma.LaboratoryWorkScalarFieldEnum[]
-}
-
-/**
  * Patient.appointments
  */
 export type Patient$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1711,6 +1687,30 @@ export type Patient$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Patient.labwork
+ */
+export type Patient$labworkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LaboratoryWork
+   */
+  select?: Prisma.LaboratoryWorkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LaboratoryWork
+   */
+  omit?: Prisma.LaboratoryWorkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LaboratoryWorkInclude<ExtArgs> | null
+  where?: Prisma.LaboratoryWorkWhereInput
+  orderBy?: Prisma.LaboratoryWorkOrderByWithRelationInput | Prisma.LaboratoryWorkOrderByWithRelationInput[]
+  cursor?: Prisma.LaboratoryWorkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LaboratoryWorkScalarFieldEnum | Prisma.LaboratoryWorkScalarFieldEnum[]
 }
 
 /**
