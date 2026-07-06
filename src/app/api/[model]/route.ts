@@ -42,6 +42,16 @@ const allowedModels = [
   "AccessModule",
   "Assistant",
   "assistantModule",
+  "LabTest",
+  "Symptom",
+  "Consultation",
+  "Premedication",
+  "GeneralInfo",
+  "FollowUp",
+  "ConsultationSymptom",
+  "ConsultationTreatment",
+  "ConsultationMedicine",
+  "ConsultationTest",
 ];
 
 function validateModel(model: string) {
@@ -130,7 +140,7 @@ export async function GET(
     //   if (v) where[field] = v;
     // });
     const where: any = {};
-    console.log("--------", where);
+
     const queryFields = [
       "id",
       "clinicId",
@@ -139,6 +149,8 @@ export async function GET(
       "doctorId",
       "status",
       "parentDoctorId",
+      "appointmentId",
+      "consultationId",
     ];
 
     queryFields.forEach((field) => {
@@ -204,10 +216,51 @@ export async function GET(
         patient: true,
       },
       Appointment: {
-        clinic: true,
+        clinic: {
+          include: {
+            document: true,
+          },
+        },
         doctor: true,
         slot: true,
         patient: true,
+        followup: {
+          include: {
+            slots: true,
+          },
+        },
+        consultations: {
+          include: {
+            symptoms: {
+              include: {
+                symptom: true,
+              },
+            },
+
+            medicines: {
+              include: {
+                medicine: true,
+              },
+            },
+
+            treatments: {
+              include: {
+                treatment: true,
+                assignedDoctor: true,
+              },
+            },
+
+            tests: {
+              include: {
+                test: true,
+              },
+            },
+
+            preMedication: true,
+
+            document: true,
+          },
+        },
       },
       DoctorEducation: {
         degree: true,
@@ -219,6 +272,19 @@ export async function GET(
             accessModules: true,
           },
         },
+      },
+      ConsultationTreatment: {
+        treatment: true,
+        assignedDoctor: true,
+      },
+      ConsultationMedicine: {
+        medicine: true,
+      },
+      ConsultationSymptom: {
+        symptom: true,
+      },
+      ConsultationTest: {
+        test: true,
       },
     };
 
@@ -376,35 +442,39 @@ export async function DELETE(
     }
 
     const entityMap: Record<string, any> = {
-      // Hospital: {
-      //   field: "hospitalId",
-      //   folder: "HOSPITAL",
-      // },
+      Consultation: {
+        field: "consultationId",
+        folder: "CONSULTATION",
+      },
+      Clinic: {
+        field: "clinicId",
+        folder: "CLINIC",
+      },
     };
 
-    // if (entityMap[validModel]) {
-    //   const { field, folder } = entityMap[validModel];
+    if (entityMap[validModel]) {
+      const { field, folder } = entityMap[validModel];
 
-    //   const docs = await prisma.document.findMany({
-    //     where: { [field]: where.id },
-    //   });
+      const docs = await prisma.document.findMany({
+        where: { [field]: where.id },
+      });
 
-    //   for (const doc of docs) {
-    //     try {
-    //       await imagekit.deleteFile(doc.fileId);
-    //       await imagekit.purgeCache(doc.fileUrl);
-    //       //  console.log("Deleted file:", doc.fileId);
-    //     } catch (err) {
-    //       console.error("Failed to delete ImageKit file:", doc.fileId);
-    //     }
-    //   }
+      for (const doc of docs) {
+        try {
+          await imagekit.deleteFile(doc.fileId);
+          await imagekit.purgeCache(doc.fileUrl);
+          //  console.log("Deleted file:", doc.fileId);
+        } catch (err) {
+          console.error("Failed to delete ImageKit file:", doc.fileId);
+        }
+      }
 
-    //   try {
-    //     //  await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
-    //   } catch (err) {
-    //     console.error("Failed to delete folder");
-    //   }
-    // }
+      try {
+        await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
+      } catch (err) {
+        console.error("Failed to delete folder");
+      }
+    }
 
     const deleted = await crud.remove(validModel as any, where);
 

@@ -15,7 +15,7 @@ async function apiRequest(model: string, method: string, body?: any) {
     body: method !== "GET" && body ? JSON.stringify(body) : undefined,
     credentials: "include",
   });
-  console.log("API response status:", res);
+  // console.log("API response status:", res);
   if (!res.ok) {
     const text = await res.text();
     console.error("API request failed:", text);

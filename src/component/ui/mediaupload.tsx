@@ -6,19 +6,19 @@ import {
   Button,
   FormControl,
   FormLabel,
+  Heading,
+  HStack,
   Input,
   Select,
-  Heading,
   Stack,
   useToast,
-  HStack,
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Docs } from "../constants/wecurify";
 
 interface DocumentUploadProps {
-  entityType: "CLINIC" | "CONSULTATION";
+  entityType: "CLINIC" | "CONSULTATION" | "DOCTOR";
   entityId: string;
   docTypes?: { label: string; value: string }[];
   initialDocs?: Docs[];
@@ -38,18 +38,19 @@ export default function DocumentUpload({
 }: DocumentUploadProps) {
   const toast = useToast();
   const router = useRouter();
-  // console.log("entityId   :", entityId);
-  // console.log({
-  //   entityId,
-  //   entityType,
-  // });
+  console.log("entityId   :", entityId);
+  console.log({
+    entityId,
+    entityType,
+  });
 
   const [selectedFile, setSelectedFile] = useState<File[]>([]);
   const [docType, setDocType] = useState(docTypes[0]?.value || "");
   const [uploadedDocs, setUploadedDocs] = useState<Docs[]>(initialDocs);
   const [uploading, setUploading] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string[]>([]);
-
+  const [previewUrl, setPreviewUrl] = useState<
+    { url: string; type: string; name: string }[]
+  >([]);
   const handleDelete = async (fileId: string, fileUrl: string) => {
     try {
       await deleteDocument(fileId, entityType, fileUrl);
@@ -97,14 +98,19 @@ export default function DocumentUpload({
           <FormLabel>Select File</FormLabel>
           <Input
             type="file"
-            accept="image/*"
+            accept="*/*"
             multiple
             onChange={async (e) => {
               const files = Array.from(e.target.files || []);
               if (!files.length) return;
 
               setSelectedFile(files);
-              const preview = files.map((file) => URL.createObjectURL(file));
+              const preview = files.map((file) => ({
+                url: URL.createObjectURL(file),
+                type: file.type,
+                name: file.name,
+              }));
+
               setPreviewUrl(preview);
               try {
                 setUploading(true);
@@ -164,9 +170,21 @@ export default function DocumentUpload({
 
       {previewUrl.length > 0 && (
         <Stack direction="row" mt={3} wrap="wrap">
-          {previewUrl.map((url, i) => (
-            <Box key={i} as="img" src={url} maxH="100px" borderRadius="md" />
-          ))}
+          {previewUrl.map((file, i) =>
+            file.type.startsWith("image/") ? (
+              <Box
+                key={i}
+                as="img"
+                src={file.url}
+                maxH="100px"
+                borderRadius="md"
+              />
+            ) : (
+              <Box key={i} p={4} borderWidth="1px" borderRadius="md">
+                📄 {file.name}
+              </Box>
+            ),
+          )}
         </Stack>
       )}
 

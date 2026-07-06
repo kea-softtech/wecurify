@@ -3,14 +3,16 @@ import { NextRequest, NextResponse } from "next/server";
 import ImageKit from "imagekit";
 import { prisma } from "@/src/lib/dbconnection";
 
-const allowedEntities = ["CLINIC"] as const;
-const imagekit = new ImageKit({
-  publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
-  urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
-});
+const allowedEntities = ["CLINIC", "CONSULTATION", "DOCTOR"] as const;
+
 export async function POST(req: NextRequest) {
   try {
+    const imagekit = new ImageKit({
+      publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
+      privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
+      urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
+    });
+
     const formData = await req.formData();
 
     const file = formData.get("file") as File;
@@ -18,7 +20,6 @@ export async function POST(req: NextRequest) {
     const entityId = formData.get("entityId") as string;
     const docType = formData.get("docType") as string;
     const folder = formData.get("folder") as string;
-
     if (!file || !entityType || !entityId || !docType || !folder) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -32,12 +33,6 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
-
-    const imagekit = new ImageKit({
-      publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
-      privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
-      urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
-    });
 
     const arrayBuffer = await file.arrayBuffer();
     const base64 = Buffer.from(arrayBuffer).toString("base64");
@@ -58,24 +53,14 @@ export async function POST(req: NextRequest) {
     };
 
     if (entityType === "CLINIC") data.clinicId = entityId;
-    const clinic = await prisma.clinic.findUnique({
-      where: {
-        id: entityId,
-      },
-    });
+    if (entityType === "CONSULTATION") data.consultationId = entityId;
 
-    console.log("--------------clinic", clinic);
+    const result = await prisma.document.create({ data });
 
-    const createdDoc = await prisma.document.create({ data });
-
-    return NextResponse.json(createdDoc);
-    return;
-  } catch (error: any) {
+    return NextResponse.json(result);
+  } catch (error) {
     console.error(error);
-    return NextResponse.json(
-      { error: error.message || "Upload failed" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
   }
 }
 
@@ -109,6 +94,7 @@ export async function DELETE(req: NextRequest) {
     // Delete from database
     const prismaModelsMap: Record<string, any> = {
       clinic: prisma.document,
+      consultation: prisma.document,
     };
     const normalizedEntityType = entityType.toLowerCase();
 
@@ -127,11 +113,8 @@ export async function DELETE(req: NextRequest) {
 
     console.log("Deleted count:", deleted);
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Delete document error:", error);
-    return NextResponse.json(
-      { error: error.message || "Delete failed" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Delete failed" }, { status: 500 });
   }
 }

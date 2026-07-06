@@ -3,6 +3,7 @@ import {
   ClinicSchedulePayload,
   ClinicShiftPayload,
 } from "@/src/component/constants/wecurify";
+import { AppointmentStatus } from "@/src/generated/prisma/enums";
 import apiRequest, { BASE_URL } from "@/src/lib/apirequest";
 
 export const insertClinic = async (data: ClinicPayload) => {
@@ -34,7 +35,7 @@ interface UploadDocumentParams {
   file: File;
   folder: string;
   docType: string;
-  entityType: "CLINIC" | "CONSULTATION";
+  entityType: "CLINIC" | "CONSULTATION" | "DOCTOR";
   entityId: string;
   fileId?: string;
 }
@@ -72,7 +73,7 @@ export async function uploadDocument(params: UploadDocumentParams) {
 
 export async function deleteDocument(
   fileId: string,
-  entityType: "CLINIC" | "CONSULTATION",
+  entityType: "CLINIC" | "CONSULTATION" | "DOCTOR",
   fileUrl: string,
 ) {
   try {
@@ -233,14 +234,15 @@ export const getDoctorAppointments = async (id: string) => {
 export const getClinicAppointmets = async (id: string) => {
   return apiRequest(`Appointment?clinicId=${id}`, "GET");
 };
+export const getAppointmetById = async (id: string) => {
+  return apiRequest(`Appointment?id=${id}`, "GET");
+};
 
 export const getClinicAppointmetsWithStatus = async (
   id: string,
   status: string,
 ) => {
-  return apiRequest(`Appointment?status=${status}`, "GET", {
-    where: { clinicId: id },
-  });
+  return apiRequest(`Appointment?clinicId=${id}&status=${status}`, "GET");
 };
 
 export const getDoctorAppointmentsByClinic = async (
@@ -249,5 +251,14 @@ export const getDoctorAppointmentsByClinic = async (
 ) => {
   return apiRequest(`Appointment`, "GET", {
     where: { clinicId: cid, doctorId: did },
+  });
+};
+export const updateAppointmentStatus = async (
+  status: AppointmentStatus,
+  aptId: string,
+) => {
+  return apiRequest(`Appointment`, "PUT", {
+    where: { id: aptId },
+    data: { status: status },
   });
 };

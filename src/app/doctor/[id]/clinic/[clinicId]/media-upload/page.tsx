@@ -23,7 +23,7 @@ const page = () => {
         entityId={id}
         entityType="CLINIC"
         redirectPath={`/doctor/${id}/edit`}
-        docTypes={[{ label: "Image", value: "image" }]}
+        docTypes={[{ label: "Select media", value: "" }]}
         initialDocs={docs}
       />
     </>

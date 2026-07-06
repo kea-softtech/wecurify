@@ -45,7 +45,9 @@ export type DayOfWeek = (typeof DayOfWeek)[keyof typeof DayOfWeek]
 
 
 export const EntityType = {
-  CLINIC: 'CLINIC'
+  CLINIC: 'CLINIC',
+  CONSULTATION: 'CONSULTATION',
+  DOCTOR: 'DOCTOR'
 } as const
 
 export type EntityType = (typeof EntityType)[keyof typeof EntityType]

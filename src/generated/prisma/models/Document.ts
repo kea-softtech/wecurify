@@ -28,6 +28,7 @@ export type DocumentMinAggregateOutputType = {
   id: string | null
   entityType: $Enums.EntityType | null
   clinicId: string | null
+  consultationId: string | null
   docType: string | null
   fileUrl: string | null
   fileId: string | null
@@ -40,6 +41,7 @@ export type DocumentMaxAggregateOutputType = {
   id: string | null
   entityType: $Enums.EntityType | null
   clinicId: string | null
+  consultationId: string | null
   docType: string | null
   fileUrl: string | null
   fileId: string | null
@@ -52,6 +54,7 @@ export type DocumentCountAggregateOutputType = {
   id: number
   entityType: number
   clinicId: number
+  consultationId: number
   docType: number
   fileUrl: number
   fileId: number
@@ -66,6 +69,7 @@ export type DocumentMinAggregateInputType = {
   id?: true
   entityType?: true
   clinicId?: true
+  consultationId?: true
   docType?: true
   fileUrl?: true
   fileId?: true
@@ -78,6 +82,7 @@ export type DocumentMaxAggregateInputType = {
   id?: true
   entityType?: true
   clinicId?: true
+  consultationId?: true
   docType?: true
   fileUrl?: true
   fileId?: true
@@ -90,6 +95,7 @@ export type DocumentCountAggregateInputType = {
   id?: true
   entityType?: true
   clinicId?: true
+  consultationId?: true
   docType?: true
   fileUrl?: true
   fileId?: true
@@ -175,6 +181,7 @@ export type DocumentGroupByOutputType = {
   id: string
   entityType: $Enums.EntityType
   clinicId: string | null
+  consultationId: string | null
   docType: string
   fileUrl: string
   fileId: string
@@ -208,6 +215,7 @@ export type DocumentWhereInput = {
   id?: Prisma.StringFilter<"Document"> | string
   entityType?: Prisma.EnumEntityTypeFilter<"Document"> | $Enums.EntityType
   clinicId?: Prisma.StringNullableFilter<"Document"> | string | null
+  consultationId?: Prisma.StringNullableFilter<"Document"> | string | null
   docType?: Prisma.StringFilter<"Document"> | string
   fileUrl?: Prisma.StringFilter<"Document"> | string
   fileId?: Prisma.StringFilter<"Document"> | string
@@ -215,12 +223,14 @@ export type DocumentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Document"> | Date | string
   clinic?: Prisma.XOR<Prisma.ClinicNullableScalarRelationFilter, Prisma.ClinicWhereInput> | null
+  consultation?: Prisma.XOR<Prisma.ConsultationNullableScalarRelationFilter, Prisma.ConsultationWhereInput> | null
 }
 
 export type DocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   clinicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  consultationId?: Prisma.SortOrderInput | Prisma.SortOrder
   docType?: Prisma.SortOrder
   fileUrl?: Prisma.SortOrder
   fileId?: Prisma.SortOrder
@@ -228,6 +238,7 @@ export type DocumentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   clinic?: Prisma.ClinicOrderByWithRelationInput
+  consultation?: Prisma.ConsultationOrderByWithRelationInput
   _relevance?: Prisma.DocumentOrderByRelevanceInput
 }
 
@@ -239,18 +250,21 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   entityType?: Prisma.EnumEntityTypeFilter<"Document"> | $Enums.EntityType
   clinicId?: Prisma.StringNullableFilter<"Document"> | string | null
+  consultationId?: Prisma.StringNullableFilter<"Document"> | string | null
   docType?: Prisma.StringFilter<"Document"> | string
   fileUrl?: Prisma.StringFilter<"Document"> | string
   fileName?: Prisma.StringNullableFilter<"Document"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Document"> | Date | string
   clinic?: Prisma.XOR<Prisma.ClinicNullableScalarRelationFilter, Prisma.ClinicWhereInput> | null
+  consultation?: Prisma.XOR<Prisma.ConsultationNullableScalarRelationFilter, Prisma.ConsultationWhereInput> | null
 }, "id" | "fileId">
 
 export type DocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   clinicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  consultationId?: Prisma.SortOrderInput | Prisma.SortOrder
   docType?: Prisma.SortOrder
   fileUrl?: Prisma.SortOrder
   fileId?: Prisma.SortOrder
@@ -269,6 +283,7 @@ export type DocumentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Document"> | string
   entityType?: Prisma.EnumEntityTypeWithAggregatesFilter<"Document"> | $Enums.EntityType
   clinicId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
+  consultationId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   docType?: Prisma.StringWithAggregatesFilter<"Document"> | string
   fileUrl?: Prisma.StringWithAggregatesFilter<"Document"> | string
   fileId?: Prisma.StringWithAggregatesFilter<"Document"> | string
@@ -287,12 +302,14 @@ export type DocumentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   clinic?: Prisma.ClinicCreateNestedOneWithoutDocumentInput
+  consultation?: Prisma.ConsultationCreateNestedOneWithoutDocumentInput
 }
 
 export type DocumentUncheckedCreateInput = {
   id?: string
   entityType: $Enums.EntityType
   clinicId?: string | null
+  consultationId?: string | null
   docType: string
   fileUrl: string
   fileId: string
@@ -311,12 +328,14 @@ export type DocumentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clinic?: Prisma.ClinicUpdateOneWithoutDocumentNestedInput
+  consultation?: Prisma.ConsultationUpdateOneWithoutDocumentNestedInput
 }
 
 export type DocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   clinicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consultationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   docType?: Prisma.StringFieldUpdateOperationsInput | string
   fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -329,6 +348,7 @@ export type DocumentCreateManyInput = {
   id?: string
   entityType: $Enums.EntityType
   clinicId?: string | null
+  consultationId?: string | null
   docType: string
   fileUrl: string
   fileId: string
@@ -352,6 +372,7 @@ export type DocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   clinicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consultationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   docType?: Prisma.StringFieldUpdateOperationsInput | string
   fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -380,6 +401,7 @@ export type DocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   clinicId?: Prisma.SortOrder
+  consultationId?: Prisma.SortOrder
   docType?: Prisma.SortOrder
   fileUrl?: Prisma.SortOrder
   fileId?: Prisma.SortOrder
@@ -392,6 +414,7 @@ export type DocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   clinicId?: Prisma.SortOrder
+  consultationId?: Prisma.SortOrder
   docType?: Prisma.SortOrder
   fileUrl?: Prisma.SortOrder
   fileId?: Prisma.SortOrder
@@ -404,6 +427,7 @@ export type DocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   clinicId?: Prisma.SortOrder
+  consultationId?: Prisma.SortOrder
   docType?: Prisma.SortOrder
   fileUrl?: Prisma.SortOrder
   fileId?: Prisma.SortOrder
@@ -458,6 +482,48 @@ export type EnumEntityTypeFieldUpdateOperationsInput = {
   set?: $Enums.EntityType
 }
 
+export type DocumentCreateNestedManyWithoutConsultationInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput> | Prisma.DocumentCreateWithoutConsultationInput[] | Prisma.DocumentUncheckedCreateWithoutConsultationInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutConsultationInput | Prisma.DocumentCreateOrConnectWithoutConsultationInput[]
+  createMany?: Prisma.DocumentCreateManyConsultationInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUncheckedCreateNestedManyWithoutConsultationInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput> | Prisma.DocumentCreateWithoutConsultationInput[] | Prisma.DocumentUncheckedCreateWithoutConsultationInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutConsultationInput | Prisma.DocumentCreateOrConnectWithoutConsultationInput[]
+  createMany?: Prisma.DocumentCreateManyConsultationInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUpdateManyWithoutConsultationNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput> | Prisma.DocumentCreateWithoutConsultationInput[] | Prisma.DocumentUncheckedCreateWithoutConsultationInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutConsultationInput | Prisma.DocumentCreateOrConnectWithoutConsultationInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutConsultationInput | Prisma.DocumentUpsertWithWhereUniqueWithoutConsultationInput[]
+  createMany?: Prisma.DocumentCreateManyConsultationInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutConsultationInput | Prisma.DocumentUpdateWithWhereUniqueWithoutConsultationInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutConsultationInput | Prisma.DocumentUpdateManyWithWhereWithoutConsultationInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
+export type DocumentUncheckedUpdateManyWithoutConsultationNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput> | Prisma.DocumentCreateWithoutConsultationInput[] | Prisma.DocumentUncheckedCreateWithoutConsultationInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutConsultationInput | Prisma.DocumentCreateOrConnectWithoutConsultationInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutConsultationInput | Prisma.DocumentUpsertWithWhereUniqueWithoutConsultationInput[]
+  createMany?: Prisma.DocumentCreateManyConsultationInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutConsultationInput | Prisma.DocumentUpdateWithWhereUniqueWithoutConsultationInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutConsultationInput | Prisma.DocumentUpdateManyWithWhereWithoutConsultationInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
 export type DocumentCreateWithoutClinicInput = {
   id?: string
   entityType: $Enums.EntityType
@@ -467,11 +533,13 @@ export type DocumentCreateWithoutClinicInput = {
   fileName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  consultation?: Prisma.ConsultationCreateNestedOneWithoutDocumentInput
 }
 
 export type DocumentUncheckedCreateWithoutClinicInput = {
   id?: string
   entityType: $Enums.EntityType
+  consultationId?: string | null
   docType: string
   fileUrl: string
   fileId: string
@@ -513,6 +581,7 @@ export type DocumentScalarWhereInput = {
   id?: Prisma.StringFilter<"Document"> | string
   entityType?: Prisma.EnumEntityTypeFilter<"Document"> | $Enums.EntityType
   clinicId?: Prisma.StringNullableFilter<"Document"> | string | null
+  consultationId?: Prisma.StringNullableFilter<"Document"> | string | null
   docType?: Prisma.StringFilter<"Document"> | string
   fileUrl?: Prisma.StringFilter<"Document"> | string
   fileId?: Prisma.StringFilter<"Document"> | string
@@ -521,9 +590,60 @@ export type DocumentScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Document"> | Date | string
 }
 
+export type DocumentCreateWithoutConsultationInput = {
+  id?: string
+  entityType: $Enums.EntityType
+  docType: string
+  fileUrl: string
+  fileId: string
+  fileName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clinic?: Prisma.ClinicCreateNestedOneWithoutDocumentInput
+}
+
+export type DocumentUncheckedCreateWithoutConsultationInput = {
+  id?: string
+  entityType: $Enums.EntityType
+  clinicId?: string | null
+  docType: string
+  fileUrl: string
+  fileId: string
+  fileName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DocumentCreateOrConnectWithoutConsultationInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput>
+}
+
+export type DocumentCreateManyConsultationInputEnvelope = {
+  data: Prisma.DocumentCreateManyConsultationInput | Prisma.DocumentCreateManyConsultationInput[]
+  skipDuplicates?: boolean
+}
+
+export type DocumentUpsertWithWhereUniqueWithoutConsultationInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  update: Prisma.XOR<Prisma.DocumentUpdateWithoutConsultationInput, Prisma.DocumentUncheckedUpdateWithoutConsultationInput>
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutConsultationInput, Prisma.DocumentUncheckedCreateWithoutConsultationInput>
+}
+
+export type DocumentUpdateWithWhereUniqueWithoutConsultationInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  data: Prisma.XOR<Prisma.DocumentUpdateWithoutConsultationInput, Prisma.DocumentUncheckedUpdateWithoutConsultationInput>
+}
+
+export type DocumentUpdateManyWithWhereWithoutConsultationInput = {
+  where: Prisma.DocumentScalarWhereInput
+  data: Prisma.XOR<Prisma.DocumentUpdateManyMutationInput, Prisma.DocumentUncheckedUpdateManyWithoutConsultationInput>
+}
+
 export type DocumentCreateManyClinicInput = {
   id?: string
   entityType: $Enums.EntityType
+  consultationId?: string | null
   docType: string
   fileUrl: string
   fileId: string
@@ -541,11 +661,13 @@ export type DocumentUpdateWithoutClinicInput = {
   fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consultation?: Prisma.ConsultationUpdateOneWithoutDocumentNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutClinicInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  consultationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   docType?: Prisma.StringFieldUpdateOperationsInput | string
   fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -557,6 +679,55 @@ export type DocumentUncheckedUpdateWithoutClinicInput = {
 export type DocumentUncheckedUpdateManyWithoutClinicInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  consultationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  docType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DocumentCreateManyConsultationInput = {
+  id?: string
+  entityType: $Enums.EntityType
+  clinicId?: string | null
+  docType: string
+  fileUrl: string
+  fileId: string
+  fileName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DocumentUpdateWithoutConsultationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  docType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clinic?: Prisma.ClinicUpdateOneWithoutDocumentNestedInput
+}
+
+export type DocumentUncheckedUpdateWithoutConsultationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  clinicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  docType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DocumentUncheckedUpdateManyWithoutConsultationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entityType?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  clinicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   docType?: Prisma.StringFieldUpdateOperationsInput | string
   fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -571,6 +742,7 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   entityType?: boolean
   clinicId?: boolean
+  consultationId?: boolean
   docType?: boolean
   fileUrl?: boolean
   fileId?: boolean
@@ -578,6 +750,7 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   createdAt?: boolean
   updatedAt?: boolean
   clinic?: boolean | Prisma.Document$clinicArgs<ExtArgs>
+  consultation?: boolean | Prisma.Document$consultationArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
 
@@ -586,6 +759,7 @@ export type DocumentSelectScalar = {
   id?: boolean
   entityType?: boolean
   clinicId?: boolean
+  consultationId?: boolean
   docType?: boolean
   fileUrl?: boolean
   fileId?: boolean
@@ -594,20 +768,23 @@ export type DocumentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entityType" | "clinicId" | "docType" | "fileUrl" | "fileId" | "fileName" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entityType" | "clinicId" | "consultationId" | "docType" | "fileUrl" | "fileId" | "fileName" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clinic?: boolean | Prisma.Document$clinicArgs<ExtArgs>
+  consultation?: boolean | Prisma.Document$consultationArgs<ExtArgs>
 }
 
 export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Document"
   objects: {
     clinic: Prisma.$ClinicPayload<ExtArgs> | null
+    consultation: Prisma.$ConsultationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     entityType: $Enums.EntityType
     clinicId: string | null
+    consultationId: string | null
     docType: string
     fileUrl: string
     fileId: string
@@ -955,6 +1132,7 @@ readonly fields: DocumentFieldRefs;
 export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   clinic<T extends Prisma.Document$clinicArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$clinicArgs<ExtArgs>>): Prisma.Prisma__ClinicClient<runtime.Types.Result.GetResult<Prisma.$ClinicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  consultation<T extends Prisma.Document$consultationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$consultationArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -987,6 +1165,7 @@ export interface DocumentFieldRefs {
   readonly id: Prisma.FieldRef<"Document", 'String'>
   readonly entityType: Prisma.FieldRef<"Document", 'EntityType'>
   readonly clinicId: Prisma.FieldRef<"Document", 'String'>
+  readonly consultationId: Prisma.FieldRef<"Document", 'String'>
   readonly docType: Prisma.FieldRef<"Document", 'String'>
   readonly fileUrl: Prisma.FieldRef<"Document", 'String'>
   readonly fileId: Prisma.FieldRef<"Document", 'String'>
@@ -1352,6 +1531,25 @@ export type Document$clinicArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.ClinicInclude<ExtArgs> | null
   where?: Prisma.ClinicWhereInput
+}
+
+/**
+ * Document.consultation
+ */
+export type Document$consultationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Consultation
+   */
+  select?: Prisma.ConsultationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Consultation
+   */
+  omit?: Prisma.ConsultationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsultationInclude<ExtArgs> | null
+  where?: Prisma.ConsultationWhereInput
 }
 
 /**

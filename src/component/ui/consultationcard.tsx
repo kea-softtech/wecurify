@@ -1,3 +1,4 @@
+"use client";
 import {
   Box,
   Button,
@@ -8,13 +9,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import {
-  FiUser,
-  FiPhone,
-  FiHome,
-  FiCalendar,
-  FiClock,
-} from "react-icons/fi";
+import { FiUser, FiPhone, FiHome, FiCalendar, FiClock } from "react-icons/fi";
 import { formatDate, formatTime } from "../constants/wecurify";
 import { FaUserDoctor } from "react-icons/fa6";
 
@@ -25,6 +20,11 @@ interface ConsultationProps {
   appointmentDate: string;
   doctorName: string;
   startTime: string;
+  status?: string;
+  followupstartTime?: string;
+  followupDate?: string;
+  OnStart?: () => void;
+  OnResume?: () => void;
 }
 export default function ConsultationCard({
   appointmentDate,
@@ -33,6 +33,11 @@ export default function ConsultationCard({
   mobile,
   name,
   startTime,
+  status,
+  followupstartTime,
+  followupDate,
+  OnStart,
+  OnResume,
 }: ConsultationProps) {
   return (
     <Box
@@ -78,23 +83,33 @@ export default function ConsultationCard({
           <Text color="gray.600">{doctorName}</Text>
         </HStack>
 
-        <Text fontWeight="semibold">
-          Next Follow-up:
-          <Text as="span" ml={2} color="gray.600">
-            06 May 2026, 11:40 AM
+        {(followupDate || followupstartTime) && (
+          <Text fontWeight="semibold">
+            Next Follow-up:
+            <Text as="span" ml={2} color="gray.600">
+              {followupDate ? formatDate(followupDate) : ""}
+              {followupDate && followupstartTime ? ", " : ""}
+              {followupstartTime ? formatTime(followupstartTime) : ""}
+            </Text>
           </Text>
-        </Text>
+        )}
       </VStack>
 
       <Divider />
 
       <Flex p={4} gap={3}>
-        <Button flex={1} colorScheme="blue" variant="outline">
-          Preview Report
-        </Button>
+        {status !== "ONGOING" && (
+          <Button flex={1} colorScheme="blue" variant="outline">
+            Preview Report
+          </Button>
+        )}
 
-        <Button flex={1} colorScheme="blue">
-          Resume Consultation
+        <Button
+          flex={status === "ONGOING" ? 2 : 1}
+          colorScheme="blue"
+          onClick={status === "ONGOING" ? OnStart : OnResume}
+        >
+          {status === "ONGOING" ? "Start Consultation" : "Resume Consultation"}
         </Button>
       </Flex>
     </Box>

@@ -1,0 +1,111 @@
+.react-calendar {
+  width: 360px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: inherit;
+}
+
+/* Header */
+
+.react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.react-calendar__navigation button {
+  min-width: 40px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  border-radius: 8px;
+}
+
+.react-calendar__navigation button:enabled:hover {
+  background: #edf2f7;
+}
+
+/* Week Names */
+
+.react-calendar__month-view__weekdays {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  color: #718096;
+  margin-bottom: 8px;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  padding: 8px 0;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+/* Days */
+
+.react-calendar__tile {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #2d3748;
+  font-size: 14px;
+}
+
+.react-calendar__tile:enabled:hover {
+  background: #ebf8ff;
+  color: #3182ce;
+  border-radius: 50%;
+}
+
+.react-calendar__tile:enabled:focus {
+  background: #bee3f8;
+}
+
+/* Today */
+
+.react-calendar__tile--now {
+  background: #edf2f7;
+  color: #2b6cb0;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+/* Selected */
+
+.react-calendar__tile--active {
+  background: #3182ce !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+.react-calendar__tile--active:enabled:hover {
+  background: #2b6cb0 !important;
+}
+
+/* Disabled */
+
+.react-calendar__tile:disabled {
+  color: #cbd5e0;
+  background: transparent;
+}
+
+/* Other Month Dates */
+
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: #cbd5e0;
+}
+
+/* Remove weekend red color */
+
+.react-calendar__month-view__days__day--weekend {
+  color: inherit;
+}
