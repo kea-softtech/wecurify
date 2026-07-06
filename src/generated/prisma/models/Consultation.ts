@@ -174,13 +174,13 @@ export type ConsultationWhereInput = {
   appointmentId?: Prisma.StringFilter<"Consultation"> | string
   createdAt?: Prisma.DateTimeFilter<"Consultation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultation"> | Date | string
-  appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
-  symptoms?: Prisma.ConsultationSymptomListRelationFilter
+  Appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
   medicines?: Prisma.ConsultationMedicineListRelationFilter
-  treatments?: Prisma.ConsultationTreatmentListRelationFilter
+  symptoms?: Prisma.ConsultationSymptomListRelationFilter
   tests?: Prisma.ConsultationTestListRelationFilter
   document?: Prisma.DocumentListRelationFilter
-  preMedication?: Prisma.XOR<Prisma.PremedicationNullableScalarRelationFilter, Prisma.PremedicationWhereInput> | null
+  treatments?: Prisma.ConsultationTreatmentListRelationFilter
+  premedication?: Prisma.XOR<Prisma.PremedicationNullableScalarRelationFilter, Prisma.PremedicationWhereInput> | null
 }
 
 export type ConsultationOrderByWithRelationInput = {
@@ -188,13 +188,13 @@ export type ConsultationOrderByWithRelationInput = {
   appointmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  appointment?: Prisma.AppointmentOrderByWithRelationInput
-  symptoms?: Prisma.ConsultationSymptomOrderByRelationAggregateInput
+  Appointment?: Prisma.AppointmentOrderByWithRelationInput
   medicines?: Prisma.ConsultationMedicineOrderByRelationAggregateInput
-  treatments?: Prisma.ConsultationTreatmentOrderByRelationAggregateInput
+  symptoms?: Prisma.ConsultationSymptomOrderByRelationAggregateInput
   tests?: Prisma.ConsultationTestOrderByRelationAggregateInput
   document?: Prisma.DocumentOrderByRelationAggregateInput
-  preMedication?: Prisma.PremedicationOrderByWithRelationInput
+  treatments?: Prisma.ConsultationTreatmentOrderByRelationAggregateInput
+  premedication?: Prisma.PremedicationOrderByWithRelationInput
   _relevance?: Prisma.ConsultationOrderByRelevanceInput
 }
 
@@ -206,13 +206,13 @@ export type ConsultationWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ConsultationWhereInput | Prisma.ConsultationWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Consultation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Consultation"> | Date | string
-  appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
-  symptoms?: Prisma.ConsultationSymptomListRelationFilter
+  Appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
   medicines?: Prisma.ConsultationMedicineListRelationFilter
-  treatments?: Prisma.ConsultationTreatmentListRelationFilter
+  symptoms?: Prisma.ConsultationSymptomListRelationFilter
   tests?: Prisma.ConsultationTestListRelationFilter
   document?: Prisma.DocumentListRelationFilter
-  preMedication?: Prisma.XOR<Prisma.PremedicationNullableScalarRelationFilter, Prisma.PremedicationWhereInput> | null
+  treatments?: Prisma.ConsultationTreatmentListRelationFilter
+  premedication?: Prisma.XOR<Prisma.PremedicationNullableScalarRelationFilter, Prisma.PremedicationWhereInput> | null
 }, "id" | "appointmentId">
 
 export type ConsultationOrderByWithAggregationInput = {
@@ -238,40 +238,40 @@ export type ConsultationScalarWhereWithAggregatesInput = {
 export type ConsultationCreateInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUncheckedCreateInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationUncheckedUpdateInput = {
@@ -279,19 +279,19 @@ export type ConsultationUncheckedUpdateInput = {
   appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationCreateManyInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
 export type ConsultationUpdateManyMutationInput = {
@@ -392,20 +392,6 @@ export type ConsultationUncheckedUpdateOneWithoutAppointmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutAppointmentInput, Prisma.ConsultationUpdateWithoutAppointmentInput>, Prisma.ConsultationUncheckedUpdateWithoutAppointmentInput>
 }
 
-export type ConsultationCreateNestedOneWithoutSymptomsInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutSymptomsInput
-  connect?: Prisma.ConsultationWhereUniqueInput
-}
-
-export type ConsultationUpdateOneRequiredWithoutSymptomsNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutSymptomsInput
-  upsert?: Prisma.ConsultationUpsertWithoutSymptomsInput
-  connect?: Prisma.ConsultationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutSymptomsInput, Prisma.ConsultationUpdateWithoutSymptomsInput>, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
-}
-
 export type ConsultationCreateNestedOneWithoutMedicinesInput = {
   create?: Prisma.XOR<Prisma.ConsultationCreateWithoutMedicinesInput, Prisma.ConsultationUncheckedCreateWithoutMedicinesInput>
   connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutMedicinesInput
@@ -420,18 +406,18 @@ export type ConsultationUpdateOneRequiredWithoutMedicinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutMedicinesInput, Prisma.ConsultationUpdateWithoutMedicinesInput>, Prisma.ConsultationUncheckedUpdateWithoutMedicinesInput>
 }
 
-export type ConsultationCreateNestedOneWithoutTreatmentsInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutTreatmentsInput
+export type ConsultationCreateNestedOneWithoutSymptomsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutSymptomsInput
   connect?: Prisma.ConsultationWhereUniqueInput
 }
 
-export type ConsultationUpdateOneRequiredWithoutTreatmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutTreatmentsInput
-  upsert?: Prisma.ConsultationUpsertWithoutTreatmentsInput
+export type ConsultationUpdateOneRequiredWithoutSymptomsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutSymptomsInput
+  upsert?: Prisma.ConsultationUpsertWithoutSymptomsInput
   connect?: Prisma.ConsultationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.ConsultationUpdateWithoutTreatmentsInput>, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutSymptomsInput, Prisma.ConsultationUpdateWithoutSymptomsInput>, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
 }
 
 export type ConsultationCreateNestedOneWithoutTestsInput = {
@@ -448,42 +434,56 @@ export type ConsultationUpdateOneRequiredWithoutTestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutTestsInput, Prisma.ConsultationUpdateWithoutTestsInput>, Prisma.ConsultationUncheckedUpdateWithoutTestsInput>
 }
 
-export type ConsultationCreateNestedOneWithoutPreMedicationInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutPreMedicationInput, Prisma.ConsultationUncheckedCreateWithoutPreMedicationInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutPreMedicationInput
+export type ConsultationCreateNestedOneWithoutTreatmentsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutTreatmentsInput
   connect?: Prisma.ConsultationWhereUniqueInput
 }
 
-export type ConsultationUpdateOneRequiredWithoutPreMedicationNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutPreMedicationInput, Prisma.ConsultationUncheckedCreateWithoutPreMedicationInput>
-  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutPreMedicationInput
-  upsert?: Prisma.ConsultationUpsertWithoutPreMedicationInput
+export type ConsultationUpdateOneRequiredWithoutTreatmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutTreatmentsInput
+  upsert?: Prisma.ConsultationUpsertWithoutTreatmentsInput
   connect?: Prisma.ConsultationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutPreMedicationInput, Prisma.ConsultationUpdateWithoutPreMedicationInput>, Prisma.ConsultationUncheckedUpdateWithoutPreMedicationInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutTreatmentsInput, Prisma.ConsultationUpdateWithoutTreatmentsInput>, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type ConsultationCreateNestedOneWithoutPremedicationInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutPremedicationInput, Prisma.ConsultationUncheckedCreateWithoutPremedicationInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutPremedicationInput
+  connect?: Prisma.ConsultationWhereUniqueInput
+}
+
+export type ConsultationUpdateOneRequiredWithoutPremedicationNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationCreateWithoutPremedicationInput, Prisma.ConsultationUncheckedCreateWithoutPremedicationInput>
+  connectOrCreate?: Prisma.ConsultationCreateOrConnectWithoutPremedicationInput
+  upsert?: Prisma.ConsultationUpsertWithoutPremedicationInput
+  connect?: Prisma.ConsultationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultationUpdateToOneWithWhereWithoutPremedicationInput, Prisma.ConsultationUpdateWithoutPremedicationInput>, Prisma.ConsultationUncheckedUpdateWithoutPremedicationInput>
 }
 
 export type ConsultationCreateWithoutDocumentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUncheckedCreateWithoutDocumentInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationCreateOrConnectWithoutDocumentInput = {
@@ -506,12 +506,12 @@ export type ConsultationUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationUncheckedUpdateWithoutDocumentInput = {
@@ -519,35 +519,35 @@ export type ConsultationUncheckedUpdateWithoutDocumentInput = {
   appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationCreateWithoutAppointmentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUncheckedCreateWithoutAppointmentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationCreateOrConnectWithoutAppointmentInput = {
@@ -570,112 +570,48 @@ export type ConsultationUpdateWithoutAppointmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationUncheckedUpdateWithoutAppointmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
   symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
-  medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
-}
-
-export type ConsultationCreateWithoutSymptomsInput = {
-  id?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
-  tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
-  document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
-}
-
-export type ConsultationUncheckedCreateWithoutSymptomsInput = {
-  id?: string
-  appointmentId: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
-  tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
-  document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
-}
-
-export type ConsultationCreateOrConnectWithoutSymptomsInput = {
-  where: Prisma.ConsultationWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
-}
-
-export type ConsultationUpsertWithoutSymptomsInput = {
-  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutSymptomsInput, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
-  where?: Prisma.ConsultationWhereInput
-}
-
-export type ConsultationUpdateToOneWithWhereWithoutSymptomsInput = {
-  where?: Prisma.ConsultationWhereInput
-  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutSymptomsInput, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
-}
-
-export type ConsultationUpdateWithoutSymptomsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
-  tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
-  document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
-}
-
-export type ConsultationUncheckedUpdateWithoutSymptomsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
   treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
-  tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
-  document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationCreateWithoutMedicinesInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUncheckedCreateWithoutMedicinesInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationCreateOrConnectWithoutMedicinesInput = {
@@ -698,12 +634,12 @@ export type ConsultationUpdateWithoutMedicinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationUncheckedUpdateWithoutMedicinesInput = {
@@ -712,98 +648,98 @@ export type ConsultationUncheckedUpdateWithoutMedicinesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
-export type ConsultationCreateWithoutTreatmentsInput = {
+export type ConsultationCreateWithoutSymptomsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
-export type ConsultationUncheckedCreateWithoutTreatmentsInput = {
+export type ConsultationUncheckedCreateWithoutSymptomsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
-export type ConsultationCreateOrConnectWithoutTreatmentsInput = {
+export type ConsultationCreateOrConnectWithoutSymptomsInput = {
   where: Prisma.ConsultationWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
 }
 
-export type ConsultationUpsertWithoutTreatmentsInput = {
-  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutTreatmentsInput, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
+export type ConsultationUpsertWithoutSymptomsInput = {
+  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutSymptomsInput, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutSymptomsInput, Prisma.ConsultationUncheckedCreateWithoutSymptomsInput>
   where?: Prisma.ConsultationWhereInput
 }
 
-export type ConsultationUpdateToOneWithWhereWithoutTreatmentsInput = {
+export type ConsultationUpdateToOneWithWhereWithoutSymptomsInput = {
   where?: Prisma.ConsultationWhereInput
-  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutTreatmentsInput, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
+  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutSymptomsInput, Prisma.ConsultationUncheckedUpdateWithoutSymptomsInput>
 }
 
-export type ConsultationUpdateWithoutTreatmentsInput = {
+export type ConsultationUpdateWithoutSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
-export type ConsultationUncheckedUpdateWithoutTreatmentsInput = {
+export type ConsultationUncheckedUpdateWithoutSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationCreateWithoutTestsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationUncheckedCreateWithoutTestsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
-  preMedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
 export type ConsultationCreateOrConnectWithoutTestsInput = {
@@ -826,12 +762,12 @@ export type ConsultationUpdateWithoutTestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
 export type ConsultationUncheckedUpdateWithoutTestsInput = {
@@ -839,75 +775,139 @@ export type ConsultationUncheckedUpdateWithoutTestsInput = {
   appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
-  preMedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
 }
 
-export type ConsultationCreateWithoutPreMedicationInput = {
+export type ConsultationCreateWithoutTreatmentsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
-  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationCreateNestedOneWithoutConsultationInput
 }
 
-export type ConsultationUncheckedCreateWithoutPreMedicationInput = {
+export type ConsultationUncheckedCreateWithoutTreatmentsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt?: Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  updatedAt: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
+  premedication?: Prisma.PremedicationUncheckedCreateNestedOneWithoutConsultationInput
 }
 
-export type ConsultationCreateOrConnectWithoutPreMedicationInput = {
+export type ConsultationCreateOrConnectWithoutTreatmentsInput = {
   where: Prisma.ConsultationWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutPreMedicationInput, Prisma.ConsultationUncheckedCreateWithoutPreMedicationInput>
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
 }
 
-export type ConsultationUpsertWithoutPreMedicationInput = {
-  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutPreMedicationInput, Prisma.ConsultationUncheckedUpdateWithoutPreMedicationInput>
-  create: Prisma.XOR<Prisma.ConsultationCreateWithoutPreMedicationInput, Prisma.ConsultationUncheckedCreateWithoutPreMedicationInput>
+export type ConsultationUpsertWithoutTreatmentsInput = {
+  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutTreatmentsInput, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutTreatmentsInput, Prisma.ConsultationUncheckedCreateWithoutTreatmentsInput>
   where?: Prisma.ConsultationWhereInput
 }
 
-export type ConsultationUpdateToOneWithWhereWithoutPreMedicationInput = {
+export type ConsultationUpdateToOneWithWhereWithoutTreatmentsInput = {
   where?: Prisma.ConsultationWhereInput
-  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutPreMedicationInput, Prisma.ConsultationUncheckedUpdateWithoutPreMedicationInput>
+  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutTreatmentsInput, Prisma.ConsultationUncheckedUpdateWithoutTreatmentsInput>
 }
 
-export type ConsultationUpdateWithoutPreMedicationInput = {
+export type ConsultationUpdateWithoutTreatmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
-  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
   medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUpdateOneWithoutConsultationNestedInput
 }
 
-export type ConsultationUncheckedUpdateWithoutPreMedicationInput = {
+export type ConsultationUncheckedUpdateWithoutTreatmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
-  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
+  premedication?: Prisma.PremedicationUncheckedUpdateOneWithoutConsultationNestedInput
+}
+
+export type ConsultationCreateWithoutPremedicationInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt: Date | string
+  Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
+  medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
+  tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
+  document?: Prisma.DocumentCreateNestedManyWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentCreateNestedManyWithoutConsultationInput
+}
+
+export type ConsultationUncheckedCreateWithoutPremedicationInput = {
+  id?: string
+  appointmentId: string
+  createdAt?: Date | string
+  updatedAt: Date | string
+  medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
+  tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
+  document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutConsultationInput
+}
+
+export type ConsultationCreateOrConnectWithoutPremedicationInput = {
+  where: Prisma.ConsultationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutPremedicationInput, Prisma.ConsultationUncheckedCreateWithoutPremedicationInput>
+}
+
+export type ConsultationUpsertWithoutPremedicationInput = {
+  update: Prisma.XOR<Prisma.ConsultationUpdateWithoutPremedicationInput, Prisma.ConsultationUncheckedUpdateWithoutPremedicationInput>
+  create: Prisma.XOR<Prisma.ConsultationCreateWithoutPremedicationInput, Prisma.ConsultationUncheckedCreateWithoutPremedicationInput>
+  where?: Prisma.ConsultationWhereInput
+}
+
+export type ConsultationUpdateToOneWithWhereWithoutPremedicationInput = {
+  where?: Prisma.ConsultationWhereInput
+  data: Prisma.XOR<Prisma.ConsultationUpdateWithoutPremedicationInput, Prisma.ConsultationUncheckedUpdateWithoutPremedicationInput>
+}
+
+export type ConsultationUpdateWithoutPremedicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Appointment?: Prisma.AppointmentUpdateOneRequiredWithoutConsultationsNestedInput
+  medicines?: Prisma.ConsultationMedicineUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUpdateManyWithoutConsultationNestedInput
+  tests?: Prisma.ConsultationTestUpdateManyWithoutConsultationNestedInput
+  document?: Prisma.DocumentUpdateManyWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUpdateManyWithoutConsultationNestedInput
+}
+
+export type ConsultationUncheckedUpdateWithoutPremedicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  medicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutConsultationNestedInput
+  symptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
+  tests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput
+  document?: Prisma.DocumentUncheckedUpdateManyWithoutConsultationNestedInput
+  treatments?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInput
 }
 
 
@@ -916,19 +916,19 @@ export type ConsultationUncheckedUpdateWithoutPreMedicationInput = {
  */
 
 export type ConsultationCountOutputType = {
-  symptoms: number
   medicines: number
-  treatments: number
+  symptoms: number
   tests: number
   document: number
+  treatments: number
 }
 
 export type ConsultationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  symptoms?: boolean | ConsultationCountOutputTypeCountSymptomsArgs
   medicines?: boolean | ConsultationCountOutputTypeCountMedicinesArgs
-  treatments?: boolean | ConsultationCountOutputTypeCountTreatmentsArgs
+  symptoms?: boolean | ConsultationCountOutputTypeCountSymptomsArgs
   tests?: boolean | ConsultationCountOutputTypeCountTestsArgs
   document?: boolean | ConsultationCountOutputTypeCountDocumentArgs
+  treatments?: boolean | ConsultationCountOutputTypeCountTreatmentsArgs
 }
 
 /**
@@ -944,13 +944,6 @@ export type ConsultationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
 /**
  * ConsultationCountOutputType without action
  */
-export type ConsultationCountOutputTypeCountSymptomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ConsultationSymptomWhereInput
-}
-
-/**
- * ConsultationCountOutputType without action
- */
 export type ConsultationCountOutputTypeCountMedicinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ConsultationMedicineWhereInput
 }
@@ -958,8 +951,8 @@ export type ConsultationCountOutputTypeCountMedicinesArgs<ExtArgs extends runtim
 /**
  * ConsultationCountOutputType without action
  */
-export type ConsultationCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ConsultationTreatmentWhereInput
+export type ConsultationCountOutputTypeCountSymptomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsultationSymptomWhereInput
 }
 
 /**
@@ -976,19 +969,26 @@ export type ConsultationCountOutputTypeCountDocumentArgs<ExtArgs extends runtime
   where?: Prisma.DocumentWhereInput
 }
 
+/**
+ * ConsultationCountOutputType without action
+ */
+export type ConsultationCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsultationTreatmentWhereInput
+}
+
 
 export type ConsultationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   appointmentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
-  symptoms?: boolean | Prisma.Consultation$symptomsArgs<ExtArgs>
+  Appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
   medicines?: boolean | Prisma.Consultation$medicinesArgs<ExtArgs>
-  treatments?: boolean | Prisma.Consultation$treatmentsArgs<ExtArgs>
+  symptoms?: boolean | Prisma.Consultation$symptomsArgs<ExtArgs>
   tests?: boolean | Prisma.Consultation$testsArgs<ExtArgs>
   document?: boolean | Prisma.Consultation$documentArgs<ExtArgs>
-  preMedication?: boolean | Prisma.Consultation$preMedicationArgs<ExtArgs>
+  treatments?: boolean | Prisma.Consultation$treatmentsArgs<ExtArgs>
+  premedication?: boolean | Prisma.Consultation$premedicationArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultation"]>
 
@@ -1003,26 +1003,26 @@ export type ConsultationSelectScalar = {
 
 export type ConsultationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "createdAt" | "updatedAt", ExtArgs["result"]["consultation"]>
 export type ConsultationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
-  symptoms?: boolean | Prisma.Consultation$symptomsArgs<ExtArgs>
+  Appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
   medicines?: boolean | Prisma.Consultation$medicinesArgs<ExtArgs>
-  treatments?: boolean | Prisma.Consultation$treatmentsArgs<ExtArgs>
+  symptoms?: boolean | Prisma.Consultation$symptomsArgs<ExtArgs>
   tests?: boolean | Prisma.Consultation$testsArgs<ExtArgs>
   document?: boolean | Prisma.Consultation$documentArgs<ExtArgs>
-  preMedication?: boolean | Prisma.Consultation$preMedicationArgs<ExtArgs>
+  treatments?: boolean | Prisma.Consultation$treatmentsArgs<ExtArgs>
+  premedication?: boolean | Prisma.Consultation$premedicationArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultationCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $ConsultationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Consultation"
   objects: {
-    appointment: Prisma.$AppointmentPayload<ExtArgs>
-    symptoms: Prisma.$ConsultationSymptomPayload<ExtArgs>[]
+    Appointment: Prisma.$AppointmentPayload<ExtArgs>
     medicines: Prisma.$ConsultationMedicinePayload<ExtArgs>[]
-    treatments: Prisma.$ConsultationTreatmentPayload<ExtArgs>[]
+    symptoms: Prisma.$ConsultationSymptomPayload<ExtArgs>[]
     tests: Prisma.$ConsultationTestPayload<ExtArgs>[]
     document: Prisma.$DocumentPayload<ExtArgs>[]
-    preMedication: Prisma.$PremedicationPayload<ExtArgs> | null
+    treatments: Prisma.$ConsultationTreatmentPayload<ExtArgs>[]
+    premedication: Prisma.$PremedicationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1369,13 +1369,13 @@ readonly fields: ConsultationFieldRefs;
  */
 export interface Prisma__ConsultationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  appointment<T extends Prisma.AppointmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AppointmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AppointmentClient<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  symptoms<T extends Prisma.Consultation$symptomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$symptomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationSymptomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Appointment<T extends Prisma.AppointmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AppointmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AppointmentClient<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   medicines<T extends Prisma.Consultation$medicinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$medicinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationMedicinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  treatments<T extends Prisma.Consultation$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationTreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  symptoms<T extends Prisma.Consultation$symptomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$symptomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationSymptomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tests<T extends Prisma.Consultation$testsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$testsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   document<T extends Prisma.Consultation$documentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$documentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  preMedication<T extends Prisma.Consultation$preMedicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$preMedicationArgs<ExtArgs>>): Prisma.Prisma__PremedicationClient<runtime.Types.Result.GetResult<Prisma.$PremedicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  treatments<T extends Prisma.Consultation$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationTreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  premedication<T extends Prisma.Consultation$premedicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultation$premedicationArgs<ExtArgs>>): Prisma.Prisma__PremedicationClient<runtime.Types.Result.GetResult<Prisma.$PremedicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1752,30 +1752,6 @@ export type ConsultationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Consultation.symptoms
- */
-export type Consultation$symptomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ConsultationSymptom
-   */
-  select?: Prisma.ConsultationSymptomSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ConsultationSymptom
-   */
-  omit?: Prisma.ConsultationSymptomOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ConsultationSymptomInclude<ExtArgs> | null
-  where?: Prisma.ConsultationSymptomWhereInput
-  orderBy?: Prisma.ConsultationSymptomOrderByWithRelationInput | Prisma.ConsultationSymptomOrderByWithRelationInput[]
-  cursor?: Prisma.ConsultationSymptomWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ConsultationSymptomScalarFieldEnum | Prisma.ConsultationSymptomScalarFieldEnum[]
-}
-
-/**
  * Consultation.medicines
  */
 export type Consultation$medicinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1800,27 +1776,27 @@ export type Consultation$medicinesArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Consultation.treatments
+ * Consultation.symptoms
  */
-export type Consultation$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Consultation$symptomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ConsultationTreatment
+   * Select specific fields to fetch from the ConsultationSymptom
    */
-  select?: Prisma.ConsultationTreatmentSelect<ExtArgs> | null
+  select?: Prisma.ConsultationSymptomSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ConsultationTreatment
+   * Omit specific fields from the ConsultationSymptom
    */
-  omit?: Prisma.ConsultationTreatmentOmit<ExtArgs> | null
+  omit?: Prisma.ConsultationSymptomOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ConsultationTreatmentInclude<ExtArgs> | null
-  where?: Prisma.ConsultationTreatmentWhereInput
-  orderBy?: Prisma.ConsultationTreatmentOrderByWithRelationInput | Prisma.ConsultationTreatmentOrderByWithRelationInput[]
-  cursor?: Prisma.ConsultationTreatmentWhereUniqueInput
+  include?: Prisma.ConsultationSymptomInclude<ExtArgs> | null
+  where?: Prisma.ConsultationSymptomWhereInput
+  orderBy?: Prisma.ConsultationSymptomOrderByWithRelationInput | Prisma.ConsultationSymptomOrderByWithRelationInput[]
+  cursor?: Prisma.ConsultationSymptomWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ConsultationTreatmentScalarFieldEnum | Prisma.ConsultationTreatmentScalarFieldEnum[]
+  distinct?: Prisma.ConsultationSymptomScalarFieldEnum | Prisma.ConsultationSymptomScalarFieldEnum[]
 }
 
 /**
@@ -1872,9 +1848,33 @@ export type Consultation$documentArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Consultation.preMedication
+ * Consultation.treatments
  */
-export type Consultation$preMedicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Consultation$treatmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConsultationTreatment
+   */
+  select?: Prisma.ConsultationTreatmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConsultationTreatment
+   */
+  omit?: Prisma.ConsultationTreatmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsultationTreatmentInclude<ExtArgs> | null
+  where?: Prisma.ConsultationTreatmentWhereInput
+  orderBy?: Prisma.ConsultationTreatmentOrderByWithRelationInput | Prisma.ConsultationTreatmentOrderByWithRelationInput[]
+  cursor?: Prisma.ConsultationTreatmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsultationTreatmentScalarFieldEnum | Prisma.ConsultationTreatmentScalarFieldEnum[]
+}
+
+/**
+ * Consultation.premedication
+ */
+export type Consultation$premedicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Premedication
    */

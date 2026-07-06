@@ -206,8 +206,8 @@ export type AssistantWhereInput = {
   mobile?: Prisma.StringFilter<"Assistant"> | string
   createdAt?: Prisma.DateTimeFilter<"Assistant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assistant"> | Date | string
-  doctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
-  assistantModules?: Prisma.AssistantModuleListRelationFilter
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  assistantModule?: Prisma.AssistantModuleListRelationFilter
 }
 
 export type AssistantOrderByWithRelationInput = {
@@ -220,7 +220,7 @@ export type AssistantOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   doctor?: Prisma.doctorsOrderByWithRelationInput
-  assistantModules?: Prisma.AssistantModuleOrderByRelationAggregateInput
+  assistantModule?: Prisma.assistantModuleOrderByRelationAggregateInput
   _relevance?: Prisma.AssistantOrderByRelevanceInput
 }
 
@@ -236,8 +236,8 @@ export type AssistantWhereUniqueInput = Prisma.AtLeast<{
   mobile?: Prisma.StringFilter<"Assistant"> | string
   createdAt?: Prisma.DateTimeFilter<"Assistant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assistant"> | Date | string
-  doctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
-  assistantModules?: Prisma.AssistantModuleListRelationFilter
+  doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
+  assistantModule?: Prisma.AssistantModuleListRelationFilter
 }, "id" | "email">
 
 export type AssistantOrderByWithAggregationInput = {
@@ -276,8 +276,8 @@ export type AssistantCreateInput = {
   mobile: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  doctor?: Prisma.doctorsCreateNestedOneWithoutAssistantInput
-  assistantModules?: Prisma.AssistantModuleCreateNestedManyWithoutAssistantInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAssistantInput
+  assistantModule?: Prisma.assistantModuleCreateNestedManyWithoutAssistantInput
 }
 
 export type AssistantUncheckedCreateInput = {
@@ -289,7 +289,7 @@ export type AssistantUncheckedCreateInput = {
   mobile: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  assistantModules?: Prisma.AssistantModuleUncheckedCreateNestedManyWithoutAssistantInput
+  assistantModule?: Prisma.assistantModuleUncheckedCreateNestedManyWithoutAssistantInput
 }
 
 export type AssistantUpdateInput = {
@@ -300,8 +300,8 @@ export type AssistantUpdateInput = {
   mobile?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  doctor?: Prisma.doctorsUpdateOneWithoutAssistantNestedInput
-  assistantModules?: Prisma.AssistantModuleUpdateManyWithoutAssistantNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAssistantNestedInput
+  assistantModule?: Prisma.assistantModuleUpdateManyWithoutAssistantNestedInput
 }
 
 export type AssistantUncheckedUpdateInput = {
@@ -313,7 +313,7 @@ export type AssistantUncheckedUpdateInput = {
   mobile?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assistantModules?: Prisma.AssistantModuleUncheckedUpdateManyWithoutAssistantNestedInput
+  assistantModule?: Prisma.assistantModuleUncheckedUpdateManyWithoutAssistantNestedInput
 }
 
 export type AssistantCreateManyInput = {
@@ -444,18 +444,18 @@ export type AssistantUncheckedUpdateManyWithoutDoctorNestedInput = {
   deleteMany?: Prisma.AssistantScalarWhereInput | Prisma.AssistantScalarWhereInput[]
 }
 
-export type AssistantCreateNestedOneWithoutAssistantModulesInput = {
-  create?: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModulesInput, Prisma.AssistantUncheckedCreateWithoutAssistantModulesInput>
-  connectOrCreate?: Prisma.AssistantCreateOrConnectWithoutAssistantModulesInput
+export type AssistantCreateNestedOneWithoutAssistantModuleInput = {
+  create?: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModuleInput, Prisma.AssistantUncheckedCreateWithoutAssistantModuleInput>
+  connectOrCreate?: Prisma.AssistantCreateOrConnectWithoutAssistantModuleInput
   connect?: Prisma.AssistantWhereUniqueInput
 }
 
-export type AssistantUpdateOneRequiredWithoutAssistantModulesNestedInput = {
-  create?: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModulesInput, Prisma.AssistantUncheckedCreateWithoutAssistantModulesInput>
-  connectOrCreate?: Prisma.AssistantCreateOrConnectWithoutAssistantModulesInput
-  upsert?: Prisma.AssistantUpsertWithoutAssistantModulesInput
+export type AssistantUpdateOneRequiredWithoutAssistantModuleNestedInput = {
+  create?: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModuleInput, Prisma.AssistantUncheckedCreateWithoutAssistantModuleInput>
+  connectOrCreate?: Prisma.AssistantCreateOrConnectWithoutAssistantModuleInput
+  upsert?: Prisma.AssistantUpsertWithoutAssistantModuleInput
   connect?: Prisma.AssistantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AssistantUpdateToOneWithWhereWithoutAssistantModulesInput, Prisma.AssistantUpdateWithoutAssistantModulesInput>, Prisma.AssistantUncheckedUpdateWithoutAssistantModulesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssistantUpdateToOneWithWhereWithoutAssistantModuleInput, Prisma.AssistantUpdateWithoutAssistantModuleInput>, Prisma.AssistantUncheckedUpdateWithoutAssistantModuleInput>
 }
 
 export type AssistantCreateWithoutDoctorInput = {
@@ -466,7 +466,7 @@ export type AssistantCreateWithoutDoctorInput = {
   mobile: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  assistantModules?: Prisma.AssistantModuleCreateNestedManyWithoutAssistantInput
+  assistantModule?: Prisma.assistantModuleCreateNestedManyWithoutAssistantInput
 }
 
 export type AssistantUncheckedCreateWithoutDoctorInput = {
@@ -477,7 +477,7 @@ export type AssistantUncheckedCreateWithoutDoctorInput = {
   mobile: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  assistantModules?: Prisma.AssistantModuleUncheckedCreateNestedManyWithoutAssistantInput
+  assistantModule?: Prisma.assistantModuleUncheckedCreateNestedManyWithoutAssistantInput
 }
 
 export type AssistantCreateOrConnectWithoutDoctorInput = {
@@ -520,7 +520,7 @@ export type AssistantScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Assistant"> | Date | string
 }
 
-export type AssistantCreateWithoutAssistantModulesInput = {
+export type AssistantCreateWithoutAssistantModuleInput = {
   id?: string
   username: string
   password: string
@@ -528,10 +528,10 @@ export type AssistantCreateWithoutAssistantModulesInput = {
   mobile: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  doctor?: Prisma.doctorsCreateNestedOneWithoutAssistantInput
+  doctor: Prisma.doctorsCreateNestedOneWithoutAssistantInput
 }
 
-export type AssistantUncheckedCreateWithoutAssistantModulesInput = {
+export type AssistantUncheckedCreateWithoutAssistantModuleInput = {
   id?: string
   doctorId: string
   username: string
@@ -542,23 +542,23 @@ export type AssistantUncheckedCreateWithoutAssistantModulesInput = {
   updatedAt?: Date | string
 }
 
-export type AssistantCreateOrConnectWithoutAssistantModulesInput = {
+export type AssistantCreateOrConnectWithoutAssistantModuleInput = {
   where: Prisma.AssistantWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModulesInput, Prisma.AssistantUncheckedCreateWithoutAssistantModulesInput>
+  create: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModuleInput, Prisma.AssistantUncheckedCreateWithoutAssistantModuleInput>
 }
 
-export type AssistantUpsertWithoutAssistantModulesInput = {
-  update: Prisma.XOR<Prisma.AssistantUpdateWithoutAssistantModulesInput, Prisma.AssistantUncheckedUpdateWithoutAssistantModulesInput>
-  create: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModulesInput, Prisma.AssistantUncheckedCreateWithoutAssistantModulesInput>
+export type AssistantUpsertWithoutAssistantModuleInput = {
+  update: Prisma.XOR<Prisma.AssistantUpdateWithoutAssistantModuleInput, Prisma.AssistantUncheckedUpdateWithoutAssistantModuleInput>
+  create: Prisma.XOR<Prisma.AssistantCreateWithoutAssistantModuleInput, Prisma.AssistantUncheckedCreateWithoutAssistantModuleInput>
   where?: Prisma.AssistantWhereInput
 }
 
-export type AssistantUpdateToOneWithWhereWithoutAssistantModulesInput = {
+export type AssistantUpdateToOneWithWhereWithoutAssistantModuleInput = {
   where?: Prisma.AssistantWhereInput
-  data: Prisma.XOR<Prisma.AssistantUpdateWithoutAssistantModulesInput, Prisma.AssistantUncheckedUpdateWithoutAssistantModulesInput>
+  data: Prisma.XOR<Prisma.AssistantUpdateWithoutAssistantModuleInput, Prisma.AssistantUncheckedUpdateWithoutAssistantModuleInput>
 }
 
-export type AssistantUpdateWithoutAssistantModulesInput = {
+export type AssistantUpdateWithoutAssistantModuleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -566,10 +566,10 @@ export type AssistantUpdateWithoutAssistantModulesInput = {
   mobile?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  doctor?: Prisma.doctorsUpdateOneWithoutAssistantNestedInput
+  doctor?: Prisma.doctorsUpdateOneRequiredWithoutAssistantNestedInput
 }
 
-export type AssistantUncheckedUpdateWithoutAssistantModulesInput = {
+export type AssistantUncheckedUpdateWithoutAssistantModuleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -598,7 +598,7 @@ export type AssistantUpdateWithoutDoctorInput = {
   mobile?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assistantModules?: Prisma.AssistantModuleUpdateManyWithoutAssistantNestedInput
+  assistantModule?: Prisma.assistantModuleUpdateManyWithoutAssistantNestedInput
 }
 
 export type AssistantUncheckedUpdateWithoutDoctorInput = {
@@ -609,7 +609,7 @@ export type AssistantUncheckedUpdateWithoutDoctorInput = {
   mobile?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assistantModules?: Prisma.AssistantModuleUncheckedUpdateManyWithoutAssistantNestedInput
+  assistantModule?: Prisma.assistantModuleUncheckedUpdateManyWithoutAssistantNestedInput
 }
 
 export type AssistantUncheckedUpdateManyWithoutDoctorInput = {
@@ -628,11 +628,11 @@ export type AssistantUncheckedUpdateManyWithoutDoctorInput = {
  */
 
 export type AssistantCountOutputType = {
-  assistantModules: number
+  assistantModule: number
 }
 
 export type AssistantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  assistantModules?: boolean | AssistantCountOutputTypeCountAssistantModulesArgs
+  assistantModule?: boolean | AssistantCountOutputTypeCountAssistantModuleArgs
 }
 
 /**
@@ -648,8 +648,8 @@ export type AssistantCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
 /**
  * AssistantCountOutputType without action
  */
-export type AssistantCountOutputTypeCountAssistantModulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssistantModuleWhereInput
+export type AssistantCountOutputTypeCountAssistantModuleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assistantModuleWhereInput
 }
 
 
@@ -662,8 +662,8 @@ export type AssistantSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   mobile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  doctor?: boolean | Prisma.Assistant$doctorArgs<ExtArgs>
-  assistantModules?: boolean | Prisma.Assistant$assistantModulesArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  assistantModule?: boolean | Prisma.Assistant$assistantModuleArgs<ExtArgs>
   _count?: boolean | Prisma.AssistantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assistant"]>
 
@@ -682,16 +682,16 @@ export type AssistantSelectScalar = {
 
 export type AssistantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "doctorId" | "username" | "password" | "email" | "mobile" | "createdAt" | "updatedAt", ExtArgs["result"]["assistant"]>
 export type AssistantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  doctor?: boolean | Prisma.Assistant$doctorArgs<ExtArgs>
-  assistantModules?: boolean | Prisma.Assistant$assistantModulesArgs<ExtArgs>
+  doctor?: boolean | Prisma.doctorsDefaultArgs<ExtArgs>
+  assistantModule?: boolean | Prisma.Assistant$assistantModuleArgs<ExtArgs>
   _count?: boolean | Prisma.AssistantCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $AssistantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Assistant"
   objects: {
-    doctor: Prisma.$doctorsPayload<ExtArgs> | null
-    assistantModules: Prisma.$AssistantModulePayload<ExtArgs>[]
+    doctor: Prisma.$doctorsPayload<ExtArgs>
+    assistantModule: Prisma.$assistantModulePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1042,8 +1042,8 @@ readonly fields: AssistantFieldRefs;
  */
 export interface Prisma__AssistantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  doctor<T extends Prisma.Assistant$doctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assistant$doctorArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  assistantModules<T extends Prisma.Assistant$assistantModulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assistant$assistantModulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assistantModule<T extends Prisma.Assistant$assistantModuleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assistant$assistantModuleArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1424,43 +1424,24 @@ export type AssistantDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Assistant.doctor
+ * Assistant.assistantModule
  */
-export type Assistant$doctorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Assistant$assistantModuleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the doctors
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.doctorsSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the doctors
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.doctorsOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.doctorsInclude<ExtArgs> | null
-  where?: Prisma.doctorsWhereInput
-}
-
-/**
- * Assistant.assistantModules
- */
-export type Assistant$assistantModulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AssistantModule
-   */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AssistantModule
-   */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
-  where?: Prisma.AssistantModuleWhereInput
-  orderBy?: Prisma.AssistantModuleOrderByWithRelationInput | Prisma.AssistantModuleOrderByWithRelationInput[]
-  cursor?: Prisma.AssistantModuleWhereUniqueInput
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
+  where?: Prisma.assistantModuleWhereInput
+  orderBy?: Prisma.assistantModuleOrderByWithRelationInput | Prisma.assistantModuleOrderByWithRelationInput[]
+  cursor?: Prisma.assistantModuleWhereUniqueInput
   take?: number
   skip?: number
   distinct?: Prisma.AssistantModuleScalarFieldEnum | Prisma.AssistantModuleScalarFieldEnum[]

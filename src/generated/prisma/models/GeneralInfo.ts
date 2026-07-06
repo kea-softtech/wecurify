@@ -346,7 +346,7 @@ export type GeneralInfoScalarWhereWithAggregatesInput = {
 }
 
 export type GeneralInfoCreateInput = {
-  id?: string
+  id: string
   age: number
   temp: runtime.Decimal | runtime.DecimalJsLike | number | string
   bp: string
@@ -359,7 +359,7 @@ export type GeneralInfoCreateInput = {
 }
 
 export type GeneralInfoUncheckedCreateInput = {
-  id?: string
+  id: string
   age: number
   temp: runtime.Decimal | runtime.DecimalJsLike | number | string
   bp: string
@@ -398,7 +398,7 @@ export type GeneralInfoUncheckedUpdateInput = {
 }
 
 export type GeneralInfoCreateManyInput = {
-  id?: string
+  id: string
   age: number
   temp: runtime.Decimal | runtime.DecimalJsLike | number | string
   bp: string
@@ -536,7 +536,7 @@ export type GeneralInfoUncheckedUpdateOneWithoutAppointmentNestedInput = {
 }
 
 export type GeneralInfoCreateWithoutAppointmentInput = {
-  id?: string
+  id: string
   age: number
   temp: runtime.Decimal | runtime.DecimalJsLike | number | string
   bp: string
@@ -548,7 +548,7 @@ export type GeneralInfoCreateWithoutAppointmentInput = {
 }
 
 export type GeneralInfoUncheckedCreateWithoutAppointmentInput = {
-  id?: string
+  id: string
   age: number
   temp: runtime.Decimal | runtime.DecimalJsLike | number | string
   bp: string

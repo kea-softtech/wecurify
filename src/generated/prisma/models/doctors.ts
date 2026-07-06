@@ -264,9 +264,7 @@ export type doctorsWhereInput = {
   parentDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
   childDoctors?: Prisma.DoctorsListRelationFilter
   labs?: Prisma.LaboratoryListRelationFilter
-  labs?: Prisma.LaboratoryListRelationFilter
   labwork?: Prisma.LaboratoryWorkListRelationFilter
-  consultationTreatment?: Prisma.ConsultationTreatmentListRelationFilter
   work?: Prisma.WorkListRelationFilter
 }
 
@@ -295,9 +293,7 @@ export type doctorsOrderByWithRelationInput = {
   parentDoctor?: Prisma.doctorsOrderByWithRelationInput
   childDoctors?: Prisma.doctorsOrderByRelationAggregateInput
   labs?: Prisma.LaboratoryOrderByRelationAggregateInput
-  labs?: Prisma.LaboratoryOrderByRelationAggregateInput
   labwork?: Prisma.LaboratoryWorkOrderByRelationAggregateInput
-  consultationTreatment?: Prisma.ConsultationTreatmentOrderByRelationAggregateInput
   work?: Prisma.WorkOrderByRelationAggregateInput
   _relevance?: Prisma.doctorsOrderByRelevanceInput
 }
@@ -330,9 +326,7 @@ export type doctorsWhereUniqueInput = Prisma.AtLeast<{
   parentDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
   childDoctors?: Prisma.DoctorsListRelationFilter
   labs?: Prisma.LaboratoryListRelationFilter
-  labs?: Prisma.LaboratoryListRelationFilter
   labwork?: Prisma.LaboratoryWorkListRelationFilter
-  consultationTreatment?: Prisma.ConsultationTreatmentListRelationFilter
   work?: Prisma.WorkListRelationFilter
 }, "id" | "mobile">
 
@@ -400,9 +394,7 @@ export type doctorsCreateInput = {
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
 }
 
@@ -430,12 +422,7 @@ export type doctorsUncheckedCreateInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
 }
 
@@ -463,9 +450,7 @@ export type doctorsUpdateInput = {
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
 }
 
@@ -493,12 +478,7 @@ export type doctorsUncheckedUpdateInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
 }
 
@@ -833,38 +813,6 @@ export type doctorsUpdateOneRequiredWithoutAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.doctorsUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.doctorsUpdateWithoutAppointmentsInput>, Prisma.doctorsUncheckedUpdateWithoutAppointmentsInput>
 }
 
-export type doctorsCreateNestedOneWithoutConsultationTreatmentInput = {
-  create?: Prisma.XOR<Prisma.doctorsCreateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedCreateWithoutConsultationTreatmentInput>
-  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutConsultationTreatmentInput
-  connect?: Prisma.doctorsWhereUniqueInput
-}
-
-export type doctorsUpdateOneWithoutConsultationTreatmentNestedInput = {
-  create?: Prisma.XOR<Prisma.doctorsCreateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedCreateWithoutConsultationTreatmentInput>
-  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutConsultationTreatmentInput
-  upsert?: Prisma.doctorsUpsertWithoutConsultationTreatmentInput
-  disconnect?: Prisma.doctorsWhereInput | boolean
-  delete?: Prisma.doctorsWhereInput | boolean
-  connect?: Prisma.doctorsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.doctorsUpdateToOneWithWhereWithoutConsultationTreatmentInput, Prisma.doctorsUpdateWithoutConsultationTreatmentInput>, Prisma.doctorsUncheckedUpdateWithoutConsultationTreatmentInput>
-}
-
-export type doctorsCreateNestedOneWithoutAssistantInput = {
-  create?: Prisma.XOR<Prisma.doctorsCreateWithoutAssistantInput, Prisma.doctorsUncheckedCreateWithoutAssistantInput>
-  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutAssistantInput
-  connect?: Prisma.doctorsWhereUniqueInput
-}
-
-export type doctorsUpdateOneWithoutAssistantNestedInput = {
-  create?: Prisma.XOR<Prisma.doctorsCreateWithoutAssistantInput, Prisma.doctorsUncheckedCreateWithoutAssistantInput>
-  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutAssistantInput
-  upsert?: Prisma.doctorsUpsertWithoutAssistantInput
-  disconnect?: Prisma.doctorsWhereInput | boolean
-  delete?: Prisma.doctorsWhereInput | boolean
-  connect?: Prisma.doctorsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.doctorsUpdateToOneWithWhereWithoutAssistantInput, Prisma.doctorsUpdateWithoutAssistantInput>, Prisma.doctorsUncheckedUpdateWithoutAssistantInput>
-}
-
 export type doctorsCreateWithoutClinicsInput = {
   id?: string
   mobile: string
@@ -888,9 +836,7 @@ export type doctorsCreateWithoutClinicsInput = {
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
 }
 
@@ -917,9 +863,7 @@ export type doctorsUncheckedCreateWithoutClinicsInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
 }
 
@@ -962,9 +906,7 @@ export type doctorsUpdateWithoutClinicsInput = {
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
 }
 
@@ -991,9 +933,7 @@ export type doctorsUncheckedUpdateWithoutClinicsInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
 }
 
@@ -1020,12 +960,7 @@ export type doctorsCreateWithoutChildDoctorsInput = {
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
   labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
 }
 
@@ -1052,11 +987,7 @@ export type doctorsUncheckedCreateWithoutChildDoctorsInput = {
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
 }
 
@@ -1088,12 +1019,7 @@ export type doctorsCreateWithoutParentDoctorInput = {
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
 }
 
@@ -1120,12 +1046,7 @@ export type doctorsUncheckedCreateWithoutParentDoctorInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
 }
 
@@ -1173,12 +1094,7 @@ export type doctorsUpdateWithoutChildDoctorsInput = {
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
   labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
 }
 
@@ -1205,11 +1121,7 @@ export type doctorsUncheckedUpdateWithoutChildDoctorsInput = {
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
 }
 
@@ -1264,542 +1176,6 @@ export type doctorsCreateWithoutAssistantInput = {
   personalEmail?: string | null
   photo?: string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutDoctorEducationsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutDoctorEducationsInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedCreateWithoutDoctorEducationsInput>
-}
-
-export type doctorsUpsertWithoutDoctorEducationsInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedUpdateWithoutDoctorEducationsInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedCreateWithoutDoctorEducationsInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutDoctorEducationsInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedUpdateWithoutDoctorEducationsInput>
-}
-
-export type doctorsUpdateWithoutDoctorEducationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutDoctorEducationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutDoctorExperiencesInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutDoctorExperiencesInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutDoctorExperiencesInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedCreateWithoutDoctorExperiencesInput>
-}
-
-export type doctorsUpsertWithoutDoctorExperiencesInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorExperiencesInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedCreateWithoutDoctorExperiencesInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutDoctorExperiencesInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorExperiencesInput>
-}
-
-export type doctorsUpdateWithoutDoctorExperiencesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutDoctorExperiencesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutTreatmentsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutTreatmentsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutTreatmentsInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutTreatmentsInput, Prisma.doctorsUncheckedCreateWithoutTreatmentsInput>
-}
-
-export type doctorsUpsertWithoutTreatmentsInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutTreatmentsInput, Prisma.doctorsUncheckedUpdateWithoutTreatmentsInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutTreatmentsInput, Prisma.doctorsUncheckedCreateWithoutTreatmentsInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutTreatmentsInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutTreatmentsInput, Prisma.doctorsUncheckedUpdateWithoutTreatmentsInput>
-}
-
-export type doctorsUpdateWithoutTreatmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutTreatmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutDoctorMedicinesInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutDoctorMedicinesInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutDoctorMedicinesInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedCreateWithoutDoctorMedicinesInput>
-}
-
-export type doctorsUpsertWithoutDoctorMedicinesInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorMedicinesInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedCreateWithoutDoctorMedicinesInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutDoctorMedicinesInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorMedicinesInput>
-}
-
-export type doctorsUpdateWithoutDoctorMedicinesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutDoctorMedicinesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutWorkInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
@@ -1809,674 +1185,6 @@ export type doctorsCreateWithoutWorkInput = {
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutWorkInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutWorkInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutWorkInput, Prisma.doctorsUncheckedCreateWithoutWorkInput>
-}
-
-export type doctorsUpsertWithoutWorkInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutWorkInput, Prisma.doctorsUncheckedUpdateWithoutWorkInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutWorkInput, Prisma.doctorsUncheckedCreateWithoutWorkInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutWorkInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutWorkInput, Prisma.doctorsUncheckedUpdateWithoutWorkInput>
-}
-
-export type doctorsUpdateWithoutWorkInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutWorkInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-}
-
-export type doctorsCreateWithoutLabsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutLabsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutLabsInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabsInput, Prisma.doctorsUncheckedCreateWithoutLabsInput>
-}
-
-export type doctorsUpsertWithoutLabsInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutLabsInput, Prisma.doctorsUncheckedUpdateWithoutLabsInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabsInput, Prisma.doctorsUncheckedCreateWithoutLabsInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutLabsInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutLabsInput, Prisma.doctorsUncheckedUpdateWithoutLabsInput>
-}
-
-export type doctorsUpdateWithoutLabsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutLabsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutLabworkInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutLabworkInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutLabworkInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabworkInput, Prisma.doctorsUncheckedCreateWithoutLabworkInput>
-}
-
-export type doctorsUpsertWithoutLabworkInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutLabworkInput, Prisma.doctorsUncheckedUpdateWithoutLabworkInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabworkInput, Prisma.doctorsUncheckedCreateWithoutLabworkInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutLabworkInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutLabworkInput, Prisma.doctorsUncheckedUpdateWithoutLabworkInput>
-}
-
-export type doctorsUpdateWithoutLabworkInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutLabworkInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutAppointmentsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutAppointmentsInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutAppointmentsInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutAppointmentsInput, Prisma.doctorsUncheckedCreateWithoutAppointmentsInput>
-}
-
-export type doctorsUpsertWithoutAppointmentsInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutAppointmentsInput, Prisma.doctorsUncheckedUpdateWithoutAppointmentsInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutAppointmentsInput, Prisma.doctorsUncheckedCreateWithoutAppointmentsInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutAppointmentsInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutAppointmentsInput, Prisma.doctorsUncheckedUpdateWithoutAppointmentsInput>
-}
-
-export type doctorsUpdateWithoutAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutConsultationTreatmentInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsUncheckedCreateWithoutConsultationTreatmentInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  parentDoctorId?: string | null
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
-  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
-  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
-}
-
-export type doctorsCreateOrConnectWithoutConsultationTreatmentInput = {
-  where: Prisma.doctorsWhereUniqueInput
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedCreateWithoutConsultationTreatmentInput>
-}
-
-export type doctorsUpsertWithoutConsultationTreatmentInput = {
-  update: Prisma.XOR<Prisma.doctorsUpdateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedUpdateWithoutConsultationTreatmentInput>
-  create: Prisma.XOR<Prisma.doctorsCreateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedCreateWithoutConsultationTreatmentInput>
-  where?: Prisma.doctorsWhereInput
-}
-
-export type doctorsUpdateToOneWithWhereWithoutConsultationTreatmentInput = {
-  where?: Prisma.doctorsWhereInput
-  data: Prisma.XOR<Prisma.doctorsUpdateWithoutConsultationTreatmentInput, Prisma.doctorsUncheckedUpdateWithoutConsultationTreatmentInput>
-}
-
-export type doctorsUpdateWithoutConsultationTreatmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsUncheckedUpdateWithoutConsultationTreatmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  mobile?: Prisma.StringFieldUpdateOperationsInput | string
-  mpin?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
-  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
-  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
-  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
-}
-
-export type doctorsCreateWithoutAssistantInput = {
-  id?: string
-  mobile: string
-  mpin: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  role?: $Enums.Role
-  address?: string | null
-  bio?: string | null
-  gender?: string | null
-  name?: string | null
-  namespace?: string | null
-  personalEmail?: string | null
-  photo?: string | null
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
-  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
-  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
-  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
-  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
-  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
-  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
-  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
-  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
-  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
 }
 
@@ -2504,7 +1212,6 @@ export type doctorsUncheckedCreateWithoutAssistantInput = {
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput
   work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
 }
 
@@ -2548,7 +1255,6 @@ export type doctorsUpdateWithoutAssistantInput = {
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
 }
 
@@ -2576,7 +1282,998 @@ export type doctorsUncheckedUpdateWithoutAssistantInput = {
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutDoctorEducationsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutDoctorEducationsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutDoctorEducationsInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedCreateWithoutDoctorEducationsInput>
+}
+
+export type doctorsUpsertWithoutDoctorEducationsInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedUpdateWithoutDoctorEducationsInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedCreateWithoutDoctorEducationsInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutDoctorEducationsInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorEducationsInput, Prisma.doctorsUncheckedUpdateWithoutDoctorEducationsInput>
+}
+
+export type doctorsUpdateWithoutDoctorEducationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutDoctorEducationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutDoctorExperiencesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutDoctorExperiencesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutDoctorExperiencesInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedCreateWithoutDoctorExperiencesInput>
+}
+
+export type doctorsUpsertWithoutDoctorExperiencesInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorExperiencesInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedCreateWithoutDoctorExperiencesInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutDoctorExperiencesInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorExperiencesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorExperiencesInput>
+}
+
+export type doctorsUpdateWithoutDoctorExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutDoctorExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutTreatmentsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutTreatmentsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutTreatmentsInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutTreatmentsInput, Prisma.doctorsUncheckedCreateWithoutTreatmentsInput>
+}
+
+export type doctorsUpsertWithoutTreatmentsInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutTreatmentsInput, Prisma.doctorsUncheckedUpdateWithoutTreatmentsInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutTreatmentsInput, Prisma.doctorsUncheckedCreateWithoutTreatmentsInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutTreatmentsInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutTreatmentsInput, Prisma.doctorsUncheckedUpdateWithoutTreatmentsInput>
+}
+
+export type doctorsUpdateWithoutTreatmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutTreatmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutDoctorMedicinesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutDoctorMedicinesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutDoctorMedicinesInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedCreateWithoutDoctorMedicinesInput>
+}
+
+export type doctorsUpsertWithoutDoctorMedicinesInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorMedicinesInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedCreateWithoutDoctorMedicinesInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutDoctorMedicinesInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutDoctorMedicinesInput, Prisma.doctorsUncheckedUpdateWithoutDoctorMedicinesInput>
+}
+
+export type doctorsUpdateWithoutDoctorMedicinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutDoctorMedicinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutWorkInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutWorkInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutWorkInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutWorkInput, Prisma.doctorsUncheckedCreateWithoutWorkInput>
+}
+
+export type doctorsUpsertWithoutWorkInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutWorkInput, Prisma.doctorsUncheckedUpdateWithoutWorkInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutWorkInput, Prisma.doctorsUncheckedCreateWithoutWorkInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutWorkInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutWorkInput, Prisma.doctorsUncheckedUpdateWithoutWorkInput>
+}
+
+export type doctorsUpdateWithoutWorkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutWorkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutLabsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutLabsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutLabsInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabsInput, Prisma.doctorsUncheckedCreateWithoutLabsInput>
+}
+
+export type doctorsUpsertWithoutLabsInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutLabsInput, Prisma.doctorsUncheckedUpdateWithoutLabsInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabsInput, Prisma.doctorsUncheckedCreateWithoutLabsInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutLabsInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutLabsInput, Prisma.doctorsUncheckedUpdateWithoutLabsInput>
+}
+
+export type doctorsUpdateWithoutLabsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutLabsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutLabworkInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutLabworkInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutLabworkInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabworkInput, Prisma.doctorsUncheckedCreateWithoutLabworkInput>
+}
+
+export type doctorsUpsertWithoutLabworkInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutLabworkInput, Prisma.doctorsUncheckedUpdateWithoutLabworkInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutLabworkInput, Prisma.doctorsUncheckedCreateWithoutLabworkInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutLabworkInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutLabworkInput, Prisma.doctorsUncheckedUpdateWithoutLabworkInput>
+}
+
+export type doctorsUpdateWithoutLabworkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutLabworkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsCreateWithoutAppointmentsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutAppointmentsInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutAppointmentsInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutAppointmentsInput, Prisma.doctorsUncheckedCreateWithoutAppointmentsInput>
+}
+
+export type doctorsUpsertWithoutAppointmentsInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutAppointmentsInput, Prisma.doctorsUncheckedUpdateWithoutAppointmentsInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutAppointmentsInput, Prisma.doctorsUncheckedCreateWithoutAppointmentsInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutAppointmentsInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutAppointmentsInput, Prisma.doctorsUncheckedUpdateWithoutAppointmentsInput>
+}
+
+export type doctorsUpdateWithoutAppointmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutAppointmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
   work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
 }
 
@@ -2619,12 +2316,7 @@ export type doctorsUpdateWithoutParentDoctorInput = {
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
 }
 
@@ -2651,12 +2343,7 @@ export type doctorsUncheckedUpdateWithoutParentDoctorInput = {
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
-  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
-  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
-  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
-  consultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput
   work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
 }
 
@@ -2691,12 +2378,7 @@ export type DoctorsCountOutputType = {
   doctorExperiences: number
   childDoctors: number
   labs: number
-  doctorEducations: number
-  doctorExperiences: number
-  childDoctors: number
-  labs: number
   labwork: number
-  consultationTreatment: number
   work: number
 }
 
@@ -2710,12 +2392,7 @@ export type DoctorsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   doctorExperiences?: boolean | DoctorsCountOutputTypeCountDoctorExperiencesArgs
   childDoctors?: boolean | DoctorsCountOutputTypeCountChildDoctorsArgs
   labs?: boolean | DoctorsCountOutputTypeCountLabsArgs
-  doctorEducations?: boolean | DoctorsCountOutputTypeCountDoctorEducationsArgs
-  doctorExperiences?: boolean | DoctorsCountOutputTypeCountDoctorExperiencesArgs
-  childDoctors?: boolean | DoctorsCountOutputTypeCountChildDoctorsArgs
-  labs?: boolean | DoctorsCountOutputTypeCountLabsArgs
   labwork?: boolean | DoctorsCountOutputTypeCountLabworkArgs
-  consultationTreatment?: boolean | DoctorsCountOutputTypeCountConsultationTreatmentArgs
   work?: boolean | DoctorsCountOutputTypeCountWorkArgs
 }
 
@@ -2795,15 +2472,8 @@ export type DoctorsCountOutputTypeCountLabsArgs<ExtArgs extends runtime.Types.Ex
 /**
  * DoctorsCountOutputType without action
  */
-export type DoctorsCountOutputTypeCountDoctorExperiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DoctorExperienceWhereInput
-}
-
-/**
- * DoctorsCountOutputType without action
- */
-export type DoctorsCountOutputTypeCountConsultationTreatmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ConsultationTreatmentWhereInput
+export type DoctorsCountOutputTypeCountLabworkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LaboratoryWorkWhereInput
 }
 
 /**
@@ -2839,9 +2509,7 @@ export type doctorsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   parentDoctor?: boolean | Prisma.doctors$parentDoctorArgs<ExtArgs>
   childDoctors?: boolean | Prisma.doctors$childDoctorsArgs<ExtArgs>
   labs?: boolean | Prisma.doctors$labsArgs<ExtArgs>
-  labs?: boolean | Prisma.doctors$labsArgs<ExtArgs>
   labwork?: boolean | Prisma.doctors$labworkArgs<ExtArgs>
-  consultationTreatment?: boolean | Prisma.doctors$consultationTreatmentArgs<ExtArgs>
   work?: boolean | Prisma.doctors$workArgs<ExtArgs>
   _count?: boolean | Prisma.DoctorsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["doctors"]>
@@ -2877,9 +2545,7 @@ export type doctorsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   parentDoctor?: boolean | Prisma.doctors$parentDoctorArgs<ExtArgs>
   childDoctors?: boolean | Prisma.doctors$childDoctorsArgs<ExtArgs>
   labs?: boolean | Prisma.doctors$labsArgs<ExtArgs>
-  labs?: boolean | Prisma.doctors$labsArgs<ExtArgs>
   labwork?: boolean | Prisma.doctors$labworkArgs<ExtArgs>
-  consultationTreatment?: boolean | Prisma.doctors$consultationTreatmentArgs<ExtArgs>
   work?: boolean | Prisma.doctors$workArgs<ExtArgs>
   _count?: boolean | Prisma.DoctorsCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2897,9 +2563,7 @@ export type $doctorsPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     parentDoctor: Prisma.$doctorsPayload<ExtArgs> | null
     childDoctors: Prisma.$doctorsPayload<ExtArgs>[]
     labs: Prisma.$LaboratoryPayload<ExtArgs>[]
-    labs: Prisma.$LaboratoryPayload<ExtArgs>[]
     labwork: Prisma.$LaboratoryWorkPayload<ExtArgs>[]
-    consultationTreatment: Prisma.$ConsultationTreatmentPayload<ExtArgs>[]
     work: Prisma.$WorkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -3267,9 +2931,7 @@ export interface Prisma__doctorsClient<T, Null = never, ExtArgs extends runtime.
   parentDoctor<T extends Prisma.doctors$parentDoctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$parentDoctorArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   childDoctors<T extends Prisma.doctors$childDoctorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$childDoctorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labs<T extends Prisma.doctors$labsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$labsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  labs<T extends Prisma.doctors$labsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$labsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labwork<T extends Prisma.doctors$labworkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$labworkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaboratoryWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  consultationTreatment<T extends Prisma.doctors$consultationTreatmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$consultationTreatmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsultationTreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   work<T extends Prisma.doctors$workArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$workArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3658,29 +3320,19 @@ export type doctorsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 /**
  * doctors.appointments
- * doctors.appointments
  */
 export type doctors$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-export type doctors$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Appointment
    * Select specific fields to fetch from the Appointment
    */
   select?: Prisma.AppointmentSelect<ExtArgs> | null
-  select?: Prisma.AppointmentSelect<ExtArgs> | null
   /**
    * Omit specific fields from the Appointment
-   * Omit specific fields from the Appointment
    */
-  omit?: Prisma.AppointmentOmit<ExtArgs> | null
   omit?: Prisma.AppointmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AppointmentInclude<ExtArgs> | null
-  where?: Prisma.AppointmentWhereInput
-  orderBy?: Prisma.AppointmentOrderByWithRelationInput | Prisma.AppointmentOrderByWithRelationInput[]
-  cursor?: Prisma.AppointmentWhereUniqueInput
   include?: Prisma.AppointmentInclude<ExtArgs> | null
   where?: Prisma.AppointmentWhereInput
   orderBy?: Prisma.AppointmentOrderByWithRelationInput | Prisma.AppointmentOrderByWithRelationInput[]
@@ -3879,29 +3531,19 @@ export type doctors$childDoctorsArgs<ExtArgs extends runtime.Types.Extensions.In
 
 /**
  * doctors.labs
- * doctors.labs
  */
 export type doctors$labsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-export type doctors$labsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Laboratory
    * Select specific fields to fetch from the Laboratory
    */
   select?: Prisma.LaboratorySelect<ExtArgs> | null
-  select?: Prisma.LaboratorySelect<ExtArgs> | null
   /**
    * Omit specific fields from the Laboratory
-   * Omit specific fields from the Laboratory
    */
-  omit?: Prisma.LaboratoryOmit<ExtArgs> | null
   omit?: Prisma.LaboratoryOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LaboratoryInclude<ExtArgs> | null
-  where?: Prisma.LaboratoryWhereInput
-  orderBy?: Prisma.LaboratoryOrderByWithRelationInput | Prisma.LaboratoryOrderByWithRelationInput[]
-  cursor?: Prisma.LaboratoryWhereUniqueInput
   include?: Prisma.LaboratoryInclude<ExtArgs> | null
   where?: Prisma.LaboratoryWhereInput
   orderBy?: Prisma.LaboratoryOrderByWithRelationInput | Prisma.LaboratoryOrderByWithRelationInput[]
@@ -3933,30 +3575,6 @@ export type doctors$labworkArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.LaboratoryWorkScalarFieldEnum | Prisma.LaboratoryWorkScalarFieldEnum[]
-}
-
-/**
- * doctors.consultationTreatment
- */
-export type doctors$consultationTreatmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ConsultationTreatment
-   */
-  select?: Prisma.ConsultationTreatmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ConsultationTreatment
-   */
-  omit?: Prisma.ConsultationTreatmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ConsultationTreatmentInclude<ExtArgs> | null
-  where?: Prisma.ConsultationTreatmentWhereInput
-  orderBy?: Prisma.ConsultationTreatmentOrderByWithRelationInput | Prisma.ConsultationTreatmentOrderByWithRelationInput[]
-  cursor?: Prisma.ConsultationTreatmentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ConsultationTreatmentScalarFieldEnum | Prisma.ConsultationTreatmentScalarFieldEnum[]
 }
 
 /**

@@ -4,7 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 /*
- * This file exports the `AssistantModule` model and its related types.
+ * This file exports the `assistantModule` model and its related types.
  *
  * 🟢 You can import this file directly.
  */
@@ -13,10 +13,10 @@ import type * as $Enums from "../enums"
 import type * as Prisma from "../internal/prismaNamespace"
 
 /**
- * Model AssistantModule
+ * Model assistantModule
  * 
  */
-export type AssistantModuleModel = runtime.Types.Result.DefaultSelection<Prisma.$AssistantModulePayload>
+export type assistantModuleModel = runtime.Types.Result.DefaultSelection<Prisma.$assistantModulePayload>
 
 export type AggregateAssistantModule = {
   _count: AssistantModuleCountAggregateOutputType | null
@@ -65,37 +65,37 @@ export type AssistantModuleCountAggregateInputType = {
 
 export type AssistantModuleAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which AssistantModule to aggregate.
+   * Filter which assistantModule to aggregate.
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of AssistantModules to fetch.
+   * Determine the order of assistantModules to fetch.
    */
-  orderBy?: Prisma.AssistantModuleOrderByWithRelationInput | Prisma.AssistantModuleOrderByWithRelationInput[]
+  orderBy?: Prisma.assistantModuleOrderByWithRelationInput | Prisma.assistantModuleOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
    * Sets the start position
    */
-  cursor?: Prisma.AssistantModuleWhereUniqueInput
+  cursor?: Prisma.assistantModuleWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` AssistantModules from the position of the cursor.
+   * Take `±n` assistantModules from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` AssistantModules.
+   * Skip the first `n` assistantModules.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Count returned AssistantModules
+   * Count returned assistantModules
   **/
   _count?: true | AssistantModuleCountAggregateInputType
   /**
@@ -123,11 +123,11 @@ export type GetAssistantModuleAggregateType<T extends AssistantModuleAggregateAr
 
 
 
-export type AssistantModuleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssistantModuleWhereInput
-  orderBy?: Prisma.AssistantModuleOrderByWithAggregationInput | Prisma.AssistantModuleOrderByWithAggregationInput[]
+export type assistantModuleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assistantModuleWhereInput
+  orderBy?: Prisma.assistantModuleOrderByWithAggregationInput | Prisma.assistantModuleOrderByWithAggregationInput[]
   by: Prisma.AssistantModuleScalarFieldEnum[] | Prisma.AssistantModuleScalarFieldEnum
-  having?: Prisma.AssistantModuleScalarWhereWithAggregatesInput
+  having?: Prisma.assistantModuleScalarWhereWithAggregatesInput
   take?: number
   skip?: number
   _count?: AssistantModuleCountAggregateInputType | true
@@ -144,7 +144,7 @@ export type AssistantModuleGroupByOutputType = {
   _max: AssistantModuleMaxAggregateOutputType | null
 }
 
-type GetAssistantModuleGroupByPayload<T extends AssistantModuleGroupByArgs> = Prisma.PrismaPromise<
+type GetAssistantModuleGroupByPayload<T extends assistantModuleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AssistantModuleGroupByOutputType, T['by']> &
       {
@@ -159,369 +159,369 @@ type GetAssistantModuleGroupByPayload<T extends AssistantModuleGroupByArgs> = Pr
 
 
 
-export type AssistantModuleWhereInput = {
-  AND?: Prisma.AssistantModuleWhereInput | Prisma.AssistantModuleWhereInput[]
-  OR?: Prisma.AssistantModuleWhereInput[]
-  NOT?: Prisma.AssistantModuleWhereInput | Prisma.AssistantModuleWhereInput[]
-  id?: Prisma.StringFilter<"AssistantModule"> | string
-  assistantId?: Prisma.StringFilter<"AssistantModule"> | string
-  moduleId?: Prisma.StringFilter<"AssistantModule"> | string
+export type assistantModuleWhereInput = {
+  AND?: Prisma.assistantModuleWhereInput | Prisma.assistantModuleWhereInput[]
+  OR?: Prisma.assistantModuleWhereInput[]
+  NOT?: Prisma.assistantModuleWhereInput | Prisma.assistantModuleWhereInput[]
+  id?: Prisma.StringFilter<"assistantModule"> | string
+  assistantId?: Prisma.StringFilter<"assistantModule"> | string
+  moduleId?: Prisma.StringFilter<"assistantModule"> | string
   assistant?: Prisma.XOR<Prisma.AssistantScalarRelationFilter, Prisma.AssistantWhereInput>
-  module?: Prisma.XOR<Prisma.AccessModuleScalarRelationFilter, Prisma.AccessModuleWhereInput>
+  accessModules?: Prisma.XOR<Prisma.AccessModuleScalarRelationFilter, Prisma.AccessModuleWhereInput>
 }
 
-export type AssistantModuleOrderByWithRelationInput = {
+export type assistantModuleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   assistantId?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   assistant?: Prisma.AssistantOrderByWithRelationInput
-  module?: Prisma.AccessModuleOrderByWithRelationInput
-  _relevance?: Prisma.AssistantModuleOrderByRelevanceInput
+  accessModules?: Prisma.AccessModuleOrderByWithRelationInput
+  _relevance?: Prisma.assistantModuleOrderByRelevanceInput
 }
 
-export type AssistantModuleWhereUniqueInput = Prisma.AtLeast<{
+export type assistantModuleWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  assistantId_moduleId?: Prisma.AssistantModuleAssistantIdModuleIdCompoundUniqueInput
-  AND?: Prisma.AssistantModuleWhereInput | Prisma.AssistantModuleWhereInput[]
-  OR?: Prisma.AssistantModuleWhereInput[]
-  NOT?: Prisma.AssistantModuleWhereInput | Prisma.AssistantModuleWhereInput[]
-  assistantId?: Prisma.StringFilter<"AssistantModule"> | string
-  moduleId?: Prisma.StringFilter<"AssistantModule"> | string
+  assistantId_moduleId?: Prisma.assistantModuleAssistantIdModuleIdCompoundUniqueInput
+  AND?: Prisma.assistantModuleWhereInput | Prisma.assistantModuleWhereInput[]
+  OR?: Prisma.assistantModuleWhereInput[]
+  NOT?: Prisma.assistantModuleWhereInput | Prisma.assistantModuleWhereInput[]
+  assistantId?: Prisma.StringFilter<"assistantModule"> | string
+  moduleId?: Prisma.StringFilter<"assistantModule"> | string
   assistant?: Prisma.XOR<Prisma.AssistantScalarRelationFilter, Prisma.AssistantWhereInput>
-  module?: Prisma.XOR<Prisma.AccessModuleScalarRelationFilter, Prisma.AccessModuleWhereInput>
+  accessModules?: Prisma.XOR<Prisma.AccessModuleScalarRelationFilter, Prisma.AccessModuleWhereInput>
 }, "id" | "assistantId_moduleId">
 
-export type AssistantModuleOrderByWithAggregationInput = {
+export type assistantModuleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   assistantId?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
-  _count?: Prisma.AssistantModuleCountOrderByAggregateInput
-  _max?: Prisma.AssistantModuleMaxOrderByAggregateInput
-  _min?: Prisma.AssistantModuleMinOrderByAggregateInput
+  _count?: Prisma.assistantModuleCountOrderByAggregateInput
+  _max?: Prisma.assistantModuleMaxOrderByAggregateInput
+  _min?: Prisma.assistantModuleMinOrderByAggregateInput
 }
 
-export type AssistantModuleScalarWhereWithAggregatesInput = {
-  AND?: Prisma.AssistantModuleScalarWhereWithAggregatesInput | Prisma.AssistantModuleScalarWhereWithAggregatesInput[]
-  OR?: Prisma.AssistantModuleScalarWhereWithAggregatesInput[]
-  NOT?: Prisma.AssistantModuleScalarWhereWithAggregatesInput | Prisma.AssistantModuleScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"AssistantModule"> | string
-  assistantId?: Prisma.StringWithAggregatesFilter<"AssistantModule"> | string
-  moduleId?: Prisma.StringWithAggregatesFilter<"AssistantModule"> | string
+export type assistantModuleScalarWhereWithAggregatesInput = {
+  AND?: Prisma.assistantModuleScalarWhereWithAggregatesInput | Prisma.assistantModuleScalarWhereWithAggregatesInput[]
+  OR?: Prisma.assistantModuleScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.assistantModuleScalarWhereWithAggregatesInput | Prisma.assistantModuleScalarWhereWithAggregatesInput[]
+  id?: Prisma.StringWithAggregatesFilter<"assistantModule"> | string
+  assistantId?: Prisma.StringWithAggregatesFilter<"assistantModule"> | string
+  moduleId?: Prisma.StringWithAggregatesFilter<"assistantModule"> | string
 }
 
-export type AssistantModuleCreateInput = {
+export type assistantModuleCreateInput = {
   id?: string
-  assistant: Prisma.AssistantCreateNestedOneWithoutAssistantModulesInput
-  module: Prisma.AccessModuleCreateNestedOneWithoutAssistantModulesInput
+  assistant: Prisma.AssistantCreateNestedOneWithoutAssistantModuleInput
+  accessModules: Prisma.AccessModuleCreateNestedOneWithoutAssistantModuleInput
 }
 
-export type AssistantModuleUncheckedCreateInput = {
+export type assistantModuleUncheckedCreateInput = {
   id?: string
   assistantId: string
   moduleId: string
 }
 
-export type AssistantModuleUpdateInput = {
+export type assistantModuleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  assistant?: Prisma.AssistantUpdateOneRequiredWithoutAssistantModulesNestedInput
-  module?: Prisma.AccessModuleUpdateOneRequiredWithoutAssistantModulesNestedInput
+  assistant?: Prisma.AssistantUpdateOneRequiredWithoutAssistantModuleNestedInput
+  accessModules?: Prisma.AccessModuleUpdateOneRequiredWithoutAssistantModuleNestedInput
 }
 
-export type AssistantModuleUncheckedUpdateInput = {
+export type assistantModuleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assistantId?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type AssistantModuleCreateManyInput = {
+export type assistantModuleCreateManyInput = {
   id?: string
   assistantId: string
   moduleId: string
 }
 
-export type AssistantModuleUpdateManyMutationInput = {
+export type assistantModuleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type AssistantModuleUncheckedUpdateManyInput = {
+export type assistantModuleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assistantId?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AssistantModuleListRelationFilter = {
-  every?: Prisma.AssistantModuleWhereInput
-  some?: Prisma.AssistantModuleWhereInput
-  none?: Prisma.AssistantModuleWhereInput
+  every?: Prisma.assistantModuleWhereInput
+  some?: Prisma.assistantModuleWhereInput
+  none?: Prisma.assistantModuleWhereInput
 }
 
-export type AssistantModuleOrderByRelationAggregateInput = {
+export type assistantModuleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AssistantModuleOrderByRelevanceInput = {
-  fields: Prisma.AssistantModuleOrderByRelevanceFieldEnum | Prisma.AssistantModuleOrderByRelevanceFieldEnum[]
+export type assistantModuleOrderByRelevanceInput = {
+  fields: Prisma.assistantModuleOrderByRelevanceFieldEnum | Prisma.assistantModuleOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
 }
 
-export type AssistantModuleAssistantIdModuleIdCompoundUniqueInput = {
+export type assistantModuleAssistantIdModuleIdCompoundUniqueInput = {
   assistantId: string
   moduleId: string
 }
 
-export type AssistantModuleCountOrderByAggregateInput = {
+export type assistantModuleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assistantId?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
 }
 
-export type AssistantModuleMaxOrderByAggregateInput = {
+export type assistantModuleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assistantId?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
 }
 
-export type AssistantModuleMinOrderByAggregateInput = {
+export type assistantModuleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assistantId?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
 }
 
-export type AssistantModuleCreateNestedManyWithoutAssistantInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.AssistantModuleCreateWithoutAssistantInput[] | Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput | Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput[]
-  createMany?: Prisma.AssistantModuleCreateManyAssistantInputEnvelope
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
+export type assistantModuleCreateNestedManyWithoutAssistantInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.assistantModuleCreateWithoutAssistantInput[] | Prisma.assistantModuleUncheckedCreateWithoutAssistantInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAssistantInput | Prisma.assistantModuleCreateOrConnectWithoutAssistantInput[]
+  createMany?: Prisma.assistantModuleCreateManyAssistantInputEnvelope
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
 }
 
-export type AssistantModuleUncheckedCreateNestedManyWithoutAssistantInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.AssistantModuleCreateWithoutAssistantInput[] | Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput | Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput[]
-  createMany?: Prisma.AssistantModuleCreateManyAssistantInputEnvelope
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
+export type assistantModuleUncheckedCreateNestedManyWithoutAssistantInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.assistantModuleCreateWithoutAssistantInput[] | Prisma.assistantModuleUncheckedCreateWithoutAssistantInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAssistantInput | Prisma.assistantModuleCreateOrConnectWithoutAssistantInput[]
+  createMany?: Prisma.assistantModuleCreateManyAssistantInputEnvelope
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
 }
 
-export type AssistantModuleUpdateManyWithoutAssistantNestedInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.AssistantModuleCreateWithoutAssistantInput[] | Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput | Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput[]
-  upsert?: Prisma.AssistantModuleUpsertWithWhereUniqueWithoutAssistantInput | Prisma.AssistantModuleUpsertWithWhereUniqueWithoutAssistantInput[]
-  createMany?: Prisma.AssistantModuleCreateManyAssistantInputEnvelope
-  set?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  disconnect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  delete?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  update?: Prisma.AssistantModuleUpdateWithWhereUniqueWithoutAssistantInput | Prisma.AssistantModuleUpdateWithWhereUniqueWithoutAssistantInput[]
-  updateMany?: Prisma.AssistantModuleUpdateManyWithWhereWithoutAssistantInput | Prisma.AssistantModuleUpdateManyWithWhereWithoutAssistantInput[]
-  deleteMany?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
+export type assistantModuleUpdateManyWithoutAssistantNestedInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.assistantModuleCreateWithoutAssistantInput[] | Prisma.assistantModuleUncheckedCreateWithoutAssistantInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAssistantInput | Prisma.assistantModuleCreateOrConnectWithoutAssistantInput[]
+  upsert?: Prisma.assistantModuleUpsertWithWhereUniqueWithoutAssistantInput | Prisma.assistantModuleUpsertWithWhereUniqueWithoutAssistantInput[]
+  createMany?: Prisma.assistantModuleCreateManyAssistantInputEnvelope
+  set?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  disconnect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  delete?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  update?: Prisma.assistantModuleUpdateWithWhereUniqueWithoutAssistantInput | Prisma.assistantModuleUpdateWithWhereUniqueWithoutAssistantInput[]
+  updateMany?: Prisma.assistantModuleUpdateManyWithWhereWithoutAssistantInput | Prisma.assistantModuleUpdateManyWithWhereWithoutAssistantInput[]
+  deleteMany?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
 }
 
-export type AssistantModuleUncheckedUpdateManyWithoutAssistantNestedInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.AssistantModuleCreateWithoutAssistantInput[] | Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput | Prisma.AssistantModuleCreateOrConnectWithoutAssistantInput[]
-  upsert?: Prisma.AssistantModuleUpsertWithWhereUniqueWithoutAssistantInput | Prisma.AssistantModuleUpsertWithWhereUniqueWithoutAssistantInput[]
-  createMany?: Prisma.AssistantModuleCreateManyAssistantInputEnvelope
-  set?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  disconnect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  delete?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  update?: Prisma.AssistantModuleUpdateWithWhereUniqueWithoutAssistantInput | Prisma.AssistantModuleUpdateWithWhereUniqueWithoutAssistantInput[]
-  updateMany?: Prisma.AssistantModuleUpdateManyWithWhereWithoutAssistantInput | Prisma.AssistantModuleUpdateManyWithWhereWithoutAssistantInput[]
-  deleteMany?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
+export type assistantModuleUncheckedUpdateManyWithoutAssistantNestedInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput> | Prisma.assistantModuleCreateWithoutAssistantInput[] | Prisma.assistantModuleUncheckedCreateWithoutAssistantInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAssistantInput | Prisma.assistantModuleCreateOrConnectWithoutAssistantInput[]
+  upsert?: Prisma.assistantModuleUpsertWithWhereUniqueWithoutAssistantInput | Prisma.assistantModuleUpsertWithWhereUniqueWithoutAssistantInput[]
+  createMany?: Prisma.assistantModuleCreateManyAssistantInputEnvelope
+  set?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  disconnect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  delete?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  update?: Prisma.assistantModuleUpdateWithWhereUniqueWithoutAssistantInput | Prisma.assistantModuleUpdateWithWhereUniqueWithoutAssistantInput[]
+  updateMany?: Prisma.assistantModuleUpdateManyWithWhereWithoutAssistantInput | Prisma.assistantModuleUpdateManyWithWhereWithoutAssistantInput[]
+  deleteMany?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
 }
 
-export type AssistantModuleCreateNestedManyWithoutModuleInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput> | Prisma.AssistantModuleCreateWithoutModuleInput[] | Prisma.AssistantModuleUncheckedCreateWithoutModuleInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutModuleInput | Prisma.AssistantModuleCreateOrConnectWithoutModuleInput[]
-  createMany?: Prisma.AssistantModuleCreateManyModuleInputEnvelope
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
+export type assistantModuleCreateNestedManyWithoutAccessModulesInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput> | Prisma.assistantModuleCreateWithoutAccessModulesInput[] | Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput | Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput[]
+  createMany?: Prisma.assistantModuleCreateManyAccessModulesInputEnvelope
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
 }
 
-export type AssistantModuleUncheckedCreateNestedManyWithoutModuleInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput> | Prisma.AssistantModuleCreateWithoutModuleInput[] | Prisma.AssistantModuleUncheckedCreateWithoutModuleInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutModuleInput | Prisma.AssistantModuleCreateOrConnectWithoutModuleInput[]
-  createMany?: Prisma.AssistantModuleCreateManyModuleInputEnvelope
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
+export type assistantModuleUncheckedCreateNestedManyWithoutAccessModulesInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput> | Prisma.assistantModuleCreateWithoutAccessModulesInput[] | Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput | Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput[]
+  createMany?: Prisma.assistantModuleCreateManyAccessModulesInputEnvelope
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
 }
 
-export type AssistantModuleUpdateManyWithoutModuleNestedInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput> | Prisma.AssistantModuleCreateWithoutModuleInput[] | Prisma.AssistantModuleUncheckedCreateWithoutModuleInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutModuleInput | Prisma.AssistantModuleCreateOrConnectWithoutModuleInput[]
-  upsert?: Prisma.AssistantModuleUpsertWithWhereUniqueWithoutModuleInput | Prisma.AssistantModuleUpsertWithWhereUniqueWithoutModuleInput[]
-  createMany?: Prisma.AssistantModuleCreateManyModuleInputEnvelope
-  set?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  disconnect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  delete?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  update?: Prisma.AssistantModuleUpdateWithWhereUniqueWithoutModuleInput | Prisma.AssistantModuleUpdateWithWhereUniqueWithoutModuleInput[]
-  updateMany?: Prisma.AssistantModuleUpdateManyWithWhereWithoutModuleInput | Prisma.AssistantModuleUpdateManyWithWhereWithoutModuleInput[]
-  deleteMany?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
+export type assistantModuleUpdateManyWithoutAccessModulesNestedInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput> | Prisma.assistantModuleCreateWithoutAccessModulesInput[] | Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput | Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput[]
+  upsert?: Prisma.assistantModuleUpsertWithWhereUniqueWithoutAccessModulesInput | Prisma.assistantModuleUpsertWithWhereUniqueWithoutAccessModulesInput[]
+  createMany?: Prisma.assistantModuleCreateManyAccessModulesInputEnvelope
+  set?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  disconnect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  delete?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  update?: Prisma.assistantModuleUpdateWithWhereUniqueWithoutAccessModulesInput | Prisma.assistantModuleUpdateWithWhereUniqueWithoutAccessModulesInput[]
+  updateMany?: Prisma.assistantModuleUpdateManyWithWhereWithoutAccessModulesInput | Prisma.assistantModuleUpdateManyWithWhereWithoutAccessModulesInput[]
+  deleteMany?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
 }
 
-export type AssistantModuleUncheckedUpdateManyWithoutModuleNestedInput = {
-  create?: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput> | Prisma.AssistantModuleCreateWithoutModuleInput[] | Prisma.AssistantModuleUncheckedCreateWithoutModuleInput[]
-  connectOrCreate?: Prisma.AssistantModuleCreateOrConnectWithoutModuleInput | Prisma.AssistantModuleCreateOrConnectWithoutModuleInput[]
-  upsert?: Prisma.AssistantModuleUpsertWithWhereUniqueWithoutModuleInput | Prisma.AssistantModuleUpsertWithWhereUniqueWithoutModuleInput[]
-  createMany?: Prisma.AssistantModuleCreateManyModuleInputEnvelope
-  set?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  disconnect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  delete?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  connect?: Prisma.AssistantModuleWhereUniqueInput | Prisma.AssistantModuleWhereUniqueInput[]
-  update?: Prisma.AssistantModuleUpdateWithWhereUniqueWithoutModuleInput | Prisma.AssistantModuleUpdateWithWhereUniqueWithoutModuleInput[]
-  updateMany?: Prisma.AssistantModuleUpdateManyWithWhereWithoutModuleInput | Prisma.AssistantModuleUpdateManyWithWhereWithoutModuleInput[]
-  deleteMany?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
+export type assistantModuleUncheckedUpdateManyWithoutAccessModulesNestedInput = {
+  create?: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput> | Prisma.assistantModuleCreateWithoutAccessModulesInput[] | Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput[]
+  connectOrCreate?: Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput | Prisma.assistantModuleCreateOrConnectWithoutAccessModulesInput[]
+  upsert?: Prisma.assistantModuleUpsertWithWhereUniqueWithoutAccessModulesInput | Prisma.assistantModuleUpsertWithWhereUniqueWithoutAccessModulesInput[]
+  createMany?: Prisma.assistantModuleCreateManyAccessModulesInputEnvelope
+  set?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  disconnect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  delete?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  connect?: Prisma.assistantModuleWhereUniqueInput | Prisma.assistantModuleWhereUniqueInput[]
+  update?: Prisma.assistantModuleUpdateWithWhereUniqueWithoutAccessModulesInput | Prisma.assistantModuleUpdateWithWhereUniqueWithoutAccessModulesInput[]
+  updateMany?: Prisma.assistantModuleUpdateManyWithWhereWithoutAccessModulesInput | Prisma.assistantModuleUpdateManyWithWhereWithoutAccessModulesInput[]
+  deleteMany?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
 }
 
-export type AssistantModuleCreateWithoutAssistantInput = {
+export type assistantModuleCreateWithoutAssistantInput = {
   id?: string
-  module: Prisma.AccessModuleCreateNestedOneWithoutAssistantModulesInput
+  accessModules: Prisma.AccessModuleCreateNestedOneWithoutAssistantModuleInput
 }
 
-export type AssistantModuleUncheckedCreateWithoutAssistantInput = {
+export type assistantModuleUncheckedCreateWithoutAssistantInput = {
   id?: string
   moduleId: string
 }
 
-export type AssistantModuleCreateOrConnectWithoutAssistantInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput>
+export type assistantModuleCreateOrConnectWithoutAssistantInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  create: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput>
 }
 
-export type AssistantModuleCreateManyAssistantInputEnvelope = {
-  data: Prisma.AssistantModuleCreateManyAssistantInput | Prisma.AssistantModuleCreateManyAssistantInput[]
+export type assistantModuleCreateManyAssistantInputEnvelope = {
+  data: Prisma.assistantModuleCreateManyAssistantInput | Prisma.assistantModuleCreateManyAssistantInput[]
   skipDuplicates?: boolean
 }
 
-export type AssistantModuleUpsertWithWhereUniqueWithoutAssistantInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  update: Prisma.XOR<Prisma.AssistantModuleUpdateWithoutAssistantInput, Prisma.AssistantModuleUncheckedUpdateWithoutAssistantInput>
-  create: Prisma.XOR<Prisma.AssistantModuleCreateWithoutAssistantInput, Prisma.AssistantModuleUncheckedCreateWithoutAssistantInput>
+export type assistantModuleUpsertWithWhereUniqueWithoutAssistantInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  update: Prisma.XOR<Prisma.assistantModuleUpdateWithoutAssistantInput, Prisma.assistantModuleUncheckedUpdateWithoutAssistantInput>
+  create: Prisma.XOR<Prisma.assistantModuleCreateWithoutAssistantInput, Prisma.assistantModuleUncheckedCreateWithoutAssistantInput>
 }
 
-export type AssistantModuleUpdateWithWhereUniqueWithoutAssistantInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateWithoutAssistantInput, Prisma.AssistantModuleUncheckedUpdateWithoutAssistantInput>
+export type assistantModuleUpdateWithWhereUniqueWithoutAssistantInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  data: Prisma.XOR<Prisma.assistantModuleUpdateWithoutAssistantInput, Prisma.assistantModuleUncheckedUpdateWithoutAssistantInput>
 }
 
-export type AssistantModuleUpdateManyWithWhereWithoutAssistantInput = {
-  where: Prisma.AssistantModuleScalarWhereInput
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateManyMutationInput, Prisma.AssistantModuleUncheckedUpdateManyWithoutAssistantInput>
+export type assistantModuleUpdateManyWithWhereWithoutAssistantInput = {
+  where: Prisma.assistantModuleScalarWhereInput
+  data: Prisma.XOR<Prisma.assistantModuleUpdateManyMutationInput, Prisma.assistantModuleUncheckedUpdateManyWithoutAssistantInput>
 }
 
-export type AssistantModuleScalarWhereInput = {
-  AND?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
-  OR?: Prisma.AssistantModuleScalarWhereInput[]
-  NOT?: Prisma.AssistantModuleScalarWhereInput | Prisma.AssistantModuleScalarWhereInput[]
-  id?: Prisma.StringFilter<"AssistantModule"> | string
-  assistantId?: Prisma.StringFilter<"AssistantModule"> | string
-  moduleId?: Prisma.StringFilter<"AssistantModule"> | string
+export type assistantModuleScalarWhereInput = {
+  AND?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
+  OR?: Prisma.assistantModuleScalarWhereInput[]
+  NOT?: Prisma.assistantModuleScalarWhereInput | Prisma.assistantModuleScalarWhereInput[]
+  id?: Prisma.StringFilter<"assistantModule"> | string
+  assistantId?: Prisma.StringFilter<"assistantModule"> | string
+  moduleId?: Prisma.StringFilter<"assistantModule"> | string
 }
 
-export type AssistantModuleCreateWithoutModuleInput = {
+export type assistantModuleCreateWithoutAccessModulesInput = {
   id?: string
-  assistant: Prisma.AssistantCreateNestedOneWithoutAssistantModulesInput
+  assistant: Prisma.AssistantCreateNestedOneWithoutAssistantModuleInput
 }
 
-export type AssistantModuleUncheckedCreateWithoutModuleInput = {
+export type assistantModuleUncheckedCreateWithoutAccessModulesInput = {
   id?: string
   assistantId: string
 }
 
-export type AssistantModuleCreateOrConnectWithoutModuleInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput>
+export type assistantModuleCreateOrConnectWithoutAccessModulesInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  create: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput>
 }
 
-export type AssistantModuleCreateManyModuleInputEnvelope = {
-  data: Prisma.AssistantModuleCreateManyModuleInput | Prisma.AssistantModuleCreateManyModuleInput[]
+export type assistantModuleCreateManyAccessModulesInputEnvelope = {
+  data: Prisma.assistantModuleCreateManyAccessModulesInput | Prisma.assistantModuleCreateManyAccessModulesInput[]
   skipDuplicates?: boolean
 }
 
-export type AssistantModuleUpsertWithWhereUniqueWithoutModuleInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  update: Prisma.XOR<Prisma.AssistantModuleUpdateWithoutModuleInput, Prisma.AssistantModuleUncheckedUpdateWithoutModuleInput>
-  create: Prisma.XOR<Prisma.AssistantModuleCreateWithoutModuleInput, Prisma.AssistantModuleUncheckedCreateWithoutModuleInput>
+export type assistantModuleUpsertWithWhereUniqueWithoutAccessModulesInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  update: Prisma.XOR<Prisma.assistantModuleUpdateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedUpdateWithoutAccessModulesInput>
+  create: Prisma.XOR<Prisma.assistantModuleCreateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedCreateWithoutAccessModulesInput>
 }
 
-export type AssistantModuleUpdateWithWhereUniqueWithoutModuleInput = {
-  where: Prisma.AssistantModuleWhereUniqueInput
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateWithoutModuleInput, Prisma.AssistantModuleUncheckedUpdateWithoutModuleInput>
+export type assistantModuleUpdateWithWhereUniqueWithoutAccessModulesInput = {
+  where: Prisma.assistantModuleWhereUniqueInput
+  data: Prisma.XOR<Prisma.assistantModuleUpdateWithoutAccessModulesInput, Prisma.assistantModuleUncheckedUpdateWithoutAccessModulesInput>
 }
 
-export type AssistantModuleUpdateManyWithWhereWithoutModuleInput = {
-  where: Prisma.AssistantModuleScalarWhereInput
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateManyMutationInput, Prisma.AssistantModuleUncheckedUpdateManyWithoutModuleInput>
+export type assistantModuleUpdateManyWithWhereWithoutAccessModulesInput = {
+  where: Prisma.assistantModuleScalarWhereInput
+  data: Prisma.XOR<Prisma.assistantModuleUpdateManyMutationInput, Prisma.assistantModuleUncheckedUpdateManyWithoutAccessModulesInput>
 }
 
-export type AssistantModuleCreateManyAssistantInput = {
+export type assistantModuleCreateManyAssistantInput = {
   id?: string
   moduleId: string
 }
 
-export type AssistantModuleUpdateWithoutAssistantInput = {
+export type assistantModuleUpdateWithoutAssistantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  module?: Prisma.AccessModuleUpdateOneRequiredWithoutAssistantModulesNestedInput
+  accessModules?: Prisma.AccessModuleUpdateOneRequiredWithoutAssistantModuleNestedInput
 }
 
-export type AssistantModuleUncheckedUpdateWithoutAssistantInput = {
+export type assistantModuleUncheckedUpdateWithoutAssistantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type AssistantModuleUncheckedUpdateManyWithoutAssistantInput = {
+export type assistantModuleUncheckedUpdateManyWithoutAssistantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type AssistantModuleCreateManyModuleInput = {
+export type assistantModuleCreateManyAccessModulesInput = {
   id?: string
   assistantId: string
 }
 
-export type AssistantModuleUpdateWithoutModuleInput = {
+export type assistantModuleUpdateWithoutAccessModulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  assistant?: Prisma.AssistantUpdateOneRequiredWithoutAssistantModulesNestedInput
+  assistant?: Prisma.AssistantUpdateOneRequiredWithoutAssistantModuleNestedInput
 }
 
-export type AssistantModuleUncheckedUpdateWithoutModuleInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  assistantId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type AssistantModuleUncheckedUpdateManyWithoutModuleInput = {
+export type assistantModuleUncheckedUpdateWithoutAccessModulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assistantId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+export type assistantModuleUncheckedUpdateManyWithoutAccessModulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assistantId?: Prisma.StringFieldUpdateOperationsInput | string
+}
 
 
-export type AssistantModuleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+
+export type assistantModuleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   assistantId?: boolean
   moduleId?: boolean
   assistant?: boolean | Prisma.AssistantDefaultArgs<ExtArgs>
-  module?: boolean | Prisma.AccessModuleDefaultArgs<ExtArgs>
+  accessModules?: boolean | Prisma.AccessModuleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assistantModule"]>
 
 
 
-export type AssistantModuleSelectScalar = {
+export type assistantModuleSelectScalar = {
   id?: boolean
   assistantId?: boolean
   moduleId?: boolean
 }
 
-export type AssistantModuleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assistantId" | "moduleId", ExtArgs["result"]["assistantModule"]>
-export type AssistantModuleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assistantId" | "moduleId", ExtArgs["result"]["assistantModule"]>
+export type assistantModuleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assistant?: boolean | Prisma.AssistantDefaultArgs<ExtArgs>
-  module?: boolean | Prisma.AccessModuleDefaultArgs<ExtArgs>
+  accessModules?: boolean | Prisma.AccessModuleDefaultArgs<ExtArgs>
 }
 
-export type $AssistantModulePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  name: "AssistantModule"
+export type $assistantModulePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "assistantModule"
   objects: {
     assistant: Prisma.$AssistantPayload<ExtArgs>
-    module: Prisma.$AccessModulePayload<ExtArgs>
+    accessModules: Prisma.$AccessModulePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -531,18 +531,18 @@ export type $AssistantModulePayload<ExtArgs extends runtime.Types.Extensions.Int
   composites: {}
 }
 
-export type AssistantModuleGetPayload<S extends boolean | null | undefined | AssistantModuleDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload, S>
+export type assistantModuleGetPayload<S extends boolean | null | undefined | assistantModuleDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$assistantModulePayload, S>
 
-export type AssistantModuleCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<AssistantModuleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+export type assistantModuleCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<assistantModuleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
     select?: AssistantModuleCountAggregateInputType | true
   }
 
-export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AssistantModule'], meta: { name: 'AssistantModule' } }
+export interface assistantModuleDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['assistantModule'], meta: { name: 'assistantModule' } }
   /**
    * Find zero or one AssistantModule that matches the filter.
-   * @param {AssistantModuleFindUniqueArgs} args - Arguments to find a AssistantModule
+   * @param {assistantModuleFindUniqueArgs} args - Arguments to find a AssistantModule
    * @example
    * // Get one AssistantModule
    * const assistantModule = await prisma.assistantModule.findUnique({
@@ -551,12 +551,12 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
    */
-  findUnique<T extends AssistantModuleFindUniqueArgs>(args: Prisma.SelectSubset<T, AssistantModuleFindUniqueArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findUnique<T extends assistantModuleFindUniqueArgs>(args: Prisma.SelectSubset<T, assistantModuleFindUniqueArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find one AssistantModule that matches the filter or throw an error with `error.code='P2025'`
    * if no matches were found.
-   * @param {AssistantModuleFindUniqueOrThrowArgs} args - Arguments to find a AssistantModule
+   * @param {assistantModuleFindUniqueOrThrowArgs} args - Arguments to find a AssistantModule
    * @example
    * // Get one AssistantModule
    * const assistantModule = await prisma.assistantModule.findUniqueOrThrow({
@@ -565,13 +565,13 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
    */
-  findUniqueOrThrow<T extends AssistantModuleFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, AssistantModuleFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findUniqueOrThrow<T extends assistantModuleFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, assistantModuleFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first AssistantModule that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleFindFirstArgs} args - Arguments to find a AssistantModule
+   * @param {assistantModuleFindFirstArgs} args - Arguments to find a AssistantModule
    * @example
    * // Get one AssistantModule
    * const assistantModule = await prisma.assistantModule.findFirst({
@@ -580,14 +580,14 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
    */
-  findFirst<T extends AssistantModuleFindFirstArgs>(args?: Prisma.SelectSubset<T, AssistantModuleFindFirstArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findFirst<T extends assistantModuleFindFirstArgs>(args?: Prisma.SelectSubset<T, assistantModuleFindFirstArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first AssistantModule that matches the filter or
    * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleFindFirstOrThrowArgs} args - Arguments to find a AssistantModule
+   * @param {assistantModuleFindFirstOrThrowArgs} args - Arguments to find a AssistantModule
    * @example
    * // Get one AssistantModule
    * const assistantModule = await prisma.assistantModule.findFirstOrThrow({
@@ -596,13 +596,13 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
    */
-  findFirstOrThrow<T extends AssistantModuleFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, AssistantModuleFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findFirstOrThrow<T extends assistantModuleFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, assistantModuleFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find zero or more AssistantModules that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @param {assistantModuleFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all AssistantModules
    * const assistantModules = await prisma.assistantModule.findMany()
@@ -614,11 +614,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * const assistantModuleWithIdOnly = await prisma.assistantModule.findMany({ select: { id: true } })
    * 
    */
-  findMany<T extends AssistantModuleFindManyArgs>(args?: Prisma.SelectSubset<T, AssistantModuleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+  findMany<T extends assistantModuleFindManyArgs>(args?: Prisma.SelectSubset<T, assistantModuleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
    * Create a AssistantModule.
-   * @param {AssistantModuleCreateArgs} args - Arguments to create a AssistantModule.
+   * @param {assistantModuleCreateArgs} args - Arguments to create a AssistantModule.
    * @example
    * // Create one AssistantModule
    * const AssistantModule = await prisma.assistantModule.create({
@@ -628,11 +628,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * 
    */
-  create<T extends AssistantModuleCreateArgs>(args: Prisma.SelectSubset<T, AssistantModuleCreateArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  create<T extends assistantModuleCreateArgs>(args: Prisma.SelectSubset<T, assistantModuleCreateArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Create many AssistantModules.
-   * @param {AssistantModuleCreateManyArgs} args - Arguments to create many AssistantModules.
+   * @param {assistantModuleCreateManyArgs} args - Arguments to create many AssistantModules.
    * @example
    * // Create many AssistantModules
    * const assistantModule = await prisma.assistantModule.createMany({
@@ -642,11 +642,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    *     
    */
-  createMany<T extends AssistantModuleCreateManyArgs>(args?: Prisma.SelectSubset<T, AssistantModuleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  createMany<T extends assistantModuleCreateManyArgs>(args?: Prisma.SelectSubset<T, assistantModuleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Delete a AssistantModule.
-   * @param {AssistantModuleDeleteArgs} args - Arguments to delete one AssistantModule.
+   * @param {assistantModuleDeleteArgs} args - Arguments to delete one AssistantModule.
    * @example
    * // Delete one AssistantModule
    * const AssistantModule = await prisma.assistantModule.delete({
@@ -656,11 +656,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * 
    */
-  delete<T extends AssistantModuleDeleteArgs>(args: Prisma.SelectSubset<T, AssistantModuleDeleteArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  delete<T extends assistantModuleDeleteArgs>(args: Prisma.SelectSubset<T, assistantModuleDeleteArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Update one AssistantModule.
-   * @param {AssistantModuleUpdateArgs} args - Arguments to update one AssistantModule.
+   * @param {assistantModuleUpdateArgs} args - Arguments to update one AssistantModule.
    * @example
    * // Update one AssistantModule
    * const assistantModule = await prisma.assistantModule.update({
@@ -673,11 +673,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * 
    */
-  update<T extends AssistantModuleUpdateArgs>(args: Prisma.SelectSubset<T, AssistantModuleUpdateArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  update<T extends assistantModuleUpdateArgs>(args: Prisma.SelectSubset<T, assistantModuleUpdateArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Delete zero or more AssistantModules.
-   * @param {AssistantModuleDeleteManyArgs} args - Arguments to filter AssistantModules to delete.
+   * @param {assistantModuleDeleteManyArgs} args - Arguments to filter AssistantModules to delete.
    * @example
    * // Delete a few AssistantModules
    * const { count } = await prisma.assistantModule.deleteMany({
@@ -687,13 +687,13 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * 
    */
-  deleteMany<T extends AssistantModuleDeleteManyArgs>(args?: Prisma.SelectSubset<T, AssistantModuleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  deleteMany<T extends assistantModuleDeleteManyArgs>(args?: Prisma.SelectSubset<T, assistantModuleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Update zero or more AssistantModules.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleUpdateManyArgs} args - Arguments to update one or more rows.
+   * @param {assistantModuleUpdateManyArgs} args - Arguments to update one or more rows.
    * @example
    * // Update many AssistantModules
    * const assistantModule = await prisma.assistantModule.updateMany({
@@ -706,11 +706,11 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * 
    */
-  updateMany<T extends AssistantModuleUpdateManyArgs>(args: Prisma.SelectSubset<T, AssistantModuleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  updateMany<T extends assistantModuleUpdateManyArgs>(args: Prisma.SelectSubset<T, assistantModuleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Create or update one AssistantModule.
-   * @param {AssistantModuleUpsertArgs} args - Arguments to update or create a AssistantModule.
+   * @param {assistantModuleUpsertArgs} args - Arguments to update or create a AssistantModule.
    * @example
    * // Update or create a AssistantModule
    * const assistantModule = await prisma.assistantModule.upsert({
@@ -725,14 +725,14 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
    */
-  upsert<T extends AssistantModuleUpsertArgs>(args: Prisma.SelectSubset<T, AssistantModuleUpsertArgs<ExtArgs>>): Prisma.Prisma__AssistantModuleClient<runtime.Types.Result.GetResult<Prisma.$AssistantModulePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  upsert<T extends assistantModuleUpsertArgs>(args: Prisma.SelectSubset<T, assistantModuleUpsertArgs<ExtArgs>>): Prisma.Prisma__assistantModuleClient<runtime.Types.Result.GetResult<Prisma.$assistantModulePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
    * Count the number of AssistantModules.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleCountArgs} args - Arguments to filter AssistantModules to count.
+   * @param {assistantModuleCountArgs} args - Arguments to filter AssistantModules to count.
    * @example
    * // Count the number of AssistantModules
    * const count = await prisma.assistantModule.count({
@@ -741,8 +741,8 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    *   }
    * })
   **/
-  count<T extends AssistantModuleCountArgs>(
-    args?: Prisma.Subset<T, AssistantModuleCountArgs>,
+  count<T extends assistantModuleCountArgs>(
+    args?: Prisma.Subset<T, assistantModuleCountArgs>,
   ): Prisma.PrismaPromise<
     T extends runtime.Types.Utils.Record<'select', any>
       ? T['select'] extends true
@@ -781,7 +781,7 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * Group by AssistantModule.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssistantModuleGroupByArgs} args - Group by arguments.
+   * @param {assistantModuleGroupByArgs} args - Group by arguments.
    * @example
    * // Group by city, order by createdAt, get count
    * const result = await prisma.user.groupBy({
@@ -796,14 +796,14 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
    * 
   **/
   groupBy<
-    T extends AssistantModuleGroupByArgs,
+    T extends assistantModuleGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
       Prisma.Extends<'skip', Prisma.Keys<T>>,
       Prisma.Extends<'take', Prisma.Keys<T>>
     >,
     OrderByArg extends Prisma.True extends HasSelectOrTake
-      ? { orderBy: AssistantModuleGroupByArgs['orderBy'] }
-      : { orderBy?: AssistantModuleGroupByArgs['orderBy'] },
+      ? { orderBy: assistantModuleGroupByArgs['orderBy'] }
+      : { orderBy?: assistantModuleGroupByArgs['orderBy'] },
     OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>,
     ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
@@ -852,23 +852,23 @@ export interface AssistantModuleDelegate<ExtArgs extends runtime.Types.Extension
           ? never
           : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
       }[OrderFields]
-  >(args: Prisma.SubsetIntersection<T, AssistantModuleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssistantModuleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  >(args: Prisma.SubsetIntersection<T, assistantModuleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssistantModuleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
 /**
- * Fields of the AssistantModule model
+ * Fields of the assistantModule model
  */
-readonly fields: AssistantModuleFieldRefs;
+readonly fields: assistantModuleFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-like" for AssistantModule.
+ * The delegate class that acts as a "Promise-like" for assistantModule.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
  */
-export interface Prisma__AssistantModuleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+export interface Prisma__assistantModuleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assistant<T extends Prisma.AssistantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AssistantDefaultArgs<ExtArgs>>): Prisma.Prisma__AssistantClient<runtime.Types.Result.GetResult<Prisma.$AssistantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  module<T extends Prisma.AccessModuleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccessModuleDefaultArgs<ExtArgs>>): Prisma.Prisma__AccessModuleClient<runtime.Types.Result.GetResult<Prisma.$AccessModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  accessModules<T extends Prisma.AccessModuleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccessModuleDefaultArgs<ExtArgs>>): Prisma.Prisma__AccessModuleClient<runtime.Types.Result.GetResult<Prisma.$AccessModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -895,368 +895,368 @@ export interface Prisma__AssistantModuleClient<T, Null = never, ExtArgs extends 
 
 
 /**
- * Fields of the AssistantModule model
+ * Fields of the assistantModule model
  */
-export interface AssistantModuleFieldRefs {
-  readonly id: Prisma.FieldRef<"AssistantModule", 'String'>
-  readonly assistantId: Prisma.FieldRef<"AssistantModule", 'String'>
-  readonly moduleId: Prisma.FieldRef<"AssistantModule", 'String'>
+export interface assistantModuleFieldRefs {
+  readonly id: Prisma.FieldRef<"assistantModule", 'String'>
+  readonly assistantId: Prisma.FieldRef<"assistantModule", 'String'>
+  readonly moduleId: Prisma.FieldRef<"assistantModule", 'String'>
 }
     
 
 // Custom InputTypes
 /**
- * AssistantModule findUnique
+ * assistantModule findUnique
  */
-export type AssistantModuleFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter, which AssistantModule to fetch.
+   * Filter, which assistantModule to fetch.
    */
-  where: Prisma.AssistantModuleWhereUniqueInput
+  where: Prisma.assistantModuleWhereUniqueInput
 }
 
 /**
- * AssistantModule findUniqueOrThrow
+ * assistantModule findUniqueOrThrow
  */
-export type AssistantModuleFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter, which AssistantModule to fetch.
+   * Filter, which assistantModule to fetch.
    */
-  where: Prisma.AssistantModuleWhereUniqueInput
+  where: Prisma.assistantModuleWhereUniqueInput
 }
 
 /**
- * AssistantModule findFirst
+ * assistantModule findFirst
  */
-export type AssistantModuleFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter, which AssistantModule to fetch.
+   * Filter, which assistantModule to fetch.
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of AssistantModules to fetch.
+   * Determine the order of assistantModules to fetch.
    */
-  orderBy?: Prisma.AssistantModuleOrderByWithRelationInput | Prisma.AssistantModuleOrderByWithRelationInput[]
+  orderBy?: Prisma.assistantModuleOrderByWithRelationInput | Prisma.assistantModuleOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for AssistantModules.
+   * Sets the position for searching for assistantModules.
    */
-  cursor?: Prisma.AssistantModuleWhereUniqueInput
+  cursor?: Prisma.assistantModuleWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` AssistantModules from the position of the cursor.
+   * Take `±n` assistantModules from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` AssistantModules.
+   * Skip the first `n` assistantModules.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of AssistantModules.
+   * Filter by unique combinations of assistantModules.
    */
   distinct?: Prisma.AssistantModuleScalarFieldEnum | Prisma.AssistantModuleScalarFieldEnum[]
 }
 
 /**
- * AssistantModule findFirstOrThrow
+ * assistantModule findFirstOrThrow
  */
-export type AssistantModuleFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter, which AssistantModule to fetch.
+   * Filter, which assistantModule to fetch.
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of AssistantModules to fetch.
+   * Determine the order of assistantModules to fetch.
    */
-  orderBy?: Prisma.AssistantModuleOrderByWithRelationInput | Prisma.AssistantModuleOrderByWithRelationInput[]
+  orderBy?: Prisma.assistantModuleOrderByWithRelationInput | Prisma.assistantModuleOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for AssistantModules.
+   * Sets the position for searching for assistantModules.
    */
-  cursor?: Prisma.AssistantModuleWhereUniqueInput
+  cursor?: Prisma.assistantModuleWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` AssistantModules from the position of the cursor.
+   * Take `±n` assistantModules from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` AssistantModules.
+   * Skip the first `n` assistantModules.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of AssistantModules.
+   * Filter by unique combinations of assistantModules.
    */
   distinct?: Prisma.AssistantModuleScalarFieldEnum | Prisma.AssistantModuleScalarFieldEnum[]
 }
 
 /**
- * AssistantModule findMany
+ * assistantModule findMany
  */
-export type AssistantModuleFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter, which AssistantModules to fetch.
+   * Filter, which assistantModules to fetch.
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of AssistantModules to fetch.
+   * Determine the order of assistantModules to fetch.
    */
-  orderBy?: Prisma.AssistantModuleOrderByWithRelationInput | Prisma.AssistantModuleOrderByWithRelationInput[]
+  orderBy?: Prisma.assistantModuleOrderByWithRelationInput | Prisma.assistantModuleOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for listing AssistantModules.
+   * Sets the position for listing assistantModules.
    */
-  cursor?: Prisma.AssistantModuleWhereUniqueInput
+  cursor?: Prisma.assistantModuleWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` AssistantModules from the position of the cursor.
+   * Take `±n` assistantModules from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` AssistantModules.
+   * Skip the first `n` assistantModules.
    */
   skip?: number
   distinct?: Prisma.AssistantModuleScalarFieldEnum | Prisma.AssistantModuleScalarFieldEnum[]
 }
 
 /**
- * AssistantModule create
+ * assistantModule create
  */
-export type AssistantModuleCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * The data needed to create a AssistantModule.
+   * The data needed to create a assistantModule.
    */
-  data: Prisma.XOR<Prisma.AssistantModuleCreateInput, Prisma.AssistantModuleUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.assistantModuleCreateInput, Prisma.assistantModuleUncheckedCreateInput>
 }
 
 /**
- * AssistantModule createMany
+ * assistantModule createMany
  */
-export type AssistantModuleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to create many AssistantModules.
+   * The data used to create many assistantModules.
    */
-  data: Prisma.AssistantModuleCreateManyInput | Prisma.AssistantModuleCreateManyInput[]
+  data: Prisma.assistantModuleCreateManyInput | Prisma.assistantModuleCreateManyInput[]
   skipDuplicates?: boolean
 }
 
 /**
- * AssistantModule update
+ * assistantModule update
  */
-export type AssistantModuleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * The data needed to update a AssistantModule.
+   * The data needed to update a assistantModule.
    */
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateInput, Prisma.AssistantModuleUncheckedUpdateInput>
+  data: Prisma.XOR<Prisma.assistantModuleUpdateInput, Prisma.assistantModuleUncheckedUpdateInput>
   /**
-   * Choose, which AssistantModule to update.
+   * Choose, which assistantModule to update.
    */
-  where: Prisma.AssistantModuleWhereUniqueInput
+  where: Prisma.assistantModuleWhereUniqueInput
 }
 
 /**
- * AssistantModule updateMany
+ * assistantModule updateMany
  */
-export type AssistantModuleUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to update AssistantModules.
+   * The data used to update assistantModules.
    */
-  data: Prisma.XOR<Prisma.AssistantModuleUpdateManyMutationInput, Prisma.AssistantModuleUncheckedUpdateManyInput>
+  data: Prisma.XOR<Prisma.assistantModuleUpdateManyMutationInput, Prisma.assistantModuleUncheckedUpdateManyInput>
   /**
-   * Filter which AssistantModules to update
+   * Filter which assistantModules to update
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
-   * Limit how many AssistantModules to update.
+   * Limit how many assistantModules to update.
    */
   limit?: number
 }
 
 /**
- * AssistantModule upsert
+ * assistantModule upsert
  */
-export type AssistantModuleUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * The filter to search for the AssistantModule to update in case it exists.
+   * The filter to search for the assistantModule to update in case it exists.
    */
-  where: Prisma.AssistantModuleWhereUniqueInput
+  where: Prisma.assistantModuleWhereUniqueInput
   /**
-   * In case the AssistantModule found by the `where` argument doesn't exist, create a new AssistantModule with this data.
+   * In case the assistantModule found by the `where` argument doesn't exist, create a new assistantModule with this data.
    */
-  create: Prisma.XOR<Prisma.AssistantModuleCreateInput, Prisma.AssistantModuleUncheckedCreateInput>
+  create: Prisma.XOR<Prisma.assistantModuleCreateInput, Prisma.assistantModuleUncheckedCreateInput>
   /**
-   * In case the AssistantModule was found with the provided `where` argument, update it with this data.
+   * In case the assistantModule was found with the provided `where` argument, update it with this data.
    */
-  update: Prisma.XOR<Prisma.AssistantModuleUpdateInput, Prisma.AssistantModuleUncheckedUpdateInput>
+  update: Prisma.XOR<Prisma.assistantModuleUpdateInput, Prisma.assistantModuleUncheckedUpdateInput>
 }
 
 /**
- * AssistantModule delete
+ * assistantModule delete
  */
-export type AssistantModuleDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
   /**
-   * Filter which AssistantModule to delete.
+   * Filter which assistantModule to delete.
    */
-  where: Prisma.AssistantModuleWhereUniqueInput
+  where: Prisma.assistantModuleWhereUniqueInput
 }
 
 /**
- * AssistantModule deleteMany
+ * assistantModule deleteMany
  */
-export type AssistantModuleDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which AssistantModules to delete
+   * Filter which assistantModules to delete
    */
-  where?: Prisma.AssistantModuleWhereInput
+  where?: Prisma.assistantModuleWhereInput
   /**
-   * Limit how many AssistantModules to delete.
+   * Limit how many assistantModules to delete.
    */
   limit?: number
 }
 
 /**
- * AssistantModule without action
+ * assistantModule without action
  */
-export type AssistantModuleDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assistantModuleDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the AssistantModule
+   * Select specific fields to fetch from the assistantModule
    */
-  select?: Prisma.AssistantModuleSelect<ExtArgs> | null
+  select?: Prisma.assistantModuleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the AssistantModule
+   * Omit specific fields from the assistantModule
    */
-  omit?: Prisma.AssistantModuleOmit<ExtArgs> | null
+  omit?: Prisma.assistantModuleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssistantModuleInclude<ExtArgs> | null
+  include?: Prisma.assistantModuleInclude<ExtArgs> | null
 }

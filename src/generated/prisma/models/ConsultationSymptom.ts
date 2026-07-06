@@ -167,7 +167,7 @@ export type ConsultationSymptomWhereInput = {
   consultationId?: Prisma.StringFilter<"ConsultationSymptom"> | string
   symptomId?: Prisma.StringFilter<"ConsultationSymptom"> | string
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  symptom?: Prisma.XOR<Prisma.SymptomScalarRelationFilter, Prisma.SymptomWhereInput>
+  symptoms?: Prisma.XOR<Prisma.SymptomScalarRelationFilter, Prisma.SymptomWhereInput>
 }
 
 export type ConsultationSymptomOrderByWithRelationInput = {
@@ -175,7 +175,7 @@ export type ConsultationSymptomOrderByWithRelationInput = {
   consultationId?: Prisma.SortOrder
   symptomId?: Prisma.SortOrder
   consultation?: Prisma.ConsultationOrderByWithRelationInput
-  symptom?: Prisma.SymptomOrderByWithRelationInput
+  symptoms?: Prisma.SymptomOrderByWithRelationInput
   _relevance?: Prisma.ConsultationSymptomOrderByRelevanceInput
 }
 
@@ -188,7 +188,7 @@ export type ConsultationSymptomWhereUniqueInput = Prisma.AtLeast<{
   consultationId?: Prisma.StringFilter<"ConsultationSymptom"> | string
   symptomId?: Prisma.StringFilter<"ConsultationSymptom"> | string
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  symptom?: Prisma.XOR<Prisma.SymptomScalarRelationFilter, Prisma.SymptomWhereInput>
+  symptoms?: Prisma.XOR<Prisma.SymptomScalarRelationFilter, Prisma.SymptomWhereInput>
 }, "id" | "consultationId_symptomId">
 
 export type ConsultationSymptomOrderByWithAggregationInput = {
@@ -212,7 +212,7 @@ export type ConsultationSymptomScalarWhereWithAggregatesInput = {
 export type ConsultationSymptomCreateInput = {
   id?: string
   consultation: Prisma.ConsultationCreateNestedOneWithoutSymptomsInput
-  symptom: Prisma.SymptomCreateNestedOneWithoutConsultationSymptomsInput
+  symptoms: Prisma.SymptomCreateNestedOneWithoutConsultationSymptomsInput
 }
 
 export type ConsultationSymptomUncheckedCreateInput = {
@@ -224,7 +224,7 @@ export type ConsultationSymptomUncheckedCreateInput = {
 export type ConsultationSymptomUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutSymptomsNestedInput
-  symptom?: Prisma.SymptomUpdateOneRequiredWithoutConsultationSymptomsNestedInput
+  symptoms?: Prisma.SymptomUpdateOneRequiredWithoutConsultationSymptomsNestedInput
 }
 
 export type ConsultationSymptomUncheckedUpdateInput = {
@@ -288,45 +288,45 @@ export type ConsultationSymptomMinOrderByAggregateInput = {
   symptomId?: Prisma.SortOrder
 }
 
-export type ConsultationSymptomCreateNestedManyWithoutSymptomInput = {
-  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput> | Prisma.ConsultationSymptomCreateWithoutSymptomInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput[]
-  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput[]
-  createMany?: Prisma.ConsultationSymptomCreateManySymptomInputEnvelope
+export type ConsultationSymptomCreateNestedManyWithoutSymptomsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput> | Prisma.ConsultationSymptomCreateWithoutSymptomsInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput[]
+  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput[]
+  createMany?: Prisma.ConsultationSymptomCreateManySymptomsInputEnvelope
   connect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
 }
 
-export type ConsultationSymptomUncheckedCreateNestedManyWithoutSymptomInput = {
-  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput> | Prisma.ConsultationSymptomCreateWithoutSymptomInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput[]
-  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput[]
-  createMany?: Prisma.ConsultationSymptomCreateManySymptomInputEnvelope
+export type ConsultationSymptomUncheckedCreateNestedManyWithoutSymptomsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput> | Prisma.ConsultationSymptomCreateWithoutSymptomsInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput[]
+  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput[]
+  createMany?: Prisma.ConsultationSymptomCreateManySymptomsInputEnvelope
   connect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
 }
 
-export type ConsultationSymptomUpdateManyWithoutSymptomNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput> | Prisma.ConsultationSymptomCreateWithoutSymptomInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput[]
-  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput[]
-  upsert?: Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomInput | Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomInput[]
-  createMany?: Prisma.ConsultationSymptomCreateManySymptomInputEnvelope
+export type ConsultationSymptomUpdateManyWithoutSymptomsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput> | Prisma.ConsultationSymptomCreateWithoutSymptomsInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput[]
+  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput[]
+  upsert?: Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomsInput | Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomsInput[]
+  createMany?: Prisma.ConsultationSymptomCreateManySymptomsInputEnvelope
   set?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   disconnect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   delete?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   connect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
-  update?: Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomInput | Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomInput[]
-  updateMany?: Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomInput | Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomInput[]
+  update?: Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomsInput | Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomsInput[]
+  updateMany?: Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomsInput | Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomsInput[]
   deleteMany?: Prisma.ConsultationSymptomScalarWhereInput | Prisma.ConsultationSymptomScalarWhereInput[]
 }
 
-export type ConsultationSymptomUncheckedUpdateManyWithoutSymptomNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput> | Prisma.ConsultationSymptomCreateWithoutSymptomInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput[]
-  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomInput[]
-  upsert?: Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomInput | Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomInput[]
-  createMany?: Prisma.ConsultationSymptomCreateManySymptomInputEnvelope
+export type ConsultationSymptomUncheckedUpdateManyWithoutSymptomsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput> | Prisma.ConsultationSymptomCreateWithoutSymptomsInput[] | Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput[]
+  connectOrCreate?: Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput | Prisma.ConsultationSymptomCreateOrConnectWithoutSymptomsInput[]
+  upsert?: Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomsInput | Prisma.ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomsInput[]
+  createMany?: Prisma.ConsultationSymptomCreateManySymptomsInputEnvelope
   set?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   disconnect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   delete?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
   connect?: Prisma.ConsultationSymptomWhereUniqueInput | Prisma.ConsultationSymptomWhereUniqueInput[]
-  update?: Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomInput | Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomInput[]
-  updateMany?: Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomInput | Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomInput[]
+  update?: Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomsInput | Prisma.ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomsInput[]
+  updateMany?: Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomsInput | Prisma.ConsultationSymptomUpdateManyWithWhereWithoutSymptomsInput[]
   deleteMany?: Prisma.ConsultationSymptomScalarWhereInput | Prisma.ConsultationSymptomScalarWhereInput[]
 }
 
@@ -372,40 +372,40 @@ export type ConsultationSymptomUncheckedUpdateManyWithoutConsultationNestedInput
   deleteMany?: Prisma.ConsultationSymptomScalarWhereInput | Prisma.ConsultationSymptomScalarWhereInput[]
 }
 
-export type ConsultationSymptomCreateWithoutSymptomInput = {
+export type ConsultationSymptomCreateWithoutSymptomsInput = {
   id?: string
   consultation: Prisma.ConsultationCreateNestedOneWithoutSymptomsInput
 }
 
-export type ConsultationSymptomUncheckedCreateWithoutSymptomInput = {
+export type ConsultationSymptomUncheckedCreateWithoutSymptomsInput = {
   id?: string
   consultationId: string
 }
 
-export type ConsultationSymptomCreateOrConnectWithoutSymptomInput = {
+export type ConsultationSymptomCreateOrConnectWithoutSymptomsInput = {
   where: Prisma.ConsultationSymptomWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput>
+  create: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput>
 }
 
-export type ConsultationSymptomCreateManySymptomInputEnvelope = {
-  data: Prisma.ConsultationSymptomCreateManySymptomInput | Prisma.ConsultationSymptomCreateManySymptomInput[]
+export type ConsultationSymptomCreateManySymptomsInputEnvelope = {
+  data: Prisma.ConsultationSymptomCreateManySymptomsInput | Prisma.ConsultationSymptomCreateManySymptomsInput[]
   skipDuplicates?: boolean
 }
 
-export type ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomInput = {
+export type ConsultationSymptomUpsertWithWhereUniqueWithoutSymptomsInput = {
   where: Prisma.ConsultationSymptomWhereUniqueInput
-  update: Prisma.XOR<Prisma.ConsultationSymptomUpdateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedUpdateWithoutSymptomInput>
-  create: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomInput>
+  update: Prisma.XOR<Prisma.ConsultationSymptomUpdateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedUpdateWithoutSymptomsInput>
+  create: Prisma.XOR<Prisma.ConsultationSymptomCreateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedCreateWithoutSymptomsInput>
 }
 
-export type ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomInput = {
+export type ConsultationSymptomUpdateWithWhereUniqueWithoutSymptomsInput = {
   where: Prisma.ConsultationSymptomWhereUniqueInput
-  data: Prisma.XOR<Prisma.ConsultationSymptomUpdateWithoutSymptomInput, Prisma.ConsultationSymptomUncheckedUpdateWithoutSymptomInput>
+  data: Prisma.XOR<Prisma.ConsultationSymptomUpdateWithoutSymptomsInput, Prisma.ConsultationSymptomUncheckedUpdateWithoutSymptomsInput>
 }
 
-export type ConsultationSymptomUpdateManyWithWhereWithoutSymptomInput = {
+export type ConsultationSymptomUpdateManyWithWhereWithoutSymptomsInput = {
   where: Prisma.ConsultationSymptomScalarWhereInput
-  data: Prisma.XOR<Prisma.ConsultationSymptomUpdateManyMutationInput, Prisma.ConsultationSymptomUncheckedUpdateManyWithoutSymptomInput>
+  data: Prisma.XOR<Prisma.ConsultationSymptomUpdateManyMutationInput, Prisma.ConsultationSymptomUncheckedUpdateManyWithoutSymptomsInput>
 }
 
 export type ConsultationSymptomScalarWhereInput = {
@@ -419,7 +419,7 @@ export type ConsultationSymptomScalarWhereInput = {
 
 export type ConsultationSymptomCreateWithoutConsultationInput = {
   id?: string
-  symptom: Prisma.SymptomCreateNestedOneWithoutConsultationSymptomsInput
+  symptoms: Prisma.SymptomCreateNestedOneWithoutConsultationSymptomsInput
 }
 
 export type ConsultationSymptomUncheckedCreateWithoutConsultationInput = {
@@ -453,22 +453,22 @@ export type ConsultationSymptomUpdateManyWithWhereWithoutConsultationInput = {
   data: Prisma.XOR<Prisma.ConsultationSymptomUpdateManyMutationInput, Prisma.ConsultationSymptomUncheckedUpdateManyWithoutConsultationInput>
 }
 
-export type ConsultationSymptomCreateManySymptomInput = {
+export type ConsultationSymptomCreateManySymptomsInput = {
   id?: string
   consultationId: string
 }
 
-export type ConsultationSymptomUpdateWithoutSymptomInput = {
+export type ConsultationSymptomUpdateWithoutSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutSymptomsNestedInput
 }
 
-export type ConsultationSymptomUncheckedUpdateWithoutSymptomInput = {
+export type ConsultationSymptomUncheckedUpdateWithoutSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type ConsultationSymptomUncheckedUpdateManyWithoutSymptomInput = {
+export type ConsultationSymptomUncheckedUpdateManyWithoutSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -480,7 +480,7 @@ export type ConsultationSymptomCreateManyConsultationInput = {
 
 export type ConsultationSymptomUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  symptom?: Prisma.SymptomUpdateOneRequiredWithoutConsultationSymptomsNestedInput
+  symptoms?: Prisma.SymptomUpdateOneRequiredWithoutConsultationSymptomsNestedInput
 }
 
 export type ConsultationSymptomUncheckedUpdateWithoutConsultationInput = {
@@ -500,7 +500,7 @@ export type ConsultationSymptomSelect<ExtArgs extends runtime.Types.Extensions.I
   consultationId?: boolean
   symptomId?: boolean
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  symptom?: boolean | Prisma.SymptomDefaultArgs<ExtArgs>
+  symptoms?: boolean | Prisma.SymptomDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultationSymptom"]>
 
 
@@ -514,14 +514,14 @@ export type ConsultationSymptomSelectScalar = {
 export type ConsultationSymptomOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultationId" | "symptomId", ExtArgs["result"]["consultationSymptom"]>
 export type ConsultationSymptomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  symptom?: boolean | Prisma.SymptomDefaultArgs<ExtArgs>
+  symptoms?: boolean | Prisma.SymptomDefaultArgs<ExtArgs>
 }
 
 export type $ConsultationSymptomPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ConsultationSymptom"
   objects: {
     consultation: Prisma.$ConsultationPayload<ExtArgs>
-    symptom: Prisma.$SymptomPayload<ExtArgs>
+    symptoms: Prisma.$SymptomPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -868,7 +868,7 @@ readonly fields: ConsultationSymptomFieldRefs;
 export interface Prisma__ConsultationSymptomClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   consultation<T extends Prisma.ConsultationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConsultationDefaultArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  symptom<T extends Prisma.SymptomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SymptomDefaultArgs<ExtArgs>>): Prisma.Prisma__SymptomClient<runtime.Types.Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  symptoms<T extends Prisma.SymptomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SymptomDefaultArgs<ExtArgs>>): Prisma.Prisma__SymptomClient<runtime.Types.Result.GetResult<Prisma.$SymptomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

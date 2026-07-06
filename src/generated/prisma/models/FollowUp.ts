@@ -182,8 +182,8 @@ export type FollowUpWhereInput = {
   slotId?: Prisma.StringNullableFilter<"FollowUp"> | string | null
   isCompleted?: Prisma.BoolFilter<"FollowUp"> | boolean
   appointmentId?: Prisma.StringNullableFilter<"FollowUp"> | string | null
-  slots?: Prisma.XOR<Prisma.ClinicSlotsNullableScalarRelationFilter, Prisma.ClinicSlotsWhereInput> | null
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
+  slots?: Prisma.XOR<Prisma.ClinicSlotsNullableScalarRelationFilter, Prisma.ClinicSlotsWhereInput> | null
 }
 
 export type FollowUpOrderByWithRelationInput = {
@@ -192,8 +192,8 @@ export type FollowUpOrderByWithRelationInput = {
   slotId?: Prisma.SortOrderInput | Prisma.SortOrder
   isCompleted?: Prisma.SortOrder
   appointmentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  slots?: Prisma.ClinicSlotsOrderByWithRelationInput
   appointment?: Prisma.AppointmentOrderByWithRelationInput
+  slots?: Prisma.ClinicSlotsOrderByWithRelationInput
   _relevance?: Prisma.FollowUpOrderByRelevanceInput
 }
 
@@ -206,8 +206,8 @@ export type FollowUpWhereUniqueInput = Prisma.AtLeast<{
   slotId?: Prisma.StringNullableFilter<"FollowUp"> | string | null
   isCompleted?: Prisma.BoolFilter<"FollowUp"> | boolean
   appointmentId?: Prisma.StringNullableFilter<"FollowUp"> | string | null
-  slots?: Prisma.XOR<Prisma.ClinicSlotsNullableScalarRelationFilter, Prisma.ClinicSlotsWhereInput> | null
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
+  slots?: Prisma.XOR<Prisma.ClinicSlotsNullableScalarRelationFilter, Prisma.ClinicSlotsWhereInput> | null
 }, "id">
 
 export type FollowUpOrderByWithAggregationInput = {
@@ -233,15 +233,15 @@ export type FollowUpScalarWhereWithAggregatesInput = {
 }
 
 export type FollowUpCreateInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
-  slots?: Prisma.ClinicSlotsCreateNestedOneWithoutFollowupsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutFollowupInput
+  slots?: Prisma.ClinicSlotsCreateNestedOneWithoutFollowupsInput
 }
 
 export type FollowUpUncheckedCreateInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -252,8 +252,8 @@ export type FollowUpUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  slots?: Prisma.ClinicSlotsUpdateOneWithoutFollowupsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutFollowupNestedInput
+  slots?: Prisma.ClinicSlotsUpdateOneWithoutFollowupsNestedInput
 }
 
 export type FollowUpUncheckedUpdateInput = {
@@ -265,7 +265,7 @@ export type FollowUpUncheckedUpdateInput = {
 }
 
 export type FollowUpCreateManyInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -411,14 +411,14 @@ export type FollowUpUncheckedUpdateManyWithoutAppointmentNestedInput = {
 }
 
 export type FollowUpCreateWithoutSlotsInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointment?: Prisma.AppointmentCreateNestedOneWithoutFollowupInput
 }
 
 export type FollowUpUncheckedCreateWithoutSlotsInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointmentId?: string | null
@@ -462,14 +462,14 @@ export type FollowUpScalarWhereInput = {
 }
 
 export type FollowUpCreateWithoutAppointmentInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   slots?: Prisma.ClinicSlotsCreateNestedOneWithoutFollowupsInput
 }
 
 export type FollowUpUncheckedCreateWithoutAppointmentInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -502,7 +502,7 @@ export type FollowUpUpdateManyWithWhereWithoutAppointmentInput = {
 }
 
 export type FollowUpCreateManySlotsInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointmentId?: string | null
@@ -530,7 +530,7 @@ export type FollowUpUncheckedUpdateManyWithoutSlotsInput = {
 }
 
 export type FollowUpCreateManyAppointmentInput = {
-  id?: string
+  id: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -565,8 +565,8 @@ export type FollowUpSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   slotId?: boolean
   isCompleted?: boolean
   appointmentId?: boolean
-  slots?: boolean | Prisma.FollowUp$slotsArgs<ExtArgs>
   appointment?: boolean | Prisma.FollowUp$appointmentArgs<ExtArgs>
+  slots?: boolean | Prisma.FollowUp$slotsArgs<ExtArgs>
 }, ExtArgs["result"]["followUp"]>
 
 
@@ -581,15 +581,15 @@ export type FollowUpSelectScalar = {
 
 export type FollowUpOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "followUpDate" | "slotId" | "isCompleted" | "appointmentId", ExtArgs["result"]["followUp"]>
 export type FollowUpInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  slots?: boolean | Prisma.FollowUp$slotsArgs<ExtArgs>
   appointment?: boolean | Prisma.FollowUp$appointmentArgs<ExtArgs>
+  slots?: boolean | Prisma.FollowUp$slotsArgs<ExtArgs>
 }
 
 export type $FollowUpPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FollowUp"
   objects: {
-    slots: Prisma.$ClinicSlotsPayload<ExtArgs> | null
     appointment: Prisma.$AppointmentPayload<ExtArgs> | null
+    slots: Prisma.$ClinicSlotsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -937,8 +937,8 @@ readonly fields: FollowUpFieldRefs;
  */
 export interface Prisma__FollowUpClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  slots<T extends Prisma.FollowUp$slotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FollowUp$slotsArgs<ExtArgs>>): Prisma.Prisma__ClinicSlotsClient<runtime.Types.Result.GetResult<Prisma.$ClinicSlotsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   appointment<T extends Prisma.FollowUp$appointmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FollowUp$appointmentArgs<ExtArgs>>): Prisma.Prisma__AppointmentClient<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  slots<T extends Prisma.FollowUp$slotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FollowUp$slotsArgs<ExtArgs>>): Prisma.Prisma__ClinicSlotsClient<runtime.Types.Result.GetResult<Prisma.$ClinicSlotsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1191,7 +1191,7 @@ export type FollowUpCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * The data needed to create a FollowUp.
    */
-  data?: Prisma.XOR<Prisma.FollowUpCreateInput, Prisma.FollowUpUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.FollowUpCreateInput, Prisma.FollowUpUncheckedCreateInput>
 }
 
 /**
@@ -1316,25 +1316,6 @@ export type FollowUpDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * FollowUp.slots
- */
-export type FollowUp$slotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ClinicSlots
-   */
-  select?: Prisma.ClinicSlotsSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ClinicSlots
-   */
-  omit?: Prisma.ClinicSlotsOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ClinicSlotsInclude<ExtArgs> | null
-  where?: Prisma.ClinicSlotsWhereInput
-}
-
-/**
  * FollowUp.appointment
  */
 export type FollowUp$appointmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1351,6 +1332,25 @@ export type FollowUp$appointmentArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.AppointmentInclude<ExtArgs> | null
   where?: Prisma.AppointmentWhereInput
+}
+
+/**
+ * FollowUp.slots
+ */
+export type FollowUp$slotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClinicSlots
+   */
+  select?: Prisma.ClinicSlotsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClinicSlots
+   */
+  omit?: Prisma.ClinicSlotsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClinicSlotsInclude<ExtArgs> | null
+  where?: Prisma.ClinicSlotsWhereInput
 }
 
 /**

@@ -26,21 +26,21 @@ export type AggregatePremedication = {
 
 export type PremedicationMinAggregateOutputType = {
   id: string | null
-  premedicationNote: string | null
+  premedicarionNote: string | null
   investigationNote: string | null
   consultationId: string | null
 }
 
 export type PremedicationMaxAggregateOutputType = {
   id: string | null
-  premedicationNote: string | null
+  premedicarionNote: string | null
   investigationNote: string | null
   consultationId: string | null
 }
 
 export type PremedicationCountAggregateOutputType = {
   id: number
-  premedicationNote: number
+  premedicarionNote: number
   investigationNote: number
   consultationId: number
   _all: number
@@ -49,21 +49,21 @@ export type PremedicationCountAggregateOutputType = {
 
 export type PremedicationMinAggregateInputType = {
   id?: true
-  premedicationNote?: true
+  premedicarionNote?: true
   investigationNote?: true
   consultationId?: true
 }
 
 export type PremedicationMaxAggregateInputType = {
   id?: true
-  premedicationNote?: true
+  premedicarionNote?: true
   investigationNote?: true
   consultationId?: true
 }
 
 export type PremedicationCountAggregateInputType = {
   id?: true
-  premedicationNote?: true
+  premedicarionNote?: true
   investigationNote?: true
   consultationId?: true
   _all?: true
@@ -143,7 +143,7 @@ export type PremedicationGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type PremedicationGroupByOutputType = {
   id: string
-  premedicationNote: string | null
+  premedicarionNote: string | null
   investigationNote: string | null
   consultationId: string
   _count: PremedicationCountAggregateOutputType | null
@@ -171,7 +171,7 @@ export type PremedicationWhereInput = {
   OR?: Prisma.PremedicationWhereInput[]
   NOT?: Prisma.PremedicationWhereInput | Prisma.PremedicationWhereInput[]
   id?: Prisma.StringFilter<"Premedication"> | string
-  premedicationNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
+  premedicarionNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
   investigationNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
   consultationId?: Prisma.StringFilter<"Premedication"> | string
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
@@ -179,7 +179,7 @@ export type PremedicationWhereInput = {
 
 export type PremedicationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  premedicationNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  premedicarionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   investigationNote?: Prisma.SortOrderInput | Prisma.SortOrder
   consultationId?: Prisma.SortOrder
   consultation?: Prisma.ConsultationOrderByWithRelationInput
@@ -192,14 +192,14 @@ export type PremedicationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PremedicationWhereInput | Prisma.PremedicationWhereInput[]
   OR?: Prisma.PremedicationWhereInput[]
   NOT?: Prisma.PremedicationWhereInput | Prisma.PremedicationWhereInput[]
-  premedicationNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
+  premedicarionNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
   investigationNote?: Prisma.StringNullableFilter<"Premedication"> | string | null
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
 }, "id" | "consultationId">
 
 export type PremedicationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  premedicationNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  premedicarionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   investigationNote?: Prisma.SortOrderInput | Prisma.SortOrder
   consultationId?: Prisma.SortOrder
   _count?: Prisma.PremedicationCountOrderByAggregateInput
@@ -212,55 +212,55 @@ export type PremedicationScalarWhereWithAggregatesInput = {
   OR?: Prisma.PremedicationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PremedicationScalarWhereWithAggregatesInput | Prisma.PremedicationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Premedication"> | string
-  premedicationNote?: Prisma.StringNullableWithAggregatesFilter<"Premedication"> | string | null
+  premedicarionNote?: Prisma.StringNullableWithAggregatesFilter<"Premedication"> | string | null
   investigationNote?: Prisma.StringNullableWithAggregatesFilter<"Premedication"> | string | null
   consultationId?: Prisma.StringWithAggregatesFilter<"Premedication"> | string
 }
 
 export type PremedicationCreateInput = {
-  id?: string
-  premedicationNote?: string | null
+  id: string
+  premedicarionNote?: string | null
   investigationNote?: string | null
-  consultation: Prisma.ConsultationCreateNestedOneWithoutPreMedicationInput
+  consultation: Prisma.ConsultationCreateNestedOneWithoutPremedicationInput
 }
 
 export type PremedicationUncheckedCreateInput = {
-  id?: string
-  premedicationNote?: string | null
+  id: string
+  premedicarionNote?: string | null
   investigationNote?: string | null
   consultationId: string
 }
 
 export type PremedicationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  consultation?: Prisma.ConsultationUpdateOneRequiredWithoutPreMedicationNestedInput
+  consultation?: Prisma.ConsultationUpdateOneRequiredWithoutPremedicationNestedInput
 }
 
 export type PremedicationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PremedicationCreateManyInput = {
-  id?: string
-  premedicationNote?: string | null
+  id: string
+  premedicarionNote?: string | null
   investigationNote?: string | null
   consultationId: string
 }
 
 export type PremedicationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PremedicationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -278,21 +278,21 @@ export type PremedicationOrderByRelevanceInput = {
 
 export type PremedicationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  premedicationNote?: Prisma.SortOrder
+  premedicarionNote?: Prisma.SortOrder
   investigationNote?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
 }
 
 export type PremedicationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  premedicationNote?: Prisma.SortOrder
+  premedicarionNote?: Prisma.SortOrder
   investigationNote?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
 }
 
 export type PremedicationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  premedicationNote?: Prisma.SortOrder
+  premedicarionNote?: Prisma.SortOrder
   investigationNote?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
 }
@@ -330,14 +330,14 @@ export type PremedicationUncheckedUpdateOneWithoutConsultationNestedInput = {
 }
 
 export type PremedicationCreateWithoutConsultationInput = {
-  id?: string
-  premedicationNote?: string | null
+  id: string
+  premedicarionNote?: string | null
   investigationNote?: string | null
 }
 
 export type PremedicationUncheckedCreateWithoutConsultationInput = {
-  id?: string
-  premedicationNote?: string | null
+  id: string
+  premedicarionNote?: string | null
   investigationNote?: string | null
 }
 
@@ -359,13 +359,13 @@ export type PremedicationUpdateToOneWithWhereWithoutConsultationInput = {
 
 export type PremedicationUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PremedicationUncheckedUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  premedicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premedicarionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   investigationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -373,7 +373,7 @@ export type PremedicationUncheckedUpdateWithoutConsultationInput = {
 
 export type PremedicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  premedicationNote?: boolean
+  premedicarionNote?: boolean
   investigationNote?: boolean
   consultationId?: boolean
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
@@ -383,12 +383,12 @@ export type PremedicationSelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type PremedicationSelectScalar = {
   id?: boolean
-  premedicationNote?: boolean
+  premedicarionNote?: boolean
   investigationNote?: boolean
   consultationId?: boolean
 }
 
-export type PremedicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "premedicationNote" | "investigationNote" | "consultationId", ExtArgs["result"]["premedication"]>
+export type PremedicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "premedicarionNote" | "investigationNote" | "consultationId", ExtArgs["result"]["premedication"]>
 export type PremedicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
 }
@@ -400,7 +400,7 @@ export type $PremedicationPayload<ExtArgs extends runtime.Types.Extensions.Inter
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    premedicationNote: string | null
+    premedicarionNote: string | null
     investigationNote: string | null
     consultationId: string
   }, ExtArgs["result"]["premedication"]>
@@ -774,7 +774,7 @@ export interface Prisma__PremedicationClient<T, Null = never, ExtArgs extends ru
  */
 export interface PremedicationFieldRefs {
   readonly id: Prisma.FieldRef<"Premedication", 'String'>
-  readonly premedicationNote: Prisma.FieldRef<"Premedication", 'String'>
+  readonly premedicarionNote: Prisma.FieldRef<"Premedication", 'String'>
   readonly investigationNote: Prisma.FieldRef<"Premedication", 'String'>
   readonly consultationId: Prisma.FieldRef<"Premedication", 'String'>
 }

@@ -167,7 +167,7 @@ export type ConsultationTestWhereInput = {
   consultationId?: Prisma.StringFilter<"ConsultationTest"> | string
   testId?: Prisma.StringFilter<"ConsultationTest"> | string
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  test?: Prisma.XOR<Prisma.LabTestScalarRelationFilter, Prisma.LabTestWhereInput>
+  lab_tests?: Prisma.XOR<Prisma.LabTestScalarRelationFilter, Prisma.LabTestWhereInput>
 }
 
 export type ConsultationTestOrderByWithRelationInput = {
@@ -175,7 +175,7 @@ export type ConsultationTestOrderByWithRelationInput = {
   consultationId?: Prisma.SortOrder
   testId?: Prisma.SortOrder
   consultation?: Prisma.ConsultationOrderByWithRelationInput
-  test?: Prisma.LabTestOrderByWithRelationInput
+  lab_tests?: Prisma.LabTestOrderByWithRelationInput
   _relevance?: Prisma.ConsultationTestOrderByRelevanceInput
 }
 
@@ -188,7 +188,7 @@ export type ConsultationTestWhereUniqueInput = Prisma.AtLeast<{
   consultationId?: Prisma.StringFilter<"ConsultationTest"> | string
   testId?: Prisma.StringFilter<"ConsultationTest"> | string
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  test?: Prisma.XOR<Prisma.LabTestScalarRelationFilter, Prisma.LabTestWhereInput>
+  lab_tests?: Prisma.XOR<Prisma.LabTestScalarRelationFilter, Prisma.LabTestWhereInput>
 }, "id" | "consultationId_testId">
 
 export type ConsultationTestOrderByWithAggregationInput = {
@@ -212,7 +212,7 @@ export type ConsultationTestScalarWhereWithAggregatesInput = {
 export type ConsultationTestCreateInput = {
   id?: string
   consultation: Prisma.ConsultationCreateNestedOneWithoutTestsInput
-  test: Prisma.LabTestCreateNestedOneWithoutConsultationTestsInput
+  lab_tests: Prisma.LabTestCreateNestedOneWithoutConsultationTestsInput
 }
 
 export type ConsultationTestUncheckedCreateInput = {
@@ -224,7 +224,7 @@ export type ConsultationTestUncheckedCreateInput = {
 export type ConsultationTestUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutTestsNestedInput
-  test?: Prisma.LabTestUpdateOneRequiredWithoutConsultationTestsNestedInput
+  lab_tests?: Prisma.LabTestUpdateOneRequiredWithoutConsultationTestsNestedInput
 }
 
 export type ConsultationTestUncheckedUpdateInput = {
@@ -288,45 +288,45 @@ export type ConsultationTestMinOrderByAggregateInput = {
   testId?: Prisma.SortOrder
 }
 
-export type ConsultationTestCreateNestedManyWithoutTestInput = {
-  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput> | Prisma.ConsultationTestCreateWithoutTestInput[] | Prisma.ConsultationTestUncheckedCreateWithoutTestInput[]
-  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutTestInput | Prisma.ConsultationTestCreateOrConnectWithoutTestInput[]
-  createMany?: Prisma.ConsultationTestCreateManyTestInputEnvelope
+export type ConsultationTestCreateNestedManyWithoutLab_testsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput> | Prisma.ConsultationTestCreateWithoutLab_testsInput[] | Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput[]
+  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput | Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput[]
+  createMany?: Prisma.ConsultationTestCreateManyLab_testsInputEnvelope
   connect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
 }
 
-export type ConsultationTestUncheckedCreateNestedManyWithoutTestInput = {
-  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput> | Prisma.ConsultationTestCreateWithoutTestInput[] | Prisma.ConsultationTestUncheckedCreateWithoutTestInput[]
-  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutTestInput | Prisma.ConsultationTestCreateOrConnectWithoutTestInput[]
-  createMany?: Prisma.ConsultationTestCreateManyTestInputEnvelope
+export type ConsultationTestUncheckedCreateNestedManyWithoutLab_testsInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput> | Prisma.ConsultationTestCreateWithoutLab_testsInput[] | Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput[]
+  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput | Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput[]
+  createMany?: Prisma.ConsultationTestCreateManyLab_testsInputEnvelope
   connect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
 }
 
-export type ConsultationTestUpdateManyWithoutTestNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput> | Prisma.ConsultationTestCreateWithoutTestInput[] | Prisma.ConsultationTestUncheckedCreateWithoutTestInput[]
-  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutTestInput | Prisma.ConsultationTestCreateOrConnectWithoutTestInput[]
-  upsert?: Prisma.ConsultationTestUpsertWithWhereUniqueWithoutTestInput | Prisma.ConsultationTestUpsertWithWhereUniqueWithoutTestInput[]
-  createMany?: Prisma.ConsultationTestCreateManyTestInputEnvelope
+export type ConsultationTestUpdateManyWithoutLab_testsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput> | Prisma.ConsultationTestCreateWithoutLab_testsInput[] | Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput[]
+  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput | Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput[]
+  upsert?: Prisma.ConsultationTestUpsertWithWhereUniqueWithoutLab_testsInput | Prisma.ConsultationTestUpsertWithWhereUniqueWithoutLab_testsInput[]
+  createMany?: Prisma.ConsultationTestCreateManyLab_testsInputEnvelope
   set?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   disconnect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   delete?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   connect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
-  update?: Prisma.ConsultationTestUpdateWithWhereUniqueWithoutTestInput | Prisma.ConsultationTestUpdateWithWhereUniqueWithoutTestInput[]
-  updateMany?: Prisma.ConsultationTestUpdateManyWithWhereWithoutTestInput | Prisma.ConsultationTestUpdateManyWithWhereWithoutTestInput[]
+  update?: Prisma.ConsultationTestUpdateWithWhereUniqueWithoutLab_testsInput | Prisma.ConsultationTestUpdateWithWhereUniqueWithoutLab_testsInput[]
+  updateMany?: Prisma.ConsultationTestUpdateManyWithWhereWithoutLab_testsInput | Prisma.ConsultationTestUpdateManyWithWhereWithoutLab_testsInput[]
   deleteMany?: Prisma.ConsultationTestScalarWhereInput | Prisma.ConsultationTestScalarWhereInput[]
 }
 
-export type ConsultationTestUncheckedUpdateManyWithoutTestNestedInput = {
-  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput> | Prisma.ConsultationTestCreateWithoutTestInput[] | Prisma.ConsultationTestUncheckedCreateWithoutTestInput[]
-  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutTestInput | Prisma.ConsultationTestCreateOrConnectWithoutTestInput[]
-  upsert?: Prisma.ConsultationTestUpsertWithWhereUniqueWithoutTestInput | Prisma.ConsultationTestUpsertWithWhereUniqueWithoutTestInput[]
-  createMany?: Prisma.ConsultationTestCreateManyTestInputEnvelope
+export type ConsultationTestUncheckedUpdateManyWithoutLab_testsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput> | Prisma.ConsultationTestCreateWithoutLab_testsInput[] | Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput[]
+  connectOrCreate?: Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput | Prisma.ConsultationTestCreateOrConnectWithoutLab_testsInput[]
+  upsert?: Prisma.ConsultationTestUpsertWithWhereUniqueWithoutLab_testsInput | Prisma.ConsultationTestUpsertWithWhereUniqueWithoutLab_testsInput[]
+  createMany?: Prisma.ConsultationTestCreateManyLab_testsInputEnvelope
   set?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   disconnect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   delete?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
   connect?: Prisma.ConsultationTestWhereUniqueInput | Prisma.ConsultationTestWhereUniqueInput[]
-  update?: Prisma.ConsultationTestUpdateWithWhereUniqueWithoutTestInput | Prisma.ConsultationTestUpdateWithWhereUniqueWithoutTestInput[]
-  updateMany?: Prisma.ConsultationTestUpdateManyWithWhereWithoutTestInput | Prisma.ConsultationTestUpdateManyWithWhereWithoutTestInput[]
+  update?: Prisma.ConsultationTestUpdateWithWhereUniqueWithoutLab_testsInput | Prisma.ConsultationTestUpdateWithWhereUniqueWithoutLab_testsInput[]
+  updateMany?: Prisma.ConsultationTestUpdateManyWithWhereWithoutLab_testsInput | Prisma.ConsultationTestUpdateManyWithWhereWithoutLab_testsInput[]
   deleteMany?: Prisma.ConsultationTestScalarWhereInput | Prisma.ConsultationTestScalarWhereInput[]
 }
 
@@ -372,40 +372,40 @@ export type ConsultationTestUncheckedUpdateManyWithoutConsultationNestedInput = 
   deleteMany?: Prisma.ConsultationTestScalarWhereInput | Prisma.ConsultationTestScalarWhereInput[]
 }
 
-export type ConsultationTestCreateWithoutTestInput = {
+export type ConsultationTestCreateWithoutLab_testsInput = {
   id?: string
   consultation: Prisma.ConsultationCreateNestedOneWithoutTestsInput
 }
 
-export type ConsultationTestUncheckedCreateWithoutTestInput = {
+export type ConsultationTestUncheckedCreateWithoutLab_testsInput = {
   id?: string
   consultationId: string
 }
 
-export type ConsultationTestCreateOrConnectWithoutTestInput = {
+export type ConsultationTestCreateOrConnectWithoutLab_testsInput = {
   where: Prisma.ConsultationTestWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput>
+  create: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput>
 }
 
-export type ConsultationTestCreateManyTestInputEnvelope = {
-  data: Prisma.ConsultationTestCreateManyTestInput | Prisma.ConsultationTestCreateManyTestInput[]
+export type ConsultationTestCreateManyLab_testsInputEnvelope = {
+  data: Prisma.ConsultationTestCreateManyLab_testsInput | Prisma.ConsultationTestCreateManyLab_testsInput[]
   skipDuplicates?: boolean
 }
 
-export type ConsultationTestUpsertWithWhereUniqueWithoutTestInput = {
+export type ConsultationTestUpsertWithWhereUniqueWithoutLab_testsInput = {
   where: Prisma.ConsultationTestWhereUniqueInput
-  update: Prisma.XOR<Prisma.ConsultationTestUpdateWithoutTestInput, Prisma.ConsultationTestUncheckedUpdateWithoutTestInput>
-  create: Prisma.XOR<Prisma.ConsultationTestCreateWithoutTestInput, Prisma.ConsultationTestUncheckedCreateWithoutTestInput>
+  update: Prisma.XOR<Prisma.ConsultationTestUpdateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedUpdateWithoutLab_testsInput>
+  create: Prisma.XOR<Prisma.ConsultationTestCreateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedCreateWithoutLab_testsInput>
 }
 
-export type ConsultationTestUpdateWithWhereUniqueWithoutTestInput = {
+export type ConsultationTestUpdateWithWhereUniqueWithoutLab_testsInput = {
   where: Prisma.ConsultationTestWhereUniqueInput
-  data: Prisma.XOR<Prisma.ConsultationTestUpdateWithoutTestInput, Prisma.ConsultationTestUncheckedUpdateWithoutTestInput>
+  data: Prisma.XOR<Prisma.ConsultationTestUpdateWithoutLab_testsInput, Prisma.ConsultationTestUncheckedUpdateWithoutLab_testsInput>
 }
 
-export type ConsultationTestUpdateManyWithWhereWithoutTestInput = {
+export type ConsultationTestUpdateManyWithWhereWithoutLab_testsInput = {
   where: Prisma.ConsultationTestScalarWhereInput
-  data: Prisma.XOR<Prisma.ConsultationTestUpdateManyMutationInput, Prisma.ConsultationTestUncheckedUpdateManyWithoutTestInput>
+  data: Prisma.XOR<Prisma.ConsultationTestUpdateManyMutationInput, Prisma.ConsultationTestUncheckedUpdateManyWithoutLab_testsInput>
 }
 
 export type ConsultationTestScalarWhereInput = {
@@ -419,7 +419,7 @@ export type ConsultationTestScalarWhereInput = {
 
 export type ConsultationTestCreateWithoutConsultationInput = {
   id?: string
-  test: Prisma.LabTestCreateNestedOneWithoutConsultationTestsInput
+  lab_tests: Prisma.LabTestCreateNestedOneWithoutConsultationTestsInput
 }
 
 export type ConsultationTestUncheckedCreateWithoutConsultationInput = {
@@ -453,22 +453,22 @@ export type ConsultationTestUpdateManyWithWhereWithoutConsultationInput = {
   data: Prisma.XOR<Prisma.ConsultationTestUpdateManyMutationInput, Prisma.ConsultationTestUncheckedUpdateManyWithoutConsultationInput>
 }
 
-export type ConsultationTestCreateManyTestInput = {
+export type ConsultationTestCreateManyLab_testsInput = {
   id?: string
   consultationId: string
 }
 
-export type ConsultationTestUpdateWithoutTestInput = {
+export type ConsultationTestUpdateWithoutLab_testsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutTestsNestedInput
 }
 
-export type ConsultationTestUncheckedUpdateWithoutTestInput = {
+export type ConsultationTestUncheckedUpdateWithoutLab_testsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type ConsultationTestUncheckedUpdateManyWithoutTestInput = {
+export type ConsultationTestUncheckedUpdateManyWithoutLab_testsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -480,7 +480,7 @@ export type ConsultationTestCreateManyConsultationInput = {
 
 export type ConsultationTestUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  test?: Prisma.LabTestUpdateOneRequiredWithoutConsultationTestsNestedInput
+  lab_tests?: Prisma.LabTestUpdateOneRequiredWithoutConsultationTestsNestedInput
 }
 
 export type ConsultationTestUncheckedUpdateWithoutConsultationInput = {
@@ -500,7 +500,7 @@ export type ConsultationTestSelect<ExtArgs extends runtime.Types.Extensions.Inte
   consultationId?: boolean
   testId?: boolean
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  test?: boolean | Prisma.LabTestDefaultArgs<ExtArgs>
+  lab_tests?: boolean | Prisma.LabTestDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultationTest"]>
 
 
@@ -514,14 +514,14 @@ export type ConsultationTestSelectScalar = {
 export type ConsultationTestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultationId" | "testId", ExtArgs["result"]["consultationTest"]>
 export type ConsultationTestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  test?: boolean | Prisma.LabTestDefaultArgs<ExtArgs>
+  lab_tests?: boolean | Prisma.LabTestDefaultArgs<ExtArgs>
 }
 
 export type $ConsultationTestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ConsultationTest"
   objects: {
     consultation: Prisma.$ConsultationPayload<ExtArgs>
-    test: Prisma.$LabTestPayload<ExtArgs>
+    lab_tests: Prisma.$LabTestPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -868,7 +868,7 @@ readonly fields: ConsultationTestFieldRefs;
 export interface Prisma__ConsultationTestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   consultation<T extends Prisma.ConsultationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConsultationDefaultArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  test<T extends Prisma.LabTestDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LabTestDefaultArgs<ExtArgs>>): Prisma.Prisma__LabTestClient<runtime.Types.Result.GetResult<Prisma.$LabTestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  lab_tests<T extends Prisma.LabTestDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LabTestDefaultArgs<ExtArgs>>): Prisma.Prisma__LabTestClient<runtime.Types.Result.GetResult<Prisma.$LabTestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
