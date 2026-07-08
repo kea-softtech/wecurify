@@ -27,19 +27,25 @@ export type AggregateConsultationTreatment = {
 export type ConsultationTreatmentMinAggregateOutputType = {
   id: string | null
   consultationId: string | null
+  plannedDate: Date | null
   treatmentId: string | null
+  assignedDoctorId: string | null
 }
 
 export type ConsultationTreatmentMaxAggregateOutputType = {
   id: string | null
   consultationId: string | null
+  plannedDate: Date | null
   treatmentId: string | null
+  assignedDoctorId: string | null
 }
 
 export type ConsultationTreatmentCountAggregateOutputType = {
   id: number
   consultationId: number
+  plannedDate: number
   treatmentId: number
+  assignedDoctorId: number
   _all: number
 }
 
@@ -47,19 +53,25 @@ export type ConsultationTreatmentCountAggregateOutputType = {
 export type ConsultationTreatmentMinAggregateInputType = {
   id?: true
   consultationId?: true
+  plannedDate?: true
   treatmentId?: true
+  assignedDoctorId?: true
 }
 
 export type ConsultationTreatmentMaxAggregateInputType = {
   id?: true
   consultationId?: true
+  plannedDate?: true
   treatmentId?: true
+  assignedDoctorId?: true
 }
 
 export type ConsultationTreatmentCountAggregateInputType = {
   id?: true
   consultationId?: true
+  plannedDate?: true
   treatmentId?: true
+  assignedDoctorId?: true
   _all?: true
 }
 
@@ -138,7 +150,9 @@ export type ConsultationTreatmentGroupByArgs<ExtArgs extends runtime.Types.Exten
 export type ConsultationTreatmentGroupByOutputType = {
   id: string
   consultationId: string
+  plannedDate: Date | null
   treatmentId: string
+  assignedDoctorId: string | null
   _count: ConsultationTreatmentCountAggregateOutputType | null
   _min: ConsultationTreatmentMinAggregateOutputType | null
   _max: ConsultationTreatmentMaxAggregateOutputType | null
@@ -165,36 +179,47 @@ export type ConsultationTreatmentWhereInput = {
   NOT?: Prisma.ConsultationTreatmentWhereInput | Prisma.ConsultationTreatmentWhereInput[]
   id?: Prisma.StringFilter<"ConsultationTreatment"> | string
   consultationId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  plannedDate?: Prisma.DateTimeNullableFilter<"ConsultationTreatment"> | Date | string | null
   treatmentId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  assignedDoctorId?: Prisma.StringNullableFilter<"ConsultationTreatment"> | string | null
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  Treatment?: Prisma.XOR<Prisma.TreatmentScalarRelationFilter, Prisma.TreatmentWhereInput>
+  treatment?: Prisma.XOR<Prisma.TreatmentScalarRelationFilter, Prisma.TreatmentWhereInput>
+  assignedDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
 }
 
 export type ConsultationTreatmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
+  plannedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   treatmentId?: Prisma.SortOrder
+  assignedDoctorId?: Prisma.SortOrderInput | Prisma.SortOrder
   consultation?: Prisma.ConsultationOrderByWithRelationInput
-  Treatment?: Prisma.TreatmentOrderByWithRelationInput
+  treatment?: Prisma.TreatmentOrderByWithRelationInput
+  assignedDoctor?: Prisma.doctorsOrderByWithRelationInput
   _relevance?: Prisma.ConsultationTreatmentOrderByRelevanceInput
 }
 
 export type ConsultationTreatmentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  consultationId_treatmentId?: Prisma.ConsultationTreatmentConsultationIdTreatmentIdCompoundUniqueInput
+  consultationId_treatmentId_assignedDoctorId?: Prisma.ConsultationTreatmentConsultationIdTreatmentIdAssignedDoctorIdCompoundUniqueInput
   AND?: Prisma.ConsultationTreatmentWhereInput | Prisma.ConsultationTreatmentWhereInput[]
   OR?: Prisma.ConsultationTreatmentWhereInput[]
   NOT?: Prisma.ConsultationTreatmentWhereInput | Prisma.ConsultationTreatmentWhereInput[]
   consultationId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  plannedDate?: Prisma.DateTimeNullableFilter<"ConsultationTreatment"> | Date | string | null
   treatmentId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  assignedDoctorId?: Prisma.StringNullableFilter<"ConsultationTreatment"> | string | null
   consultation?: Prisma.XOR<Prisma.ConsultationScalarRelationFilter, Prisma.ConsultationWhereInput>
-  Treatment?: Prisma.XOR<Prisma.TreatmentScalarRelationFilter, Prisma.TreatmentWhereInput>
-}, "id" | "consultationId_treatmentId">
+  treatment?: Prisma.XOR<Prisma.TreatmentScalarRelationFilter, Prisma.TreatmentWhereInput>
+  assignedDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
+}, "id" | "consultationId_treatmentId_assignedDoctorId">
 
 export type ConsultationTreatmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
+  plannedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   treatmentId?: Prisma.SortOrder
+  assignedDoctorId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ConsultationTreatmentCountOrderByAggregateInput
   _max?: Prisma.ConsultationTreatmentMaxOrderByAggregateInput
   _min?: Prisma.ConsultationTreatmentMinOrderByAggregateInput
@@ -206,47 +231,62 @@ export type ConsultationTreatmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ConsultationTreatmentScalarWhereWithAggregatesInput | Prisma.ConsultationTreatmentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ConsultationTreatment"> | string
   consultationId?: Prisma.StringWithAggregatesFilter<"ConsultationTreatment"> | string
+  plannedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ConsultationTreatment"> | Date | string | null
   treatmentId?: Prisma.StringWithAggregatesFilter<"ConsultationTreatment"> | string
+  assignedDoctorId?: Prisma.StringNullableWithAggregatesFilter<"ConsultationTreatment"> | string | null
 }
 
 export type ConsultationTreatmentCreateInput = {
   id?: string
+  plannedDate?: Date | string | null
   consultation: Prisma.ConsultationCreateNestedOneWithoutTreatmentsInput
-  Treatment: Prisma.TreatmentCreateNestedOneWithoutConsultationTreatmentsInput
+  treatment: Prisma.TreatmentCreateNestedOneWithoutConsultationTreatmentsInput
+  assignedDoctor?: Prisma.doctorsCreateNestedOneWithoutConsultationTreatmentInput
 }
 
 export type ConsultationTreatmentUncheckedCreateInput = {
   id?: string
   consultationId: string
+  plannedDate?: Date | string | null
   treatmentId: string
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutTreatmentsNestedInput
-  Treatment?: Prisma.TreatmentUpdateOneRequiredWithoutConsultationTreatmentsNestedInput
+  treatment?: Prisma.TreatmentUpdateOneRequiredWithoutConsultationTreatmentsNestedInput
+  assignedDoctor?: Prisma.doctorsUpdateOneWithoutConsultationTreatmentNestedInput
 }
 
 export type ConsultationTreatmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConsultationTreatmentCreateManyInput = {
   id?: string
   consultationId: string
+  plannedDate?: Date | string | null
   treatmentId: string
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConsultationTreatmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConsultationTreatmentListRelationFilter = {
@@ -265,27 +305,76 @@ export type ConsultationTreatmentOrderByRelevanceInput = {
   search: string
 }
 
-export type ConsultationTreatmentConsultationIdTreatmentIdCompoundUniqueInput = {
+export type ConsultationTreatmentConsultationIdTreatmentIdAssignedDoctorIdCompoundUniqueInput = {
   consultationId: string
   treatmentId: string
+  assignedDoctorId: string
 }
 
 export type ConsultationTreatmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
+  plannedDate?: Prisma.SortOrder
   treatmentId?: Prisma.SortOrder
+  assignedDoctorId?: Prisma.SortOrder
 }
 
 export type ConsultationTreatmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
+  plannedDate?: Prisma.SortOrder
   treatmentId?: Prisma.SortOrder
+  assignedDoctorId?: Prisma.SortOrder
 }
 
 export type ConsultationTreatmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   consultationId?: Prisma.SortOrder
+  plannedDate?: Prisma.SortOrder
   treatmentId?: Prisma.SortOrder
+  assignedDoctorId?: Prisma.SortOrder
+}
+
+export type ConsultationTreatmentCreateNestedManyWithoutAssignedDoctorInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput> | Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput[] | Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput[]
+  connectOrCreate?: Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput[]
+  createMany?: Prisma.ConsultationTreatmentCreateManyAssignedDoctorInputEnvelope
+  connect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+}
+
+export type ConsultationTreatmentUncheckedCreateNestedManyWithoutAssignedDoctorInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput> | Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput[] | Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput[]
+  connectOrCreate?: Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput[]
+  createMany?: Prisma.ConsultationTreatmentCreateManyAssignedDoctorInputEnvelope
+  connect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+}
+
+export type ConsultationTreatmentUpdateManyWithoutAssignedDoctorNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput> | Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput[] | Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput[]
+  connectOrCreate?: Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput[]
+  upsert?: Prisma.ConsultationTreatmentUpsertWithWhereUniqueWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpsertWithWhereUniqueWithoutAssignedDoctorInput[]
+  createMany?: Prisma.ConsultationTreatmentCreateManyAssignedDoctorInputEnvelope
+  set?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  disconnect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  delete?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  connect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  update?: Prisma.ConsultationTreatmentUpdateWithWhereUniqueWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpdateWithWhereUniqueWithoutAssignedDoctorInput[]
+  updateMany?: Prisma.ConsultationTreatmentUpdateManyWithWhereWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpdateManyWithWhereWithoutAssignedDoctorInput[]
+  deleteMany?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
+}
+
+export type ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput> | Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput[] | Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput[]
+  connectOrCreate?: Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput[]
+  upsert?: Prisma.ConsultationTreatmentUpsertWithWhereUniqueWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpsertWithWhereUniqueWithoutAssignedDoctorInput[]
+  createMany?: Prisma.ConsultationTreatmentCreateManyAssignedDoctorInputEnvelope
+  set?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  disconnect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  delete?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  connect?: Prisma.ConsultationTreatmentWhereUniqueInput | Prisma.ConsultationTreatmentWhereUniqueInput[]
+  update?: Prisma.ConsultationTreatmentUpdateWithWhereUniqueWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpdateWithWhereUniqueWithoutAssignedDoctorInput[]
+  updateMany?: Prisma.ConsultationTreatmentUpdateManyWithWhereWithoutAssignedDoctorInput | Prisma.ConsultationTreatmentUpdateManyWithWhereWithoutAssignedDoctorInput[]
+  deleteMany?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
 }
 
 export type ConsultationTreatmentCreateNestedManyWithoutTreatmentInput = {
@@ -372,14 +461,69 @@ export type ConsultationTreatmentUncheckedUpdateManyWithoutConsultationNestedInp
   deleteMany?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
 }
 
+export type ConsultationTreatmentCreateWithoutAssignedDoctorInput = {
+  id?: string
+  plannedDate?: Date | string | null
+  consultation: Prisma.ConsultationCreateNestedOneWithoutTreatmentsInput
+  treatment: Prisma.TreatmentCreateNestedOneWithoutConsultationTreatmentsInput
+}
+
+export type ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput = {
+  id?: string
+  consultationId: string
+  plannedDate?: Date | string | null
+  treatmentId: string
+}
+
+export type ConsultationTreatmentCreateOrConnectWithoutAssignedDoctorInput = {
+  where: Prisma.ConsultationTreatmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput>
+}
+
+export type ConsultationTreatmentCreateManyAssignedDoctorInputEnvelope = {
+  data: Prisma.ConsultationTreatmentCreateManyAssignedDoctorInput | Prisma.ConsultationTreatmentCreateManyAssignedDoctorInput[]
+  skipDuplicates?: boolean
+}
+
+export type ConsultationTreatmentUpsertWithWhereUniqueWithoutAssignedDoctorInput = {
+  where: Prisma.ConsultationTreatmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.ConsultationTreatmentUpdateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedUpdateWithoutAssignedDoctorInput>
+  create: Prisma.XOR<Prisma.ConsultationTreatmentCreateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedCreateWithoutAssignedDoctorInput>
+}
+
+export type ConsultationTreatmentUpdateWithWhereUniqueWithoutAssignedDoctorInput = {
+  where: Prisma.ConsultationTreatmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.ConsultationTreatmentUpdateWithoutAssignedDoctorInput, Prisma.ConsultationTreatmentUncheckedUpdateWithoutAssignedDoctorInput>
+}
+
+export type ConsultationTreatmentUpdateManyWithWhereWithoutAssignedDoctorInput = {
+  where: Prisma.ConsultationTreatmentScalarWhereInput
+  data: Prisma.XOR<Prisma.ConsultationTreatmentUpdateManyMutationInput, Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorInput>
+}
+
+export type ConsultationTreatmentScalarWhereInput = {
+  AND?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
+  OR?: Prisma.ConsultationTreatmentScalarWhereInput[]
+  NOT?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
+  id?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  consultationId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  plannedDate?: Prisma.DateTimeNullableFilter<"ConsultationTreatment"> | Date | string | null
+  treatmentId?: Prisma.StringFilter<"ConsultationTreatment"> | string
+  assignedDoctorId?: Prisma.StringNullableFilter<"ConsultationTreatment"> | string | null
+}
+
 export type ConsultationTreatmentCreateWithoutTreatmentInput = {
   id?: string
+  plannedDate?: Date | string | null
   consultation: Prisma.ConsultationCreateNestedOneWithoutTreatmentsInput
+  assignedDoctor?: Prisma.doctorsCreateNestedOneWithoutConsultationTreatmentInput
 }
 
 export type ConsultationTreatmentUncheckedCreateWithoutTreatmentInput = {
   id?: string
   consultationId: string
+  plannedDate?: Date | string | null
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentCreateOrConnectWithoutTreatmentInput = {
@@ -408,23 +552,18 @@ export type ConsultationTreatmentUpdateManyWithWhereWithoutTreatmentInput = {
   data: Prisma.XOR<Prisma.ConsultationTreatmentUpdateManyMutationInput, Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutTreatmentInput>
 }
 
-export type ConsultationTreatmentScalarWhereInput = {
-  AND?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
-  OR?: Prisma.ConsultationTreatmentScalarWhereInput[]
-  NOT?: Prisma.ConsultationTreatmentScalarWhereInput | Prisma.ConsultationTreatmentScalarWhereInput[]
-  id?: Prisma.StringFilter<"ConsultationTreatment"> | string
-  consultationId?: Prisma.StringFilter<"ConsultationTreatment"> | string
-  treatmentId?: Prisma.StringFilter<"ConsultationTreatment"> | string
-}
-
 export type ConsultationTreatmentCreateWithoutConsultationInput = {
   id?: string
-  Treatment: Prisma.TreatmentCreateNestedOneWithoutConsultationTreatmentsInput
+  plannedDate?: Date | string | null
+  treatment: Prisma.TreatmentCreateNestedOneWithoutConsultationTreatmentsInput
+  assignedDoctor?: Prisma.doctorsCreateNestedOneWithoutConsultationTreatmentInput
 }
 
 export type ConsultationTreatmentUncheckedCreateWithoutConsultationInput = {
   id?: string
+  plannedDate?: Date | string | null
   treatmentId: string
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentCreateOrConnectWithoutConsultationInput = {
@@ -453,44 +592,88 @@ export type ConsultationTreatmentUpdateManyWithWhereWithoutConsultationInput = {
   data: Prisma.XOR<Prisma.ConsultationTreatmentUpdateManyMutationInput, Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutConsultationInput>
 }
 
+export type ConsultationTreatmentCreateManyAssignedDoctorInput = {
+  id?: string
+  consultationId: string
+  plannedDate?: Date | string | null
+  treatmentId: string
+}
+
+export type ConsultationTreatmentUpdateWithoutAssignedDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consultation?: Prisma.ConsultationUpdateOneRequiredWithoutTreatmentsNestedInput
+  treatment?: Prisma.TreatmentUpdateOneRequiredWithoutConsultationTreatmentsNestedInput
+}
+
+export type ConsultationTreatmentUncheckedUpdateWithoutAssignedDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type ConsultationTreatmentUncheckedUpdateManyWithoutAssignedDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type ConsultationTreatmentCreateManyTreatmentInput = {
   id?: string
   consultationId: string
+  plannedDate?: Date | string | null
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentUpdateWithoutTreatmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consultation?: Prisma.ConsultationUpdateOneRequiredWithoutTreatmentsNestedInput
+  assignedDoctor?: Prisma.doctorsUpdateOneWithoutConsultationTreatmentNestedInput
 }
 
 export type ConsultationTreatmentUncheckedUpdateWithoutTreatmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConsultationTreatmentUncheckedUpdateManyWithoutTreatmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   consultationId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConsultationTreatmentCreateManyConsultationInput = {
   id?: string
+  plannedDate?: Date | string | null
   treatmentId: string
+  assignedDoctorId?: string | null
 }
 
 export type ConsultationTreatmentUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  Treatment?: Prisma.TreatmentUpdateOneRequiredWithoutConsultationTreatmentsNestedInput
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  treatment?: Prisma.TreatmentUpdateOneRequiredWithoutConsultationTreatmentsNestedInput
+  assignedDoctor?: Prisma.doctorsUpdateOneWithoutConsultationTreatmentNestedInput
 }
 
 export type ConsultationTreatmentUncheckedUpdateWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConsultationTreatmentUncheckedUpdateManyWithoutConsultationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -498,9 +681,12 @@ export type ConsultationTreatmentUncheckedUpdateManyWithoutConsultationInput = {
 export type ConsultationTreatmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   consultationId?: boolean
+  plannedDate?: boolean
   treatmentId?: boolean
+  assignedDoctorId?: boolean
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  Treatment?: boolean | Prisma.TreatmentDefaultArgs<ExtArgs>
+  treatment?: boolean | Prisma.TreatmentDefaultArgs<ExtArgs>
+  assignedDoctor?: boolean | Prisma.ConsultationTreatment$assignedDoctorArgs<ExtArgs>
 }, ExtArgs["result"]["consultationTreatment"]>
 
 
@@ -508,25 +694,31 @@ export type ConsultationTreatmentSelect<ExtArgs extends runtime.Types.Extensions
 export type ConsultationTreatmentSelectScalar = {
   id?: boolean
   consultationId?: boolean
+  plannedDate?: boolean
   treatmentId?: boolean
+  assignedDoctorId?: boolean
 }
 
-export type ConsultationTreatmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultationId" | "treatmentId", ExtArgs["result"]["consultationTreatment"]>
+export type ConsultationTreatmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "consultationId" | "plannedDate" | "treatmentId" | "assignedDoctorId", ExtArgs["result"]["consultationTreatment"]>
 export type ConsultationTreatmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultation?: boolean | Prisma.ConsultationDefaultArgs<ExtArgs>
-  Treatment?: boolean | Prisma.TreatmentDefaultArgs<ExtArgs>
+  treatment?: boolean | Prisma.TreatmentDefaultArgs<ExtArgs>
+  assignedDoctor?: boolean | Prisma.ConsultationTreatment$assignedDoctorArgs<ExtArgs>
 }
 
 export type $ConsultationTreatmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ConsultationTreatment"
   objects: {
     consultation: Prisma.$ConsultationPayload<ExtArgs>
-    Treatment: Prisma.$TreatmentPayload<ExtArgs>
+    treatment: Prisma.$TreatmentPayload<ExtArgs>
+    assignedDoctor: Prisma.$doctorsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     consultationId: string
+    plannedDate: Date | null
     treatmentId: string
+    assignedDoctorId: string | null
   }, ExtArgs["result"]["consultationTreatment"]>
   composites: {}
 }
@@ -868,7 +1060,8 @@ readonly fields: ConsultationTreatmentFieldRefs;
 export interface Prisma__ConsultationTreatmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   consultation<T extends Prisma.ConsultationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConsultationDefaultArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  Treatment<T extends Prisma.TreatmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentDefaultArgs<ExtArgs>>): Prisma.Prisma__TreatmentClient<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  treatment<T extends Prisma.TreatmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentDefaultArgs<ExtArgs>>): Prisma.Prisma__TreatmentClient<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignedDoctor<T extends Prisma.ConsultationTreatment$assignedDoctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConsultationTreatment$assignedDoctorArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -900,7 +1093,9 @@ export interface Prisma__ConsultationTreatmentClient<T, Null = never, ExtArgs ex
 export interface ConsultationTreatmentFieldRefs {
   readonly id: Prisma.FieldRef<"ConsultationTreatment", 'String'>
   readonly consultationId: Prisma.FieldRef<"ConsultationTreatment", 'String'>
+  readonly plannedDate: Prisma.FieldRef<"ConsultationTreatment", 'DateTime'>
   readonly treatmentId: Prisma.FieldRef<"ConsultationTreatment", 'String'>
+  readonly assignedDoctorId: Prisma.FieldRef<"ConsultationTreatment", 'String'>
 }
     
 
@@ -1241,6 +1436,25 @@ export type ConsultationTreatmentDeleteManyArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many ConsultationTreatments to delete.
    */
   limit?: number
+}
+
+/**
+ * ConsultationTreatment.assignedDoctor
+ */
+export type ConsultationTreatment$assignedDoctorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the doctors
+   */
+  select?: Prisma.doctorsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the doctors
+   */
+  omit?: Prisma.doctorsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.doctorsInclude<ExtArgs> | null
+  where?: Prisma.doctorsWhereInput
 }
 
 /**

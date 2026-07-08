@@ -28,18 +28,21 @@ export type MedicineMinAggregateOutputType = {
   id: string | null
   medicineName: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type MedicineMaxAggregateOutputType = {
   id: string | null
   medicineName: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type MedicineCountAggregateOutputType = {
   id: number
   medicineName: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type MedicineMinAggregateInputType = {
   id?: true
   medicineName?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type MedicineMaxAggregateInputType = {
   id?: true
   medicineName?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type MedicineCountAggregateInputType = {
   id?: true
   medicineName?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type MedicineGroupByOutputType = {
   id: string
   medicineName: string
   createdAt: Date
+  updatedAt: Date | null
   _count: MedicineCountAggregateOutputType | null
   _min: MedicineMinAggregateOutputType | null
   _max: MedicineMaxAggregateOutputType | null
@@ -166,12 +173,14 @@ export type MedicineWhereInput = {
   id?: Prisma.StringFilter<"Medicine"> | string
   medicineName?: Prisma.StringFilter<"Medicine"> | string
   createdAt?: Prisma.DateTimeFilter<"Medicine"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Medicine"> | Date | string | null
 }
 
 export type MedicineOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   medicineName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _relevance?: Prisma.MedicineOrderByRelevanceInput
 }
 
@@ -182,12 +191,14 @@ export type MedicineWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.MedicineWhereInput[]
   NOT?: Prisma.MedicineWhereInput | Prisma.MedicineWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Medicine"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Medicine"> | Date | string | null
 }, "id" | "medicineName">
 
 export type MedicineOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   medicineName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MedicineCountOrderByAggregateInput
   _max?: Prisma.MedicineMaxOrderByAggregateInput
   _min?: Prisma.MedicineMinOrderByAggregateInput
@@ -200,48 +211,56 @@ export type MedicineScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Medicine"> | string
   medicineName?: Prisma.StringWithAggregatesFilter<"Medicine"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Medicine"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Medicine"> | Date | string | null
 }
 
 export type MedicineCreateInput = {
   id?: string
   medicineName: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type MedicineUncheckedCreateInput = {
   id?: string
   medicineName: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type MedicineUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   medicineName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MedicineUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   medicineName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MedicineCreateManyInput = {
   id?: string
   medicineName: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type MedicineUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   medicineName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MedicineUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   medicineName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MedicineOrderByRelevanceInput = {
@@ -254,18 +273,21 @@ export type MedicineCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   medicineName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type MedicineMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   medicineName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type MedicineMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   medicineName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 
@@ -274,6 +296,7 @@ export type MedicineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   medicineName?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["medicine"]>
 
 
@@ -282,9 +305,10 @@ export type MedicineSelectScalar = {
   id?: boolean
   medicineName?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type MedicineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "medicineName" | "createdAt", ExtArgs["result"]["medicine"]>
+export type MedicineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "medicineName" | "createdAt" | "updatedAt", ExtArgs["result"]["medicine"]>
 
 export type $MedicinePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Medicine"
@@ -293,6 +317,7 @@ export type $MedicinePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: string
     medicineName: string
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["medicine"]>
   composites: {}
 }
@@ -665,6 +690,7 @@ export interface MedicineFieldRefs {
   readonly id: Prisma.FieldRef<"Medicine", 'String'>
   readonly medicineName: Prisma.FieldRef<"Medicine", 'String'>
   readonly createdAt: Prisma.FieldRef<"Medicine", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Medicine", 'DateTime'>
 }
     
 

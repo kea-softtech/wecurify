@@ -28,18 +28,21 @@ export type SymptomMinAggregateOutputType = {
   id: string | null
   name: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SymptomMaxAggregateOutputType = {
   id: string | null
   name: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SymptomCountAggregateOutputType = {
   id: number
   name: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type SymptomMinAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SymptomMaxAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SymptomCountAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type SymptomGroupByOutputType = {
   id: string
   name: string
   createdAt: Date
+  updatedAt: Date | null
   _count: SymptomCountAggregateOutputType | null
   _min: SymptomMinAggregateOutputType | null
   _max: SymptomMaxAggregateOutputType | null
@@ -166,6 +173,7 @@ export type SymptomWhereInput = {
   id?: Prisma.StringFilter<"Symptom"> | string
   name?: Prisma.StringFilter<"Symptom"> | string
   createdAt?: Prisma.DateTimeFilter<"Symptom"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Symptom"> | Date | string | null
   consultationSymptoms?: Prisma.ConsultationSymptomListRelationFilter
 }
 
@@ -173,6 +181,7 @@ export type SymptomOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   consultationSymptoms?: Prisma.ConsultationSymptomOrderByRelationAggregateInput
   _relevance?: Prisma.SymptomOrderByRelevanceInput
 }
@@ -184,6 +193,7 @@ export type SymptomWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SymptomWhereInput[]
   NOT?: Prisma.SymptomWhereInput | Prisma.SymptomWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Symptom"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Symptom"> | Date | string | null
   consultationSymptoms?: Prisma.ConsultationSymptomListRelationFilter
 }, "id" | "name">
 
@@ -191,6 +201,7 @@ export type SymptomOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SymptomCountOrderByAggregateInput
   _max?: Prisma.SymptomMaxOrderByAggregateInput
   _min?: Prisma.SymptomMinOrderByAggregateInput
@@ -203,52 +214,60 @@ export type SymptomScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Symptom"> | string
   name?: Prisma.StringWithAggregatesFilter<"Symptom"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Symptom"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Symptom"> | Date | string | null
 }
 
 export type SymptomCreateInput = {
   id?: string
   name: string
   createdAt?: Date | string
-  consultationSymptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutSymptomsInput
+  updatedAt?: Date | string | null
+  consultationSymptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutSymptomInput
 }
 
 export type SymptomUncheckedCreateInput = {
   id?: string
   name: string
   createdAt?: Date | string
-  consultationSymptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutSymptomsInput
+  updatedAt?: Date | string | null
+  consultationSymptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutSymptomInput
 }
 
 export type SymptomUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  consultationSymptoms?: Prisma.ConsultationSymptomUpdateManyWithoutSymptomsNestedInput
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consultationSymptoms?: Prisma.ConsultationSymptomUpdateManyWithoutSymptomNestedInput
 }
 
 export type SymptomUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  consultationSymptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutSymptomsNestedInput
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consultationSymptoms?: Prisma.ConsultationSymptomUncheckedUpdateManyWithoutSymptomNestedInput
 }
 
 export type SymptomCreateManyInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type SymptomUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SymptomUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SymptomOrderByRelevanceInput = {
@@ -261,18 +280,21 @@ export type SymptomCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SymptomMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SymptomMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SymptomScalarRelationFilter = {
@@ -298,12 +320,14 @@ export type SymptomCreateWithoutConsultationSymptomsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type SymptomUncheckedCreateWithoutConsultationSymptomsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type SymptomCreateOrConnectWithoutConsultationSymptomsInput = {
@@ -326,12 +350,14 @@ export type SymptomUpdateWithoutConsultationSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SymptomUncheckedUpdateWithoutConsultationSymptomsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -369,6 +395,7 @@ export type SymptomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   name?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   consultationSymptoms?: boolean | Prisma.Symptom$consultationSymptomsArgs<ExtArgs>
   _count?: boolean | Prisma.SymptomCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["symptom"]>
@@ -379,9 +406,10 @@ export type SymptomSelectScalar = {
   id?: boolean
   name?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type SymptomOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["symptom"]>
+export type SymptomOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["symptom"]>
 export type SymptomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consultationSymptoms?: boolean | Prisma.Symptom$consultationSymptomsArgs<ExtArgs>
   _count?: boolean | Prisma.SymptomCountOutputTypeDefaultArgs<ExtArgs>
@@ -396,6 +424,7 @@ export type $SymptomPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     name: string
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["symptom"]>
   composites: {}
 }
@@ -769,6 +798,7 @@ export interface SymptomFieldRefs {
   readonly id: Prisma.FieldRef<"Symptom", 'String'>
   readonly name: Prisma.FieldRef<"Symptom", 'String'>
   readonly createdAt: Prisma.FieldRef<"Symptom", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Symptom", 'DateTime'>
 }
     
 

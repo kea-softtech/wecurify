@@ -262,3 +262,10 @@ export const updateAppointmentStatus = async (
     data: { status: status },
   });
 };
+
+export const getDoctorAppointmentsWithStatus = async (
+  doctorId: string,
+  status: string,
+) => {
+  return apiRequest(`Appointment?status=${status}&doctorId=${doctorId}`, "GET");
+};

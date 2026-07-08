@@ -233,7 +233,7 @@ export type FollowUpScalarWhereWithAggregatesInput = {
 }
 
 export type FollowUpCreateInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointment?: Prisma.AppointmentCreateNestedOneWithoutFollowupInput
@@ -241,7 +241,7 @@ export type FollowUpCreateInput = {
 }
 
 export type FollowUpUncheckedCreateInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -265,7 +265,7 @@ export type FollowUpUncheckedUpdateInput = {
 }
 
 export type FollowUpCreateManyInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -411,14 +411,14 @@ export type FollowUpUncheckedUpdateManyWithoutAppointmentNestedInput = {
 }
 
 export type FollowUpCreateWithoutSlotsInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointment?: Prisma.AppointmentCreateNestedOneWithoutFollowupInput
 }
 
 export type FollowUpUncheckedCreateWithoutSlotsInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointmentId?: string | null
@@ -462,14 +462,14 @@ export type FollowUpScalarWhereInput = {
 }
 
 export type FollowUpCreateWithoutAppointmentInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   slots?: Prisma.ClinicSlotsCreateNestedOneWithoutFollowupsInput
 }
 
 export type FollowUpUncheckedCreateWithoutAppointmentInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -502,7 +502,7 @@ export type FollowUpUpdateManyWithWhereWithoutAppointmentInput = {
 }
 
 export type FollowUpCreateManySlotsInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   isCompleted?: boolean
   appointmentId?: string | null
@@ -530,7 +530,7 @@ export type FollowUpUncheckedUpdateManyWithoutSlotsInput = {
 }
 
 export type FollowUpCreateManyAppointmentInput = {
-  id: string
+  id?: string
   followUpDate?: Date | string | null
   slotId?: string | null
   isCompleted?: boolean
@@ -1191,7 +1191,7 @@ export type FollowUpCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * The data needed to create a FollowUp.
    */
-  data: Prisma.XOR<Prisma.FollowUpCreateInput, Prisma.FollowUpUncheckedCreateInput>
+  data?: Prisma.XOR<Prisma.FollowUpCreateInput, Prisma.FollowUpUncheckedCreateInput>
 }
 
 /**

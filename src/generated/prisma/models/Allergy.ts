@@ -28,18 +28,21 @@ export type AllergyMinAggregateOutputType = {
   id: string | null
   allergy: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AllergyMaxAggregateOutputType = {
   id: string | null
   allergy: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AllergyCountAggregateOutputType = {
   id: number
   allergy: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type AllergyMinAggregateInputType = {
   id?: true
   allergy?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type AllergyMaxAggregateInputType = {
   id?: true
   allergy?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type AllergyCountAggregateInputType = {
   id?: true
   allergy?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type AllergyGroupByOutputType = {
   id: string
   allergy: string
   createdAt: Date
+  updatedAt: Date | null
   _count: AllergyCountAggregateOutputType | null
   _min: AllergyMinAggregateOutputType | null
   _max: AllergyMaxAggregateOutputType | null
@@ -166,12 +173,14 @@ export type AllergyWhereInput = {
   id?: Prisma.StringFilter<"Allergy"> | string
   allergy?: Prisma.StringFilter<"Allergy"> | string
   createdAt?: Prisma.DateTimeFilter<"Allergy"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Allergy"> | Date | string | null
 }
 
 export type AllergyOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   allergy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _relevance?: Prisma.AllergyOrderByRelevanceInput
 }
 
@@ -182,12 +191,14 @@ export type AllergyWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AllergyWhereInput | Prisma.AllergyWhereInput[]
   allergy?: Prisma.StringFilter<"Allergy"> | string
   createdAt?: Prisma.DateTimeFilter<"Allergy"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Allergy"> | Date | string | null
 }, "id">
 
 export type AllergyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   allergy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AllergyCountOrderByAggregateInput
   _max?: Prisma.AllergyMaxOrderByAggregateInput
   _min?: Prisma.AllergyMinOrderByAggregateInput
@@ -200,48 +211,56 @@ export type AllergyScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Allergy"> | string
   allergy?: Prisma.StringWithAggregatesFilter<"Allergy"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Allergy"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Allergy"> | Date | string | null
 }
 
 export type AllergyCreateInput = {
   id?: string
   allergy: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type AllergyUncheckedCreateInput = {
   id?: string
   allergy: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type AllergyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   allergy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AllergyUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   allergy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AllergyCreateManyInput = {
   id?: string
   allergy: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type AllergyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   allergy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AllergyUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   allergy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AllergyOrderByRelevanceInput = {
@@ -254,18 +273,21 @@ export type AllergyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   allergy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AllergyMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   allergy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AllergyMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   allergy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -278,6 +300,7 @@ export type AllergySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   allergy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["allergy"]>
 
 
@@ -286,9 +309,10 @@ export type AllergySelectScalar = {
   id?: boolean
   allergy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type AllergyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "allergy" | "createdAt", ExtArgs["result"]["allergy"]>
+export type AllergyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "allergy" | "createdAt" | "updatedAt", ExtArgs["result"]["allergy"]>
 
 export type $AllergyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Allergy"
@@ -297,6 +321,7 @@ export type $AllergyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     allergy: string
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["allergy"]>
   composites: {}
 }
@@ -669,6 +694,7 @@ export interface AllergyFieldRefs {
   readonly id: Prisma.FieldRef<"Allergy", 'String'>
   readonly allergy: Prisma.FieldRef<"Allergy", 'String'>
   readonly createdAt: Prisma.FieldRef<"Allergy", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Allergy", 'DateTime'>
 }
     
 

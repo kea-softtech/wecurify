@@ -209,7 +209,7 @@ export type SubscriptionplansGroupByOutputType = {
   status: boolean
   features: string | null
   createdAt: Date
-  updatedAt: Date
+  updatedAt: Date | null
   _count: SubscriptionplansCountAggregateOutputType | null
   _avg: SubscriptionplansAvgAggregateOutputType | null
   _sum: SubscriptionplansSumAggregateOutputType | null
@@ -243,7 +243,7 @@ export type subscriptionplansWhereInput = {
   status?: Prisma.BoolFilter<"subscriptionplans"> | boolean
   features?: Prisma.StringNullableFilter<"subscriptionplans"> | string | null
   createdAt?: Prisma.DateTimeFilter<"subscriptionplans"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"subscriptionplans"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"subscriptionplans"> | Date | string | null
 }
 
 export type subscriptionplansOrderByWithRelationInput = {
@@ -254,7 +254,7 @@ export type subscriptionplansOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   features?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _relevance?: Prisma.subscriptionplansOrderByRelevanceInput
 }
 
@@ -269,7 +269,7 @@ export type subscriptionplansWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.BoolFilter<"subscriptionplans"> | boolean
   features?: Prisma.StringNullableFilter<"subscriptionplans"> | string | null
   createdAt?: Prisma.DateTimeFilter<"subscriptionplans"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"subscriptionplans"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"subscriptionplans"> | Date | string | null
 }, "id">
 
 export type subscriptionplansOrderByWithAggregationInput = {
@@ -280,7 +280,7 @@ export type subscriptionplansOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   features?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.subscriptionplansCountOrderByAggregateInput
   _avg?: Prisma.subscriptionplansAvgOrderByAggregateInput
   _max?: Prisma.subscriptionplansMaxOrderByAggregateInput
@@ -299,29 +299,29 @@ export type subscriptionplansScalarWhereWithAggregatesInput = {
   status?: Prisma.BoolWithAggregatesFilter<"subscriptionplans"> | boolean
   features?: Prisma.StringNullableWithAggregatesFilter<"subscriptionplans"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"subscriptionplans"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"subscriptionplans"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"subscriptionplans"> | Date | string | null
 }
 
 export type subscriptionplansCreateInput = {
-  id: string
+  id?: string
   name: string
   amount: number
   frequency?: number | null
   status?: boolean
   features?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type subscriptionplansUncheckedCreateInput = {
-  id: string
+  id?: string
   name: string
   amount: number
   frequency?: number | null
   status?: boolean
   features?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type subscriptionplansUpdateInput = {
@@ -332,7 +332,7 @@ export type subscriptionplansUpdateInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type subscriptionplansUncheckedUpdateInput = {
@@ -343,18 +343,18 @@ export type subscriptionplansUncheckedUpdateInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type subscriptionplansCreateManyInput = {
-  id: string
+  id?: string
   name: string
   amount: number
   frequency?: number | null
   status?: boolean
   features?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type subscriptionplansUpdateManyMutationInput = {
@@ -365,7 +365,7 @@ export type subscriptionplansUpdateManyMutationInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type subscriptionplansUncheckedUpdateManyInput = {
@@ -376,7 +376,7 @@ export type subscriptionplansUncheckedUpdateManyInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type subscriptionplansOrderByRelevanceInput = {
@@ -467,7 +467,7 @@ export type $subscriptionplansPayload<ExtArgs extends runtime.Types.Extensions.I
     status: boolean
     features: string | null
     createdAt: Date
-    updatedAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["subscriptionplans"]>
   composites: {}
 }

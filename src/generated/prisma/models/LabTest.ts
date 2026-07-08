@@ -447,7 +447,7 @@ export type LabTestCreateInput = {
   status?: number | null
   created?: Date | string | null
   modified?: Date | string | null
-  consultationTests?: Prisma.ConsultationTestCreateNestedManyWithoutLab_testsInput
+  consultationTests?: Prisma.ConsultationTestCreateNestedManyWithoutTestInput
 }
 
 export type LabTestUncheckedCreateInput = {
@@ -468,7 +468,7 @@ export type LabTestUncheckedCreateInput = {
   status?: number | null
   created?: Date | string | null
   modified?: Date | string | null
-  consultationTests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutLab_testsInput
+  consultationTests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutTestInput
 }
 
 export type LabTestUpdateInput = {
@@ -489,7 +489,7 @@ export type LabTestUpdateInput = {
   status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  consultationTests?: Prisma.ConsultationTestUpdateManyWithoutLab_testsNestedInput
+  consultationTests?: Prisma.ConsultationTestUpdateManyWithoutTestNestedInput
 }
 
 export type LabTestUncheckedUpdateInput = {
@@ -510,7 +510,7 @@ export type LabTestUncheckedUpdateInput = {
   status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   modified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  consultationTests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutLab_testsNestedInput
+  consultationTests?: Prisma.ConsultationTestUncheckedUpdateManyWithoutTestNestedInput
 }
 
 export type LabTestCreateManyInput = {

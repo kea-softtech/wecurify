@@ -28,18 +28,21 @@ export type ServiceMinAggregateOutputType = {
   id: string | null
   name: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ServiceMaxAggregateOutputType = {
   id: string | null
   name: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ServiceCountAggregateOutputType = {
   id: number
   name: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type ServiceMinAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ServiceMaxAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ServiceCountAggregateInputType = {
   id?: true
   name?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type ServiceGroupByOutputType = {
   id: string
   name: string
   createdAt: Date
+  updatedAt: Date | null
   _count: ServiceCountAggregateOutputType | null
   _min: ServiceMinAggregateOutputType | null
   _max: ServiceMaxAggregateOutputType | null
@@ -166,6 +173,7 @@ export type ServiceWhereInput = {
   id?: Prisma.StringFilter<"Service"> | string
   name?: Prisma.StringFilter<"Service"> | string
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
   clinics?: Prisma.ClinicServiceListRelationFilter
 }
 
@@ -173,6 +181,7 @@ export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   clinics?: Prisma.ClinicServiceOrderByRelationAggregateInput
   _relevance?: Prisma.ServiceOrderByRelevanceInput
 }
@@ -184,6 +193,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
   clinics?: Prisma.ClinicServiceListRelationFilter
 }, "id" | "name">
 
@@ -191,6 +201,7 @@ export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
   _min?: Prisma.ServiceMinOrderByAggregateInput
@@ -203,12 +214,14 @@ export type ServiceScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Service"> | string
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Service"> | Date | string | null
 }
 
 export type ServiceCreateInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   clinics?: Prisma.ClinicServiceCreateNestedManyWithoutServiceInput
 }
 
@@ -216,6 +229,7 @@ export type ServiceUncheckedCreateInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   clinics?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutServiceInput
 }
 
@@ -223,6 +237,7 @@ export type ServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clinics?: Prisma.ClinicServiceUpdateManyWithoutServiceNestedInput
 }
 
@@ -230,6 +245,7 @@ export type ServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clinics?: Prisma.ClinicServiceUncheckedUpdateManyWithoutServiceNestedInput
 }
 
@@ -237,18 +253,21 @@ export type ServiceCreateManyInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ServiceOrderByRelevanceInput = {
@@ -261,18 +280,21 @@ export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
@@ -298,12 +320,14 @@ export type ServiceCreateWithoutClinicsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ServiceUncheckedCreateWithoutClinicsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ServiceCreateOrConnectWithoutClinicsInput = {
@@ -326,12 +350,14 @@ export type ServiceUpdateWithoutClinicsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ServiceUncheckedUpdateWithoutClinicsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -369,6 +395,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   name?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   clinics?: boolean | Prisma.Service$clinicsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
@@ -379,9 +406,10 @@ export type ServiceSelectScalar = {
   id?: boolean
   name?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clinics?: boolean | Prisma.Service$clinicsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -396,6 +424,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     name: string
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -769,6 +798,7 @@ export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'String'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Service", 'DateTime'>
 }
     
 

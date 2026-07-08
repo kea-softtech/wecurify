@@ -29,6 +29,7 @@ export type ClinicScheduleMinAggregateOutputType = {
   clinicId: string | null
   dayOfWeek: $Enums.DayOfWeek | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ClinicScheduleMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type ClinicScheduleMaxAggregateOutputType = {
   clinicId: string | null
   dayOfWeek: $Enums.DayOfWeek | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ClinicScheduleCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type ClinicScheduleCountAggregateOutputType = {
   clinicId: number
   dayOfWeek: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type ClinicScheduleMinAggregateInputType = {
   clinicId?: true
   dayOfWeek?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ClinicScheduleMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type ClinicScheduleMaxAggregateInputType = {
   clinicId?: true
   dayOfWeek?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ClinicScheduleCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type ClinicScheduleCountAggregateInputType = {
   clinicId?: true
   dayOfWeek?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type ClinicScheduleGroupByOutputType = {
   clinicId: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt: Date
+  updatedAt: Date | null
   _count: ClinicScheduleCountAggregateOutputType | null
   _min: ClinicScheduleMinAggregateOutputType | null
   _max: ClinicScheduleMaxAggregateOutputType | null
@@ -174,6 +181,7 @@ export type ClinicScheduleWhereInput = {
   clinicId?: Prisma.StringFilter<"ClinicSchedule"> | string
   dayOfWeek?: Prisma.EnumDayOfWeekFilter<"ClinicSchedule"> | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFilter<"ClinicSchedule"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSchedule"> | Date | string | null
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
   shifts?: Prisma.ClinicShiftListRelationFilter
 }
@@ -183,6 +191,7 @@ export type ClinicScheduleOrderByWithRelationInput = {
   clinicId?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   clinic?: Prisma.ClinicOrderByWithRelationInput
   shifts?: Prisma.ClinicShiftOrderByRelationAggregateInput
   _relevance?: Prisma.ClinicScheduleOrderByRelevanceInput
@@ -197,6 +206,7 @@ export type ClinicScheduleWhereUniqueInput = Prisma.AtLeast<{
   clinicId?: Prisma.StringFilter<"ClinicSchedule"> | string
   dayOfWeek?: Prisma.EnumDayOfWeekFilter<"ClinicSchedule"> | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFilter<"ClinicSchedule"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSchedule"> | Date | string | null
   clinic?: Prisma.XOR<Prisma.ClinicScalarRelationFilter, Prisma.ClinicWhereInput>
   shifts?: Prisma.ClinicShiftListRelationFilter
 }, "id" | "clinicId_dayOfWeek">
@@ -206,6 +216,7 @@ export type ClinicScheduleOrderByWithAggregationInput = {
   clinicId?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClinicScheduleCountOrderByAggregateInput
   _max?: Prisma.ClinicScheduleMaxOrderByAggregateInput
   _min?: Prisma.ClinicScheduleMinOrderByAggregateInput
@@ -219,12 +230,14 @@ export type ClinicScheduleScalarWhereWithAggregatesInput = {
   clinicId?: Prisma.StringWithAggregatesFilter<"ClinicSchedule"> | string
   dayOfWeek?: Prisma.EnumDayOfWeekWithAggregatesFilter<"ClinicSchedule"> | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClinicSchedule"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClinicSchedule"> | Date | string | null
 }
 
 export type ClinicScheduleCreateInput = {
   id?: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   clinic: Prisma.ClinicCreateNestedOneWithoutSchedulesInput
   shifts?: Prisma.ClinicShiftCreateNestedManyWithoutScheduleInput
 }
@@ -234,6 +247,7 @@ export type ClinicScheduleUncheckedCreateInput = {
   clinicId: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   shifts?: Prisma.ClinicShiftUncheckedCreateNestedManyWithoutScheduleInput
 }
 
@@ -241,6 +255,7 @@ export type ClinicScheduleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutSchedulesNestedInput
   shifts?: Prisma.ClinicShiftUpdateManyWithoutScheduleNestedInput
 }
@@ -250,6 +265,7 @@ export type ClinicScheduleUncheckedUpdateInput = {
   clinicId?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shifts?: Prisma.ClinicShiftUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
@@ -258,12 +274,14 @@ export type ClinicScheduleCreateManyInput = {
   clinicId: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicScheduleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicScheduleUncheckedUpdateManyInput = {
@@ -271,6 +289,7 @@ export type ClinicScheduleUncheckedUpdateManyInput = {
   clinicId?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicScheduleListRelationFilter = {
@@ -299,6 +318,7 @@ export type ClinicScheduleCountOrderByAggregateInput = {
   clinicId?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicScheduleMaxOrderByAggregateInput = {
@@ -306,6 +326,7 @@ export type ClinicScheduleMaxOrderByAggregateInput = {
   clinicId?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicScheduleMinOrderByAggregateInput = {
@@ -313,6 +334,7 @@ export type ClinicScheduleMinOrderByAggregateInput = {
   clinicId?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicScheduleScalarRelationFilter = {
@@ -384,6 +406,7 @@ export type ClinicScheduleCreateWithoutClinicInput = {
   id?: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   shifts?: Prisma.ClinicShiftCreateNestedManyWithoutScheduleInput
 }
 
@@ -391,6 +414,7 @@ export type ClinicScheduleUncheckedCreateWithoutClinicInput = {
   id?: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   shifts?: Prisma.ClinicShiftUncheckedCreateNestedManyWithoutScheduleInput
 }
 
@@ -428,12 +452,14 @@ export type ClinicScheduleScalarWhereInput = {
   clinicId?: Prisma.StringFilter<"ClinicSchedule"> | string
   dayOfWeek?: Prisma.EnumDayOfWeekFilter<"ClinicSchedule"> | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFilter<"ClinicSchedule"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSchedule"> | Date | string | null
 }
 
 export type ClinicScheduleCreateWithoutShiftsInput = {
   id?: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   clinic: Prisma.ClinicCreateNestedOneWithoutSchedulesInput
 }
 
@@ -442,6 +468,7 @@ export type ClinicScheduleUncheckedCreateWithoutShiftsInput = {
   clinicId: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicScheduleCreateOrConnectWithoutShiftsInput = {
@@ -464,6 +491,7 @@ export type ClinicScheduleUpdateWithoutShiftsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clinic?: Prisma.ClinicUpdateOneRequiredWithoutSchedulesNestedInput
 }
 
@@ -472,18 +500,21 @@ export type ClinicScheduleUncheckedUpdateWithoutShiftsInput = {
   clinicId?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicScheduleCreateManyClinicInput = {
   id?: string
   dayOfWeek: $Enums.DayOfWeek
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicScheduleUpdateWithoutClinicInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shifts?: Prisma.ClinicShiftUpdateManyWithoutScheduleNestedInput
 }
 
@@ -491,6 +522,7 @@ export type ClinicScheduleUncheckedUpdateWithoutClinicInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shifts?: Prisma.ClinicShiftUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
@@ -498,6 +530,7 @@ export type ClinicScheduleUncheckedUpdateManyWithoutClinicInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.EnumDayOfWeekFieldUpdateOperationsInput | $Enums.DayOfWeek
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -536,6 +569,7 @@ export type ClinicScheduleSelect<ExtArgs extends runtime.Types.Extensions.Intern
   clinicId?: boolean
   dayOfWeek?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
   shifts?: boolean | Prisma.ClinicSchedule$shiftsArgs<ExtArgs>
   _count?: boolean | Prisma.ClinicScheduleCountOutputTypeDefaultArgs<ExtArgs>
@@ -548,9 +582,10 @@ export type ClinicScheduleSelectScalar = {
   clinicId?: boolean
   dayOfWeek?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ClinicScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clinicId" | "dayOfWeek" | "createdAt", ExtArgs["result"]["clinicSchedule"]>
+export type ClinicScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clinicId" | "dayOfWeek" | "createdAt" | "updatedAt", ExtArgs["result"]["clinicSchedule"]>
 export type ClinicScheduleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clinic?: boolean | Prisma.ClinicDefaultArgs<ExtArgs>
   shifts?: boolean | Prisma.ClinicSchedule$shiftsArgs<ExtArgs>
@@ -568,6 +603,7 @@ export type $ClinicSchedulePayload<ExtArgs extends runtime.Types.Extensions.Inte
     clinicId: string
     dayOfWeek: $Enums.DayOfWeek
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["clinicSchedule"]>
   composites: {}
 }
@@ -943,6 +979,7 @@ export interface ClinicScheduleFieldRefs {
   readonly clinicId: Prisma.FieldRef<"ClinicSchedule", 'String'>
   readonly dayOfWeek: Prisma.FieldRef<"ClinicSchedule", 'DayOfWeek'>
   readonly createdAt: Prisma.FieldRef<"ClinicSchedule", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"ClinicSchedule", 'DateTime'>
 }
     
 

@@ -261,7 +261,7 @@ export type DoctorMedicineCreateInput = {
   name: string
   mg: number
   doctor: Prisma.doctorsCreateNestedOneWithoutDoctorMedicinesInput
-  consultationMedicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutDoctorMedicineInput
+  consultationMedicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutMedicineInput
 }
 
 export type DoctorMedicineUncheckedCreateInput = {
@@ -269,7 +269,7 @@ export type DoctorMedicineUncheckedCreateInput = {
   name: string
   mg: number
   doctorId: string
-  consultationMedicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutDoctorMedicineInput
+  consultationMedicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutMedicineInput
 }
 
 export type DoctorMedicineUpdateInput = {
@@ -277,7 +277,7 @@ export type DoctorMedicineUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   mg?: Prisma.IntFieldUpdateOperationsInput | number
   doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorMedicinesNestedInput
-  consultationMedicines?: Prisma.ConsultationMedicineUpdateManyWithoutDoctorMedicineNestedInput
+  consultationMedicines?: Prisma.ConsultationMedicineUpdateManyWithoutMedicineNestedInput
 }
 
 export type DoctorMedicineUncheckedUpdateInput = {
@@ -285,7 +285,7 @@ export type DoctorMedicineUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   mg?: Prisma.IntFieldUpdateOperationsInput | number
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
-  consultationMedicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutDoctorMedicineNestedInput
+  consultationMedicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutMedicineNestedInput
 }
 
 export type DoctorMedicineCreateManyInput = {
@@ -418,14 +418,14 @@ export type DoctorMedicineCreateWithoutDoctorInput = {
   id?: string
   name: string
   mg: number
-  consultationMedicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutDoctorMedicineInput
+  consultationMedicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutMedicineInput
 }
 
 export type DoctorMedicineUncheckedCreateWithoutDoctorInput = {
   id?: string
   name: string
   mg: number
-  consultationMedicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutDoctorMedicineInput
+  consultationMedicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutMedicineInput
 }
 
 export type DoctorMedicineCreateOrConnectWithoutDoctorInput = {
@@ -518,14 +518,14 @@ export type DoctorMedicineUpdateWithoutDoctorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   mg?: Prisma.IntFieldUpdateOperationsInput | number
-  consultationMedicines?: Prisma.ConsultationMedicineUpdateManyWithoutDoctorMedicineNestedInput
+  consultationMedicines?: Prisma.ConsultationMedicineUpdateManyWithoutMedicineNestedInput
 }
 
 export type DoctorMedicineUncheckedUpdateWithoutDoctorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   mg?: Prisma.IntFieldUpdateOperationsInput | number
-  consultationMedicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutDoctorMedicineNestedInput
+  consultationMedicines?: Prisma.ConsultationMedicineUncheckedUpdateManyWithoutMedicineNestedInput
 }
 
 export type DoctorMedicineUncheckedUpdateManyWithoutDoctorInput = {

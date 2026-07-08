@@ -28,18 +28,21 @@ export type SpecializationMinAggregateOutputType = {
   id: string | null
   specialization: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SpecializationMaxAggregateOutputType = {
   id: string | null
   specialization: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SpecializationCountAggregateOutputType = {
   id: number
   specialization: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type SpecializationMinAggregateInputType = {
   id?: true
   specialization?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SpecializationMaxAggregateInputType = {
   id?: true
   specialization?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SpecializationCountAggregateInputType = {
   id?: true
   specialization?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type SpecializationGroupByOutputType = {
   id: string
   specialization: string
   createdAt: Date
+  updatedAt: Date | null
   _count: SpecializationCountAggregateOutputType | null
   _min: SpecializationMinAggregateOutputType | null
   _max: SpecializationMaxAggregateOutputType | null
@@ -166,6 +173,7 @@ export type specializationWhereInput = {
   id?: Prisma.StringFilter<"specialization"> | string
   specialization?: Prisma.StringFilter<"specialization"> | string
   createdAt?: Prisma.DateTimeFilter<"specialization"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"specialization"> | Date | string | null
   education?: Prisma.DoctorEducationListRelationFilter
 }
 
@@ -173,6 +181,7 @@ export type specializationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   education?: Prisma.DoctorEducationOrderByRelationAggregateInput
   _relevance?: Prisma.specializationOrderByRelevanceInput
 }
@@ -184,6 +193,7 @@ export type specializationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.specializationWhereInput[]
   NOT?: Prisma.specializationWhereInput | Prisma.specializationWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"specialization"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"specialization"> | Date | string | null
   education?: Prisma.DoctorEducationListRelationFilter
 }, "id" | "specialization">
 
@@ -191,6 +201,7 @@ export type specializationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.specializationCountOrderByAggregateInput
   _max?: Prisma.specializationMaxOrderByAggregateInput
   _min?: Prisma.specializationMinOrderByAggregateInput
@@ -203,12 +214,14 @@ export type specializationScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"specialization"> | string
   specialization?: Prisma.StringWithAggregatesFilter<"specialization"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"specialization"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"specialization"> | Date | string | null
 }
 
 export type specializationCreateInput = {
   id?: string
   specialization: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   education?: Prisma.DoctorEducationCreateNestedManyWithoutSpecializationInput
 }
 
@@ -216,6 +229,7 @@ export type specializationUncheckedCreateInput = {
   id?: string
   specialization: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   education?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutSpecializationInput
 }
 
@@ -223,6 +237,7 @@ export type specializationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   education?: Prisma.DoctorEducationUpdateManyWithoutSpecializationNestedInput
 }
 
@@ -230,6 +245,7 @@ export type specializationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   education?: Prisma.DoctorEducationUncheckedUpdateManyWithoutSpecializationNestedInput
 }
 
@@ -237,18 +253,21 @@ export type specializationCreateManyInput = {
   id?: string
   specialization: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type specializationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type specializationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SpecializationScalarRelationFilter = {
@@ -266,18 +285,21 @@ export type specializationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type specializationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type specializationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type specializationCreateNestedOneWithoutEducationInput = {
@@ -298,12 +320,14 @@ export type specializationCreateWithoutEducationInput = {
   id?: string
   specialization: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type specializationUncheckedCreateWithoutEducationInput = {
   id?: string
   specialization: string
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type specializationCreateOrConnectWithoutEducationInput = {
@@ -326,12 +350,14 @@ export type specializationUpdateWithoutEducationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type specializationUncheckedUpdateWithoutEducationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   specialization?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -369,6 +395,7 @@ export type specializationSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   specialization?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   education?: boolean | Prisma.specialization$educationArgs<ExtArgs>
   _count?: boolean | Prisma.SpecializationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["specialization"]>
@@ -379,9 +406,10 @@ export type specializationSelectScalar = {
   id?: boolean
   specialization?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type specializationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "specialization" | "createdAt", ExtArgs["result"]["specialization"]>
+export type specializationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "specialization" | "createdAt" | "updatedAt", ExtArgs["result"]["specialization"]>
 export type specializationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   education?: boolean | Prisma.specialization$educationArgs<ExtArgs>
   _count?: boolean | Prisma.SpecializationCountOutputTypeDefaultArgs<ExtArgs>
@@ -396,6 +424,7 @@ export type $specializationPayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: string
     specialization: string
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["specialization"]>
   composites: {}
 }
@@ -769,6 +798,7 @@ export interface specializationFieldRefs {
   readonly id: Prisma.FieldRef<"specialization", 'String'>
   readonly specialization: Prisma.FieldRef<"specialization", 'String'>
   readonly createdAt: Prisma.FieldRef<"specialization", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"specialization", 'DateTime'>
 }
     
 

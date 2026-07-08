@@ -136,7 +136,8 @@ export type LabTestScalarFieldEnum = (typeof LabTestScalarFieldEnum)[keyof typeo
 export const AllergyScalarFieldEnum = {
   id: 'id',
   allergy: 'allergy',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AllergyScalarFieldEnum = (typeof AllergyScalarFieldEnum)[keyof typeof AllergyScalarFieldEnum]
@@ -145,7 +146,8 @@ export type AllergyScalarFieldEnum = (typeof AllergyScalarFieldEnum)[keyof typeo
 export const MedicineScalarFieldEnum = {
   id: 'id',
   medicineName: 'medicineName',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typeof MedicineScalarFieldEnum]
@@ -154,7 +156,8 @@ export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typ
 export const SymptomScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
@@ -163,7 +166,8 @@ export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeo
 export const ServiceScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -177,6 +181,7 @@ export const ClinicScalarFieldEnum = {
   accountNumber: 'accountNumber',
   IFSCcode: 'IFSCcode',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   doctorId: 'doctorId'
 } as const
 
@@ -187,7 +192,8 @@ export const ClinicScheduleScalarFieldEnum = {
   id: 'id',
   clinicId: 'clinicId',
   dayOfWeek: 'dayOfWeek',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ClinicScheduleScalarFieldEnum = (typeof ClinicScheduleScalarFieldEnum)[keyof typeof ClinicScheduleScalarFieldEnum]
@@ -201,7 +207,8 @@ export const ClinicShiftScalarFieldEnum = {
   endTime: 'endTime',
   slotDuration: 'slotDuration',
   isActive: 'isActive',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ClinicShiftScalarFieldEnum = (typeof ClinicShiftScalarFieldEnum)[keyof typeof ClinicShiftScalarFieldEnum]
@@ -222,6 +229,7 @@ export const ClinicSlotsScalarFieldEnum = {
   endTime: 'endTime',
   isBooked: 'isBooked',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   shiftId: 'shiftId'
 } as const
 
@@ -372,7 +380,8 @@ export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typ
 export const SpecializationScalarFieldEnum = {
   id: 'id',
   specialization: 'specialization',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SpecializationScalarFieldEnum = (typeof SpecializationScalarFieldEnum)[keyof typeof SpecializationScalarFieldEnum]
@@ -484,7 +493,9 @@ export type ConsultationTestScalarFieldEnum = (typeof ConsultationTestScalarFiel
 export const ConsultationTreatmentScalarFieldEnum = {
   id: 'id',
   consultationId: 'consultationId',
-  treatmentId: 'treatmentId'
+  plannedDate: 'plannedDate',
+  treatmentId: 'treatmentId',
+  assignedDoctorId: 'assignedDoctorId'
 } as const
 
 export type ConsultationTreatmentScalarFieldEnum = (typeof ConsultationTreatmentScalarFieldEnum)[keyof typeof ConsultationTreatmentScalarFieldEnum]
@@ -864,7 +875,8 @@ export type ConsultationTestOrderByRelevanceFieldEnum = (typeof ConsultationTest
 export const ConsultationTreatmentOrderByRelevanceFieldEnum = {
   id: 'id',
   consultationId: 'consultationId',
-  treatmentId: 'treatmentId'
+  treatmentId: 'treatmentId',
+  assignedDoctorId: 'assignedDoctorId'
 } as const
 
 export type ConsultationTreatmentOrderByRelevanceFieldEnum = (typeof ConsultationTreatmentOrderByRelevanceFieldEnum)[keyof typeof ConsultationTreatmentOrderByRelevanceFieldEnum]

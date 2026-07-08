@@ -218,14 +218,14 @@ export type PremedicationScalarWhereWithAggregatesInput = {
 }
 
 export type PremedicationCreateInput = {
-  id: string
+  id?: string
   premedicarionNote?: string | null
   investigationNote?: string | null
   consultation: Prisma.ConsultationCreateNestedOneWithoutPremedicationInput
 }
 
 export type PremedicationUncheckedCreateInput = {
-  id: string
+  id?: string
   premedicarionNote?: string | null
   investigationNote?: string | null
   consultationId: string
@@ -246,7 +246,7 @@ export type PremedicationUncheckedUpdateInput = {
 }
 
 export type PremedicationCreateManyInput = {
-  id: string
+  id?: string
   premedicarionNote?: string | null
   investigationNote?: string | null
   consultationId: string
@@ -330,13 +330,13 @@ export type PremedicationUncheckedUpdateOneWithoutConsultationNestedInput = {
 }
 
 export type PremedicationCreateWithoutConsultationInput = {
-  id: string
+  id?: string
   premedicarionNote?: string | null
   investigationNote?: string | null
 }
 
 export type PremedicationUncheckedCreateWithoutConsultationInput = {
-  id: string
+  id?: string
   premedicarionNote?: string | null
   investigationNote?: string | null
 }

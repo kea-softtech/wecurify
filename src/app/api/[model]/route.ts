@@ -256,7 +256,7 @@ export async function GET(
               },
             },
 
-            preMedication: true,
+            premedication: true,
 
             document: true,
           },

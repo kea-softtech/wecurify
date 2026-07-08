@@ -238,7 +238,7 @@ export type ConsultationScalarWhereWithAggregatesInput = {
 export type ConsultationCreateInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
@@ -252,7 +252,7 @@ export type ConsultationUncheckedCreateInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
@@ -291,7 +291,7 @@ export type ConsultationCreateManyInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
 }
 
 export type ConsultationUpdateManyMutationInput = {
@@ -465,7 +465,7 @@ export type ConsultationUpdateOneRequiredWithoutPremedicationNestedInput = {
 export type ConsultationCreateWithoutDocumentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
@@ -478,7 +478,7 @@ export type ConsultationUncheckedCreateWithoutDocumentInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
@@ -529,7 +529,7 @@ export type ConsultationUncheckedUpdateWithoutDocumentInput = {
 export type ConsultationCreateWithoutAppointmentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
@@ -541,7 +541,7 @@ export type ConsultationCreateWithoutAppointmentInput = {
 export type ConsultationUncheckedCreateWithoutAppointmentInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
@@ -593,7 +593,7 @@ export type ConsultationUncheckedUpdateWithoutAppointmentInput = {
 export type ConsultationCreateWithoutMedicinesInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
@@ -606,7 +606,7 @@ export type ConsultationUncheckedCreateWithoutMedicinesInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
@@ -657,7 +657,7 @@ export type ConsultationUncheckedUpdateWithoutMedicinesInput = {
 export type ConsultationCreateWithoutSymptomsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestCreateNestedManyWithoutConsultationInput
@@ -670,7 +670,7 @@ export type ConsultationUncheckedCreateWithoutSymptomsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
@@ -721,7 +721,7 @@ export type ConsultationUncheckedUpdateWithoutSymptomsInput = {
 export type ConsultationCreateWithoutTestsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
@@ -734,7 +734,7 @@ export type ConsultationUncheckedCreateWithoutTestsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutConsultationInput
@@ -785,7 +785,7 @@ export type ConsultationUncheckedUpdateWithoutTestsInput = {
 export type ConsultationCreateWithoutTreatmentsInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
@@ -798,7 +798,7 @@ export type ConsultationUncheckedCreateWithoutTreatmentsInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput
@@ -849,7 +849,7 @@ export type ConsultationUncheckedUpdateWithoutTreatmentsInput = {
 export type ConsultationCreateWithoutPremedicationInput = {
   id?: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   Appointment: Prisma.AppointmentCreateNestedOneWithoutConsultationsInput
   medicines?: Prisma.ConsultationMedicineCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomCreateNestedManyWithoutConsultationInput
@@ -862,7 +862,7 @@ export type ConsultationUncheckedCreateWithoutPremedicationInput = {
   id?: string
   appointmentId: string
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   medicines?: Prisma.ConsultationMedicineUncheckedCreateNestedManyWithoutConsultationInput
   symptoms?: Prisma.ConsultationSymptomUncheckedCreateNestedManyWithoutConsultationInput
   tests?: Prisma.ConsultationTestUncheckedCreateNestedManyWithoutConsultationInput

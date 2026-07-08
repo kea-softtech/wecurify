@@ -3,6 +3,7 @@ import {
   getClinicAppointmets,
   getClinicAppointmetsWithStatus,
   getDocorClinics,
+  getDoctorAppointmentsWithStatus,
 } from "@/src/app/api/clinicapi";
 import {
   Appointment,
@@ -64,9 +65,10 @@ export default function AppointmentsHistoryPage() {
       console.log(error);
     }
   };
-  const fetchAppointments = async (clinicId: string, status: string) => {
+
+  const fetchAppointments = async (doctorId: string, status: string) => {
     try {
-      const data = await getClinicAppointmetsWithStatus(clinicId, status);
+      const data = await getDoctorAppointmentsWithStatus(doctorId, status);
 
       const formattedData = data.data.map((apt: Appointment) => ({
         ...apt,
@@ -82,11 +84,12 @@ export default function AppointmentsHistoryPage() {
       console.log(error);
     }
   };
-  useEffect(() => {
-    if (!selectedClinic) return;
 
-    fetchAppointments(selectedClinic, selectedStatus);
-  }, [selectedClinic, selectedStatus]);
+  useEffect(() => {
+    if (!doctorId) return;
+
+    fetchAppointments(doctorId, selectedStatus);
+  }, [doctorId, selectedStatus]);
   return (
     <Flex minH="100vh" direction="column">
       {/* Top Navbar */}
@@ -94,7 +97,6 @@ export default function AppointmentsHistoryPage() {
       {/* Layout with Sidebar */}
       <Flex flex="1">
         {/* <Sidebar doctorId={doctorId} /> */}
-        nkk
         {/* Main Content */}
         <Box flex="1" p={6}>
           <Tabs onChange={(index) => setSelectedStatus(statuses[index].value)}>
