@@ -251,3 +251,24 @@ export const getDoctorAppointmentsByClinic = async (
     where: { clinicId: cid, doctorId: did },
   });
 };
+export const updateAppointmentStatus = async (
+  status: AppointmentStatus,
+  aptId: string,
+) => {
+  return apiRequest(`Appointment`, "PUT", {
+    where: { id: aptId },
+    data: { status: status },
+  });
+};
+
+export const getDoctorAppointmentsWithStatus = async (
+  doctorId: string,
+  status: string,
+) => {
+  return apiRequest(`Appointment?status=${status}&doctorId=${doctorId}`, "GET");
+};
+
+export const deleteAppointment = (id: string) =>
+  apiRequest(`Appointment`, "DELETE", {
+    where: { id: id },
+  });

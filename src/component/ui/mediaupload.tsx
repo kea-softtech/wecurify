@@ -38,11 +38,6 @@ export default function DocumentUpload({
 }: DocumentUploadProps) {
   const toast = useToast();
   const router = useRouter();
-  // console.log("entityId   :", entityId);
-  // console.log({
-  //   entityId,
-  //   entityType,
-  // });
 
   const [selectedFile, setSelectedFile] = useState<File[]>([]);
   const [docType, setDocType] = useState(docTypes[0]?.value || "");
@@ -82,7 +77,7 @@ export default function DocumentUpload({
       </Heading>
 
       <Stack direction={{ base: "column", md: "row" }} spacing={4} mb={4}>
-        <FormControl>
+        {/* <FormControl>
           <FormLabel>Document Type</FormLabel>
           <Select value={docType} onChange={(e) => setDocType(e.target.value)}>
             {docTypes.map((type) => (
@@ -91,7 +86,7 @@ export default function DocumentUpload({
               </option>
             ))}
           </Select>
-        </FormControl>
+        </FormControl> */}
 
         <FormControl>
           <FormLabel>Select File</FormLabel>
@@ -150,16 +145,6 @@ export default function DocumentUpload({
             }}
           />
         </FormControl>
-
-        {/* <Button
-          mt={6}
-          colorScheme="green"
-          onClick={handleUpload}
-          isDisabled={!selectedFile}
-          isLoading={uploading}
-        >
-          Upload
-        </Button> */}
       </Stack>
 
       {previewUrl.length > 0 && (

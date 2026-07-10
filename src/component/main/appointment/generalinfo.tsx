@@ -10,7 +10,16 @@ import {
   Text,
   Heading,
 } from "@chakra-ui/react";
-
+import {
+  createGeneralInfo,
+  getGeneralInfo,
+  updateGeneralInfo,
+} from "@/src/app/api/consultationapi";
+import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { useToast } from "@chakra-ui/react";
+import { updateAppointmentStatus } from "@/src/app/api/clinicapi";
+import { getPatientdetails } from "@/src/app/api/patientApi";
 const GeneralInfo = () => {
   const [form, setForm] = useState({
     age: "",
@@ -23,6 +32,72 @@ const GeneralInfo = () => {
     problem: "",
   });
 
+  const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const toast = useToast();
+  const [generalInfoId, setGeneralInfoId] = useState("");
+
+  const appointmentId = searchParams.get("aptId") ?? "";
+  const pId = searchParams.get("pId") ?? "";
+
+  useEffect(() => {
+    const fetchGeneralInfo = async () => {
+      if (!appointmentId || !pId) return;
+
+      try {
+        // Fetch patient details
+        const patientRes = await getPatientdetails(pId);
+        const patient = patientRes.data;
+
+        // Calculate age if needed
+        const age =
+          patient.age ??
+          new Date().getFullYear() - new Date(patient.birthdate).getFullYear();
+
+        const height = Number(patient.height);
+        const weight = Number(patient.weight);
+
+        const bmi =
+          height && weight
+            ? Number((weight / Math.pow(height / 100, 2)).toFixed(2))
+            : 0;
+
+        // Set patient values first
+        setForm((prev) => ({
+          ...prev,
+          age: String(age),
+          weight: String(weight),
+          height: String(height),
+          bmi,
+        }));
+
+        // Fetch general info
+        const res = await getGeneralInfo(appointmentId);
+
+        if (res.data && res.data.length > 0) {
+          const info = res.data[0];
+
+          setGeneralInfoId(info.id);
+
+          setForm({
+            age: String(info.age),
+            bloodPressure: info.bp,
+            temperature: String(info.temp),
+            pulse: String(info.pulse),
+            weight: String(info.weight),
+            height: String(info.height),
+            bmi: Number(info.bmi),
+            problem: info.problem,
+          });
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchGeneralInfo();
+  }, [appointmentId, pId]);
+
   const handleChange = (
     e:
       | React.ChangeEvent<HTMLInputElement>
@@ -31,26 +106,98 @@ const GeneralInfo = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const computeBMI = () => {
+  const handleSubmit = async () => {
+    setLoading(true);
+
+    try {
+      const payload = {
+        age: Number(form.age),
+        temp: Number(form.temperature),
+        bp: form.bloodPressure,
+        pulse: Number(form.pulse),
+        weight: Number(form.weight),
+        height: Number(form.height),
+        bmi: form.bmi,
+        problem: form.problem,
+        appointmentId,
+      };
+
+      let isSuccess = false;
+
+      if (generalInfoId) {
+        // Update
+        console.log("payload------", payload);
+        const updates = await updateGeneralInfo(generalInfoId, payload);
+        console.log("------updates------", updates);
+        isSuccess = true;
+      } else {
+        // Create
+        const res = await createGeneralInfo(payload);
+
+        if (res?.data?.id) {
+          setGeneralInfoId(res.data.id);
+          isSuccess = true;
+        }
+      }
+
+      if (isSuccess) {
+        const res = await updateAppointmentStatus("IN_PROGRESS", appointmentId);
+
+        toast({
+          title: "Success",
+          description: generalInfoId
+            ? "General information updated successfully."
+            : "General information saved successfully.",
+          status: "success",
+          duration: 3000,
+          isClosable: true,
+        });
+      } else {
+        await updateAppointmentStatus("INCOMPLETE", appointmentId);
+
+        toast({
+          title: "Error",
+          description: "Failed to save general information.",
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+
+      await updateAppointmentStatus("INCOMPLETE", appointmentId);
+
+      toast({
+        title: "Error",
+        description: "Failed to save general information.",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     const weight = parseFloat(form.weight);
-    const heightCm = parseFloat(form.height);
+    const height = parseFloat(form.height);
 
-    if (!weight || !heightCm) return;
+    if (!weight || !height) return;
 
-    const heightM = heightCm / 100;
-    const bmi = weight / (heightM * heightM);
+    const bmi = weight / Math.pow(height / 100, 2);
 
-    setForm({ ...form, bmi: Number(bmi.toFixed(2)) });
-  };
-
-  const handleSubmit = () => {
-    console.log("Form Data:", form);
-  };
+    setForm((prev) => ({
+      ...prev,
+      bmi: Number(bmi.toFixed(2)),
+    }));
+  }, [form.weight, form.height]);
 
   return (
     <Box maxW="4xl">
       <Heading size="md" mb={4}>
-        Add Patient Information
+        Patient Information
       </Heading>
 
       <Grid templateColumns="repeat(2, 1fr)" gap={4}>
@@ -118,13 +265,6 @@ const GeneralInfo = () => {
             onChange={handleChange}
             placeholder="Height"
           />
-        </GridItem>
-
-        {/* BMI Button */}
-        <GridItem>
-          <Button colorScheme="blue" onClick={computeBMI} w="full">
-            Compute BMI
-          </Button>
         </GridItem>
 
         {/* BMI Value */}

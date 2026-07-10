@@ -225,6 +225,23 @@ export async function GET(
           },
         },
       },
+      ConsultationTreatment: {
+        treatment: true,
+        assignedDoctor: true,
+      },
+      ConsultationMedicine: {
+        medicine: true,
+      },
+      ConsultationSymptom: {
+        symptom: true,
+      },
+      ConsultationTest: {
+        test: true,
+      },
+      FollowUp: {
+        appointment: true,
+        slots: true,
+      },
     };
 
     if (includeMap[validmodel]) Object.assign(include, includeMap[validmodel]);

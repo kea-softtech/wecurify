@@ -1,15 +1,40 @@
-import DoctorDetails from "@/src/doctor/adddetails";
-import { Box, Tabs, TabList, Tab, TabPanels, TabPanel } from "@chakra-ui/react";
-import React, { useState } from "react";
-import ClinicList from "../../lists/cliniclist";
-import DoctorEducationList from "../../lists/educationlist";
-import ExperienceList from "../../lists/experiencelist";
-import MedicineList from "../../lists/medicinelist";
-import TreatmentList from "../../lists/treatmentlist";
+import {
+  Box,
+  Button,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+} from "@chakra-ui/react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import GeneralInfo from "../appointment/generalinfo";
+import FollowUpTab from "./followuptab";
+import GeneralInfo from "./generalinfo";
+import MedicinesTab from "./medicinetab";
+import PremedicationTab from "./premedicationtab";
+import Symptoms from "./symptomstab";
+import TestTab from "./testtab";
+import TreatmentTab from "./treatmenttab";
+import DocumentTab from "./documenttab";
+import { Appointment } from "../../constants/summary";
+import {
+  getAppointmetById,
+  updateAppointmentStatus,
+} from "@/src/app/api/clinicapi";
+import PrescriptionPDF from "./summary";
+import { PDFViewer } from "@react-pdf/renderer";
 
-const ConsultationContainer = () => {
+interface props {
+  clinicId: string;
+  consultationId?: string;
+  appointmentId?: string;
+}
+const ConsultationContainer = ({
+  clinicId,
+  consultationId,
+  appointmentId,
+}: props) => {
   const params = useParams();
   const router = useRouter();
   const doctorId = params?.id as string;
@@ -24,7 +49,13 @@ const ConsultationContainer = () => {
   const goToClinic = () => setTabValue(3);
   const goToTreatment = () => setTabValue(4);
   const goToMedicine = () => setTabValue(5);
-
+  const handleComplete = async () => {
+    try {
+      await updateAppointmentStatus("COMPLETED", appointmentId!);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <>
       <Box w="100%" p={6}>
@@ -70,8 +101,27 @@ const ConsultationContainer = () => {
               <TreatmentList docId={doctorId} />
             </TabPanel>
             <TabPanel>
-              {/* <AddMedicineScreen doctorId={doctorId} /> */}
-              <MedicineList docId={doctorId} />
+              <DocumentTab consultationId={consultationId ?? ""} />
+            </TabPanel>
+
+            <TabPanel>
+              <FollowUpTab
+                doctorId={doctorId}
+                clinicId={clinicId}
+                appointmentId={appointmentId}
+              />
+            </TabPanel>
+            <TabPanel>
+              <Box mt={4} mb={4} display="flex" justifyContent="flex-end">
+                <Button colorScheme="blue" onClick={handleComplete}>
+                  complete
+                </Button>
+              </Box>
+              {apt ? (
+                <PDFViewer width="100%" height="800">
+                  <PrescriptionPDF appointment={apt} />
+                </PDFViewer>
+              ) : null}
             </TabPanel>
           </TabPanels>
         </Tabs>

@@ -5,12 +5,19 @@ import {
   Flex,
   HStack,
   Icon,
+  IconButton,
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { FaUserDoctor } from "react-icons/fa6";
-import { FiCalendar, FiClock, FiHome, FiPhone, FiUser } from "react-icons/fi";
-import { formatDate, formatTime } from "../interfaces/wecurify";
+import { FiUser, FiPhone, FiHome, FiCalendar, FiClock } from "react-icons/fi";
+import {
+  followup,
+  FollowUpIB,
+  formatDate,
+  formatTime,
+} from "../constants/wecurify";
+import { FaTrashCan, FaUserDoctor } from "react-icons/fa6";
+import { DeleteIcon } from "@chakra-ui/icons";
 
 interface ConsultationProps {
   name: string;
@@ -19,6 +26,11 @@ interface ConsultationProps {
   appointmentDate: string;
   doctorName: string;
   startTime: string;
+  status?: string;
+  followup?: FollowUpIB[];
+  OnStart?: () => void;
+  OnResume?: () => void;
+  OnDelete?: () => void;
 }
 export default function ConsultationCard({
   appointmentDate,
@@ -27,7 +39,18 @@ export default function ConsultationCard({
   mobile,
   name,
   startTime,
+  status,
+  followup,
+  OnStart,
+  OnResume,
+  OnDelete,
 }: ConsultationProps) {
+  const nextFollowUp = followup?.[0];
+
+  console.log("nextFollowUp------", nextFollowUp);
+
+  const followupDate = nextFollowUp?.followUpDate;
+  const followupStartTime = nextFollowUp?.slots?.startTime;
   return (
     <Box
       bg="white"
@@ -75,7 +98,16 @@ export default function ConsultationCard({
         <Text fontWeight="semibold">
           Next Follow-up:
           <Text as="span" ml={2} color="gray.600">
-            06 May 2026, 11:40 AM
+            {followupDate ? (
+              <>
+                {formatDate(followupDate)}
+                {followupStartTime
+                  ? `, ${formatTime(followupStartTime)}`
+                  : ", Slot not assigned"}
+              </>
+            ) : (
+              "Slot not assigned"
+            )}
           </Text>
         </Text>
       </VStack>
@@ -87,9 +119,19 @@ export default function ConsultationCard({
           Preview Report
         </Button>
 
-        <Button flex={1} colorScheme="blue">
-          Resume Consultation
+        <Button
+          flex={status === "ONGOING" ? 2 : 1}
+          colorScheme="blue"
+          onClick={status === "ONGOING" ? OnStart : OnResume}
+        >
+          {status === "ONGOING" ? "Start Consultation" : "Resume"}
         </Button>
+        <IconButton
+          aria-label="Delete Consultation"
+          icon={<FaTrashCan />}
+          colorScheme={"red"}
+          onClick={OnDelete}
+        />
       </Flex>
     </Box>
   );
