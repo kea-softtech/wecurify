@@ -269,3 +269,8 @@ export const getDoctorAppointmentsWithStatus = async (
 ) => {
   return apiRequest(`Appointment?status=${status}&doctorId=${doctorId}`, "GET");
 };
+
+export const deleteAppointment = (id: string) =>
+  apiRequest(`Appointment`, "DELETE", {
+    where: { id: id },
+  });

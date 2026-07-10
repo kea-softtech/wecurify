@@ -14,7 +14,6 @@ import {
   useToast,
 } from "@chakra-ui/react";
 import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
 import { useEffect, useMemo, useState } from "react";
 import "../consultation/calendar.css";
 import { createFollowUp } from "@/src/app/api/consultationapi";
@@ -184,7 +183,6 @@ export default function FollowUpTab({ clinicId, appointmentId }: Props) {
         >
           Save Follow-up
         </Button>
-        <Button colorScheme="blue">complete</Button>
       </Box>
     </>
   );

@@ -1,4 +1,12 @@
-import { Box, Tab, TabList, TabPanel, TabPanels, Tabs } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+} from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import FollowUpTab from "./followuptab";
@@ -10,7 +18,10 @@ import TestTab from "./testtab";
 import TreatmentTab from "./treatmenttab";
 import DocumentTab from "./documenttab";
 import { Appointment } from "../../constants/summary";
-import { getAppointmetById } from "@/src/app/api/clinicapi";
+import {
+  getAppointmetById,
+  updateAppointmentStatus,
+} from "@/src/app/api/clinicapi";
 import PrescriptionPDF from "./summary";
 import { PDFViewer } from "@react-pdf/renderer";
 
@@ -51,7 +62,13 @@ const ConsultationContainer = ({
   const goToClinic = () => setTabValue(3);
   const goToTreatment = () => setTabValue(4);
   const goToMedicine = () => setTabValue(5);
-
+  const handleComplete = async () => {
+    try {
+      await updateAppointmentStatus("COMPLETED", appointmentId!);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <>
       <Box w="100%" p={6}>
@@ -110,6 +127,11 @@ const ConsultationContainer = ({
               />
             </TabPanel>
             <TabPanel>
+              <Box mt={4} mb={4} display="flex" justifyContent="flex-end">
+                <Button colorScheme="blue" onClick={handleComplete}>
+                  complete
+                </Button>
+              </Box>
               {apt ? (
                 <PDFViewer width="100%" height="800">
                   <PrescriptionPDF appointment={apt} />

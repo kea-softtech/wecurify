@@ -34,6 +34,8 @@ export default function MedicinesTab({ doctorId, consultationId }: Props) {
   const [data, setData] = useState<ConsultationMedicineIB[]>([]);
   const [loading, setLoading] = useState(true);
   const fetchMedicines = async () => {
+    if (!consultationId) return;
+
     try {
       setLoading(true);
       const res = await getConsultationMedicine(consultationId!);
@@ -53,9 +55,7 @@ export default function MedicinesTab({ doctorId, consultationId }: Props) {
   };
 
   useEffect(() => {
-    if (consultationId) {
-      fetchMedicines();
-    }
+    fetchMedicines();
   }, [consultationId]);
 
   const handleAddMedicine = async (medicine: MedicineItem) => {
@@ -104,6 +104,7 @@ export default function MedicinesTab({ doctorId, consultationId }: Props) {
         onClose={onClose}
         doctorId={doctorId}
         onSave={handleAddMedicine}
+        onSuccess={fetchMedicines}
       />
 
       <DataTable

@@ -276,6 +276,19 @@ export interface AddMedicine {
   mg: number;
   doctorId: string;
 }
+export interface FollowUpIB {
+  id: string;
+  appointmentId: string | null;
+  followUpDate: Date | string | null;
+  slotId: string | null;
+  isCompleted: boolean;
+  slots?: {
+    id: string;
+    startTime: string;
+    endTime: string;
+    isBooked: boolean;
+  };
+}
 
 export interface AppointmentIB {
   id: string;
@@ -290,15 +303,15 @@ export interface AppointmentIB {
   patientId?: string;
   followupstartTime?: string;
   followupdate?: string;
-  followup?: FollowUp;
+  followup?: FollowUpIB[];
 }
-interface followup {
+export interface followup {
   id: string;
   followUpDate: Date | null;
   slotId: string | null;
   isCompleted: boolean;
   appointmentId: string | null;
-  slots: Slot;
+  slots: ClinicSlot;
 }
 
 export interface Appointment {
@@ -322,7 +335,7 @@ export interface AppointmentConsultation {
   tests: LabTest;
 }
 
-export const formatDate = (date: string) => {
+export const formatDate = (date: string | Date) => {
   return new Date(date).toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",

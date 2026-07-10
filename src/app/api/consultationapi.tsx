@@ -1,4 +1,5 @@
 import apiRequest from "@/src/lib/apirequest";
+import { ClinicSlots } from "@prisma/client";
 
 export interface Consultation {
   id: string;
@@ -28,10 +29,10 @@ export const updateConsultation = (
 ): Promise<{ data: Consultation }> =>
   apiRequest(`Consultation/${id}`, "PUT", data);
 
-export const deleteConsultation = (
-  id: string,
-): Promise<{ data: Consultation }> =>
-  apiRequest(`Consultation/${id}`, "DELETE");
+export const deleteConsultation = (id: string) =>
+  apiRequest(`Consultation`, "DELETE", {
+    where: { id: id },
+  });
 
 //   sympotoms
 
@@ -238,7 +239,10 @@ export const updateGeneralInfo = (
   id: string,
   data: UpdateGeneralInfoDto,
 ): Promise<{ data: GeneralInfo }> =>
-  apiRequest(`GeneralInfo?id=${id}`, "PUT", data);
+  apiRequest(`GeneralInfo`, "PUT", {
+    where: { id: id },
+    data,
+  });
 
 export const deleteGeneralInfo = (id: string): Promise<{ data: GeneralInfo }> =>
   apiRequest(`GeneralInfo?id=${id}`, "DELETE");
@@ -250,6 +254,7 @@ export interface FollowUp {
   slotId?: string;
   appointmentId?: string;
   isCompleted: boolean;
+  slots?: ClinicSlots;
 }
 
 export interface CreateFollowUpDto {
@@ -266,7 +271,7 @@ export const createFollowUp = (
 ): Promise<{ data: FollowUp }> => apiRequest("FollowUp", "POST", data);
 
 export const getFollowUp = (id: string): Promise<{ data: FollowUp }> =>
-  apiRequest(`FollowUp/${id}`, "GET");
+  apiRequest(`FollowUp?appointmentId=${id}`, "GET");
 
 export const updateFollowUp = (
   id: string,

@@ -6,12 +6,19 @@ import {
   Flex,
   HStack,
   Icon,
+  IconButton,
   Text,
   VStack,
 } from "@chakra-ui/react";
 import { FiUser, FiPhone, FiHome, FiCalendar, FiClock } from "react-icons/fi";
-import { formatDate, formatTime } from "../constants/wecurify";
-import { FaUserDoctor } from "react-icons/fa6";
+import {
+  followup,
+  FollowUpIB,
+  formatDate,
+  formatTime,
+} from "../constants/wecurify";
+import { FaTrashCan, FaUserDoctor } from "react-icons/fa6";
+import { DeleteIcon } from "@chakra-ui/icons";
 
 interface ConsultationProps {
   name: string;
@@ -21,10 +28,10 @@ interface ConsultationProps {
   doctorName: string;
   startTime: string;
   status?: string;
-  followupstartTime?: string;
-  followupDate?: string;
+  followup?: FollowUpIB[];
   OnStart?: () => void;
   OnResume?: () => void;
+  OnDelete?: () => void;
 }
 export default function ConsultationCard({
   appointmentDate,
@@ -34,11 +41,17 @@ export default function ConsultationCard({
   name,
   startTime,
   status,
-  followupstartTime,
-  followupDate,
+  followup,
   OnStart,
   OnResume,
+  OnDelete,
 }: ConsultationProps) {
+  const nextFollowUp = followup?.[0];
+
+  console.log("nextFollowUp------", nextFollowUp);
+
+  const followupDate = nextFollowUp?.followUpDate;
+  const followupStartTime = nextFollowUp?.slots?.startTime;
   return (
     <Box
       bg="white"
@@ -83,16 +96,21 @@ export default function ConsultationCard({
           <Text color="gray.600">{doctorName}</Text>
         </HStack>
 
-        {(followupDate || followupstartTime) && (
-          <Text fontWeight="semibold">
-            Next Follow-up:
-            <Text as="span" ml={2} color="gray.600">
-              {followupDate ? formatDate(followupDate) : ""}
-              {followupDate && followupstartTime ? ", " : ""}
-              {followupstartTime ? formatTime(followupstartTime) : ""}
-            </Text>
+        <Text fontWeight="semibold">
+          Next Follow-up:
+          <Text as="span" ml={2} color="gray.600">
+            {followupDate ? (
+              <>
+                {formatDate(followupDate)}
+                {followupStartTime
+                  ? `, ${formatTime(followupStartTime)}`
+                  : ", Slot not assigned"}
+              </>
+            ) : (
+              "Slot not assigned"
+            )}
           </Text>
-        )}
+        </Text>
       </VStack>
 
       <Divider />
@@ -109,8 +127,14 @@ export default function ConsultationCard({
           colorScheme="blue"
           onClick={status === "ONGOING" ? OnStart : OnResume}
         >
-          {status === "ONGOING" ? "Start Consultation" : "Resume Consultation"}
+          {status === "ONGOING" ? "Start Consultation" : "Resume"}
         </Button>
+        <IconButton
+          aria-label="Delete Consultation"
+          icon={<FaTrashCan />}
+          colorScheme={"red"}
+          onClick={OnDelete}
+        />
       </Flex>
     </Box>
   );

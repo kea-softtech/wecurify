@@ -1,10 +1,12 @@
 "use client";
 import {
+  deleteAppointment,
   getClinicAppointmets,
   getClinicAppointmetsWithStatus,
   getDocorClinics,
   getDoctorAppointmentsWithStatus,
 } from "@/src/app/api/clinicapi";
+
 import {
   Appointment,
   AppointmentIB,
@@ -15,6 +17,8 @@ import { useHeader } from "@/src/component/ui/headercontext";
 import {
   Box,
   Flex,
+  Center,
+  Spinner,
   Heading,
   Select,
   Text,
@@ -44,31 +48,41 @@ export default function AppointmentsHistoryPage() {
     { label: "CANCELLED", value: "CANCELLED" },
     { label: "COMPLETED", value: "COMPLETED" },
   ];
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     fetchClinics();
 
-    setHeader({
-      title: "Appointment History",
-    });
+    // setHeader({
+    //   title: "Appointment History",
+    // });
   }, []);
 
   const fetchClinics = async () => {
     try {
       const res = await getDocorClinics(doctorId);
       setClinic(res.data);
-
-      // Select first clinic by default
-      if (res.data.length > 0) {
-        setSelectedClinic(res.data[0].id);
-      }
     } catch (error) {
       console.log(error);
     }
   };
 
-  const fetchAppointments = async (doctorId: string, status: string) => {
+  const fetchAppointments = async (
+    doctorId: string,
+    status: string,
+    clinicId?: string,
+  ) => {
+    setLoading(true);
+
     try {
-      const data = await getDoctorAppointmentsWithStatus(doctorId, status);
+      let data;
+
+      if (clinicId) {
+        data = await getClinicAppointmetsWithStatus(clinicId, status);
+        console.log("fetchAppointments----clinicId---", data.data);
+      } else {
+        data = await getDoctorAppointmentsWithStatus(doctorId, status);
+        console.log("fetchAppointments----doctorId---", data.data);
+      }
 
       const formattedData = data.data.map((apt: Appointment) => ({
         ...apt,
@@ -77,103 +91,109 @@ export default function AppointmentsHistoryPage() {
         mobile: apt.patient.mobile,
         name: apt.patient.fullName,
         startTime: apt.slot.startTime,
+        followup: apt.followup,
       }));
+
+      console.log("formattedData[0]", formattedData[0]);
+      console.log("formattedData[0].followup", formattedData[0].followup);
 
       setApt(formattedData);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     if (!doctorId) return;
 
-    fetchAppointments(doctorId, selectedStatus);
-  }, [doctorId, selectedStatus]);
+    if (selectedClinic) {
+      fetchAppointments(doctorId, selectedStatus, selectedClinic);
+    } else {
+      fetchAppointments(doctorId, selectedStatus);
+    }
+  }, [doctorId, selectedStatus, selectedClinic]);
+
+  const handleDelete = async (appointmentId: string) => {
+    try {
+      await deleteAppointment(appointmentId);
+      fetchAppointments(doctorId, selectedStatus, selectedClinic);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <Flex minH="100vh" direction="column">
-      {/* Top Navbar */}
-
-      {/* Layout with Sidebar */}
       <Flex flex="1">
         {/* <Sidebar doctorId={doctorId} /> */}
-        {/* Main Content */}
+
         <Box flex="1" p={6}>
-          <Tabs onChange={(index) => setSelectedStatus(statuses[index].value)}>
+          <Tabs
+            index={statuses.findIndex((s) => s.value === selectedStatus)}
+            onChange={(index) => setSelectedStatus(statuses[index].value)}
+            variant="enclosed"
+          >
             <TabList>
               {statuses.map((status) => (
                 <Tab key={status.value}>{status.label}</Tab>
               ))}
             </TabList>
-            <TabPanels>
-              {/* Each TabPanel can be customized */}
-              <TabPanel>
-                <Heading size="sm" mb={4}>
-                  Inprogress Appointments
-                </Heading>
-                <Flex gap={6} mb={6}>
-                  <Select
-                    placeholder="Find Appointments by Clinic"
-                    value={selectedClinic}
-                    onChange={(e) => setSelectedClinic(e.target.value)}
-                  >
-                    {clinic.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.clinicName}
-                      </option>
-                    ))}
-                  </Select>
-                  <Select placeholder="Find Appointments by Doctor">
-                    <option>Dr. Smith </option>
-                    <option>Dr. Patel</option>
-                  </Select>
-                </Flex>
-                <SimpleGrid>
-                  <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={4}>
-                    {apt.map((a: AppointmentIB) => (
-                      <ConsultationCard
-                        key={a.id}
-                        appointmentDate={a.appointmentDate}
-                        clinicName={a.clinicName || ""}
-                        doctorName={a.doctorName || ""}
-                        mobile={a.mobile}
-                        name={a.name || ""}
-                        startTime={a.startTime}
-                      />
-                    ))}
-                  </SimpleGrid>
-                </SimpleGrid>
-              </TabPanel>
-
-              <TabPanel>
-                <Heading size="sm" mb={4}>
-                  Incomplete Appointments
-                </Heading>
-                <Text color="gray.500">Appointments are not Available</Text>
-              </TabPanel>
-
-              <TabPanel>
-                <Heading size="sm" mb={4}>
-                  Due Payments
-                </Heading>
-                <Text color="gray.500">Appointments are not Available</Text>
-              </TabPanel>
-
-              <TabPanel>
-                <Heading size="sm" mb={4}>
-                  Cancelled Appointments
-                </Heading>
-                <Text color="gray.500">Appointments are not Available</Text>
-              </TabPanel>
-
-              <TabPanel>
-                <Heading size="sm" mb={4}>
-                  Completed Appointments
-                </Heading>
-                <Text color="gray.500">Appointments are not Available</Text>
-              </TabPanel>
-            </TabPanels>
           </Tabs>
+
+          {/* Filters */}
+          <Flex gap={6} my={6}>
+            <Select
+              placeholder="All Clinics"
+              value={selectedClinic}
+              onChange={(e) => setSelectedClinic(e.target.value)}
+            >
+              {clinic.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.clinicName}
+                </option>
+              ))}
+            </Select>
+
+            <Select placeholder="Find Appointments by Doctor">
+              <option>Dr. Smith</option>
+              <option>Dr. Patel</option>
+            </Select>
+          </Flex>
+
+          {/* Loading */}
+          {loading ? (
+            <Center py={20}>
+              <Spinner size="xl" thickness="4px" />
+            </Center>
+          ) : apt.length === 0 ? (
+            <Center py={20}>
+              <Text color="gray.500" fontSize="lg">
+                No appointments found.
+              </Text>
+            </Center>
+          ) : (
+            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={4}>
+              {apt.map((a: AppointmentIB) => (
+                <ConsultationCard
+                  key={a.id}
+                  appointmentDate={a.appointmentDate}
+                  clinicName={a.clinicName || ""}
+                  doctorName={a.doctorName || ""}
+                  mobile={a.mobile}
+                  name={a.name || ""}
+                  startTime={a.startTime}
+                  followup={a.followup}
+                  OnResume={() =>
+                    router.push(
+                      `/doctor/${doctorId}/consultation?aptId=${a.id}&pId=${a.patientId}&cId=${a.clinicId}`,
+                    )
+                  }
+                  OnDelete={() => handleDelete(a.id)}
+                />
+              ))}
+            </SimpleGrid>
+          )}
         </Box>
       </Flex>
     </Flex>

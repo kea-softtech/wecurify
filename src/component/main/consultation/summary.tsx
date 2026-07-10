@@ -1,6 +1,5 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { Appointment } from "../../constants/summary";
-
 const styles = StyleSheet.create({
   page: {
     padding: 30,
@@ -134,191 +133,197 @@ export default function PrescriptionPDF({
   appointment: Appointment;
 }) {
   return (
-    <Document>
-      <Page size="A4" style={styles.page}>
-        {/* HEADER */}
+    <>
+      <Document>
+        <Page size="A4" style={styles.page}>
+          {/* HEADER */}
 
-        <View style={styles.header}>
-          <Text style={styles.clinicName}>{appointment.clinic.clinicName}</Text>
-
-          <Text style={styles.clinicInfo}>{appointment.clinic.address}</Text>
-
-          <Text style={styles.clinicInfo}>
-            Phone : {appointment.clinic.clinicNumber}
-          </Text>
-
-          <Text style={styles.title}>MEDICAL PRESCRIPTION</Text>
-        </View>
-
-        {/* PATIENT + DOCTOR */}
-
-        <View style={styles.infoContainer}>
-          <View style={styles.infoBox}>
-            <Text style={{ fontWeight: "bold", marginBottom: 5 }}>
-              Patient Details
+          <View style={styles.header}>
+            <Text style={styles.clinicName}>
+              {appointment.clinic.clinicName}
             </Text>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Name</Text>
-              <Text>{appointment.patient.fullName}</Text>
-            </View>
+            <Text style={styles.clinicInfo}>{appointment.clinic.address}</Text>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Mobile</Text>
-              <Text>{appointment.patient.mobile}</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.label}>Gender</Text>
-              <Text>{appointment.patient.gender}</Text>
-            </View>
-
-            <View style={styles.row}>
-              <Text style={styles.label}>Age</Text>
-              <Text>{appointment.patient.age} Years</Text>
-            </View>
-          </View>
-
-          <View style={styles.infoBox}>
-            <Text style={{ fontWeight: "bold", marginBottom: 5 }}>
-              Doctor Details
+            <Text style={styles.clinicInfo}>
+              Phone : {appointment.clinic.clinicNumber}
             </Text>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Doctor</Text>
-              <Text>Dr. {appointment.doctor.name}</Text>
+            <Text style={styles.title}>MEDICAL PRESCRIPTION</Text>
+          </View>
+
+          {/* PATIENT + DOCTOR */}
+
+          <View style={styles.infoContainer}>
+            <View style={styles.infoBox}>
+              <Text style={{ fontWeight: "bold", marginBottom: 5 }}>
+                Patient Details
+              </Text>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Name</Text>
+                <Text>{appointment.patient.fullName}</Text>
+              </View>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Mobile</Text>
+                <Text>{appointment.patient.mobile}</Text>
+              </View>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Gender</Text>
+                <Text>{appointment.patient.gender}</Text>
+              </View>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Age</Text>
+                <Text>{appointment.patient.age} Years</Text>
+              </View>
             </View>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Date</Text>
-              <Text>{appointment.appointmentDate}</Text>
+            <View style={styles.infoBox}>
+              <Text style={{ fontWeight: "bold", marginBottom: 5 }}>
+                Doctor Details
+              </Text>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Doctor</Text>
+                <Text>Dr. {appointment.doctor.name}</Text>
+              </View>
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Date</Text>
+                <Text>{appointment.appointmentDate}</Text>
+              </View>
             </View>
           </View>
-        </View>
 
-        {/* MEDICINES */}
+          {/* MEDICINES */}
 
-        <View style={styles.sectionBox}>
-          <Text style={styles.sectionTitle}>Medicines</Text>
+          <View style={styles.sectionBox}>
+            <Text style={styles.sectionTitle}>Medicines</Text>
 
-          <View style={styles.table}>
-            <View style={styles.tableHeader}>
-              <Text style={[styles.cell, { width: "5%" }]}>#</Text>
-              <Text style={[styles.cell, { width: "30%" }]}>Medicine</Text>
-              <Text style={[styles.cell, { width: "12%" }]}>Dose</Text>
-              <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
-                M
-              </Text>
-              <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
-                A
-              </Text>
-              <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
-                N
-              </Text>
-              <Text style={[styles.cell, { width: "10%" }]}>Days</Text>
-              <Text style={[styles.cell, { width: "19%" }]}>Frequncy</Text>
+            <View style={styles.table}>
+              <View style={styles.tableHeader}>
+                <Text style={[styles.cell, { width: "5%" }]}>#</Text>
+                <Text style={[styles.cell, { width: "30%" }]}>Medicine</Text>
+                <Text style={[styles.cell, { width: "12%" }]}>Dose</Text>
+                <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
+                  M
+                </Text>
+                <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
+                  A
+                </Text>
+                <Text style={[styles.cell, styles.centerCell, { width: "8%" }]}>
+                  N
+                </Text>
+                <Text style={[styles.cell, { width: "10%" }]}>Days</Text>
+                <Text style={[styles.cell, { width: "19%" }]}>Frequncy</Text>
+              </View>
+              {appointment.consultations?.medicines.map((med, index) => {
+                const frequency =
+                  med.frequency?.split(",").map((i) => i.trim()) ?? [];
+
+                return (
+                  <View key={index} style={styles.tableRow}>
+                    <Text style={[styles.cell, { width: "5%" }]}>
+                      {index + 1}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "30%" }]}>
+                      {med.medicine.name}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "12%" }]}>
+                      {med.dosage}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "8%" }]}>
+                      {frequency.includes("Morning") ? "✔" : "-"}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "8%" }]}>
+                      {frequency.includes("Afternoon") ? "✔" : "-"}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "8%" }]}>
+                      {frequency.includes("Night") ? "✔" : "-"}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "10%" }]}>
+                      {med.duration}
+                    </Text>
+
+                    <Text style={[styles.cell, { width: "19%" }]}>
+                      {med.instructions}
+                    </Text>
+                  </View>
+                );
+              })}
             </View>
-            {appointment.consultations?.medicines.map((med, index) => {
-              const frequency =
-                med.frequency?.split(",").map((i) => i.trim()) ?? [];
-
-              return (
-                <View key={index} style={styles.tableRow}>
-                  <Text style={[styles.cell, { width: "5%" }]}>
-                    {index + 1}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "30%" }]}>
-                    {med.medicine.name}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "12%" }]}>
-                    {med.dosage}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "8%" }]}>
-                    {frequency.includes("Morning") ? "✔" : "-"}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "8%" }]}>
-                    {frequency.includes("Afternoon") ? "✔" : "-"}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "8%" }]}>
-                    {frequency.includes("Night") ? "✔" : "-"}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "10%" }]}>
-                    {med.duration}
-                  </Text>
-
-                  <Text style={[styles.cell, { width: "19%" }]}>
-                    {med.instructions}
-                  </Text>
-                </View>
-              );
-            })}
           </View>
-        </View>
 
-        {/* TESTS */}
+          {/* TESTS */}
 
-        {appointment.consultations?.tests?.length ? (
-          <View style={styles.sectionBox}>
-            <Text style={styles.sectionTitle}>Lab Test</Text>
+          {appointment.consultations?.tests?.length ? (
+            <View style={styles.sectionBox}>
+              <Text style={styles.sectionTitle}>Lab Test</Text>
 
-            {appointment.consultations.tests.map((item, index) => (
-              <Text key={index} style={styles.bullet}>
-                • {item.test.test_name}
+              {appointment.consultations.tests.map((item, index) => (
+                <Text key={index} style={styles.bullet}>
+                  • {item.test.test_name}
+                </Text>
+              ))}
+            </View>
+          ) : null}
+
+          {/* TREATMENTS */}
+
+          {appointment.consultations?.treatments?.length ? (
+            <View style={styles.sectionBox}>
+              <Text style={styles.sectionTitle}>Treatment Plan</Text>
+
+              {appointment.consultations.treatments.map((item, index) => (
+                <Text key={index} style={styles.bullet}>
+                  • {item.treatment.name}
+                </Text>
+              ))}
+            </View>
+          ) : null}
+          {/* FOLLOWUP */}
+
+          {appointment.followup.length > 0 && (
+            <View style={styles.sectionBox}>
+              <Text style={styles.sectionTitle}>Follow-up</Text>
+
+              {appointment.followup.map((item, index) => (
+                <Text key={index}>Follow-up Visit: {item.followUpDate}</Text>
+              ))}
+            </View>
+          )}
+
+          {/* SIGN */}
+
+          <View style={styles.footer}>
+            <View style={{ width: 220, alignItems: "center" }}>
+              <View
+                style={{
+                  borderTop: "1 solid #000",
+                  width: "100%",
+                  marginBottom: 5,
+                }}
+              />
+              <Text style={{ fontWeight: "bold" }}>
+                Dr. {appointment.doctor.name}
               </Text>
-            ))}
-          </View>
-        ) : null}
 
-        {/* TREATMENTS */}
-
-        {appointment.consultations?.treatments?.length ? (
-          <View style={styles.sectionBox}>
-            <Text style={styles.sectionTitle}>Treatment Plan</Text>
-
-            {appointment.consultations.treatments.map((item, index) => (
-              <Text key={index} style={styles.bullet}>
-                • {item.treatment.name}
+              <Text style={{ fontSize: 8 }}>
+                Authorized Medical Practitioner
               </Text>
-            ))}
+            </View>
           </View>
-        ) : null}
-        {/* FOLLOWUP */}
-
-        {appointment.followup.length > 0 && (
-          <View style={styles.sectionBox}>
-            <Text style={styles.sectionTitle}>Follow-up</Text>
-
-            {appointment.followup.map((item, index) => (
-              <Text key={index}>Follow-up Visit: {item.followUpDate}</Text>
-            ))}
-          </View>
-        )}
-
-        {/* SIGN */}
-
-        <View style={styles.footer}>
-          <View style={{ width: 220, alignItems: "center" }}>
-            <View
-              style={{
-                borderTop: "1 solid #000",
-                width: "100%",
-                marginBottom: 5,
-              }}
-            />
-            <Text style={{ fontWeight: "bold" }}>
-              Dr. {appointment.doctor.name}
-            </Text>
-
-            <Text style={{ fontSize: 8 }}>Authorized Medical Practitioner</Text>
-          </View>
-        </View>
-      </Page>
-    </Document>
+        </Page>
+      </Document>
+    </>
   );
 }

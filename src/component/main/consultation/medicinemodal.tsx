@@ -41,6 +41,7 @@ interface Props {
       night: boolean;
     };
   }) => Promise<void>;
+  onSuccess: () => Promise<void>;
 }
 
 const defaultMedicine = {
@@ -57,7 +58,13 @@ const defaultMedicine = {
   },
 };
 
-const MedicinesModal = ({ isOpen, onClose, doctorId, onSave }: Props) => {
+const MedicinesModal = ({
+  isOpen,
+  onClose,
+  doctorId,
+  onSave,
+  onSuccess,
+}: Props) => {
   const [data, setData] = useState<AddMedicine[]>([]);
   const [selectedMedId, setSelectedMedId] = useState("");
   const [medicine, setMedicine] = useState(defaultMedicine);
@@ -110,11 +117,10 @@ const MedicinesModal = ({ isOpen, onClose, doctorId, onSave }: Props) => {
         note: medicine.note,
         frequency: medicine.frequency,
       });
-
+      await onSuccess();
+      onClose();
       setMedicine(defaultMedicine);
       setSelectedMedId("");
-
-      onClose();
     } catch (error) {
       console.error(error);
     }

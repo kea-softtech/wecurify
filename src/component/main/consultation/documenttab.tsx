@@ -34,11 +34,6 @@ const DocumentTab = ({ consultationId }: props) => {
         entityId={consultationId!}
         entityType="CONSULTATION"
         redirectPath={`/doctor/${id}/consultation?aptId=${appointmentId}&pId=${pId}&cId=${clinicId}`}
-        docTypes={[
-          { label: "Select media", value: " " },
-          { label: "Image", value: "image" },
-          { label: "PDF", value: "pdf" },
-        ]}
         initialDocs={docs}
       />
     </>

@@ -286,6 +286,10 @@ export async function GET(
       ConsultationTest: {
         test: true,
       },
+      FollowUp: {
+        appointment: true,
+        slots: true,
+      },
     };
 
     if (includeMap[validmodel]) Object.assign(include, includeMap[validmodel]);
