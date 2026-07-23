@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { MedicineIB } from "../constants/wecurify";
 import { deleteMedicine, getDocotorMedicine } from "@/src/app/api/medicineapi";
-import DataTable from "../ui/table";
 import MedicineModal from "@/src/doctor/modalbox/medicinemodal";
 import { useToast } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { MedicineIB } from "../interfaces/wecurify";
+import DataTable from "../ui/table";
 
 interface props {
   docId: string;

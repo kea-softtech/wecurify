@@ -31,6 +31,7 @@ export type ClinicSlotsMinAggregateOutputType = {
   isBooked: boolean | null
   createdAt: Date | null
   shiftId: string | null
+  updatedAt: Date | null
 }
 
 export type ClinicSlotsMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type ClinicSlotsMaxAggregateOutputType = {
   isBooked: boolean | null
   createdAt: Date | null
   shiftId: string | null
+  updatedAt: Date | null
 }
 
 export type ClinicSlotsCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type ClinicSlotsCountAggregateOutputType = {
   isBooked: number
   createdAt: number
   shiftId: number
+  updatedAt: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type ClinicSlotsMinAggregateInputType = {
   isBooked?: true
   createdAt?: true
   shiftId?: true
+  updatedAt?: true
 }
 
 export type ClinicSlotsMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type ClinicSlotsMaxAggregateInputType = {
   isBooked?: true
   createdAt?: true
   shiftId?: true
+  updatedAt?: true
 }
 
 export type ClinicSlotsCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type ClinicSlotsCountAggregateInputType = {
   isBooked?: true
   createdAt?: true
   shiftId?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -160,6 +166,7 @@ export type ClinicSlotsGroupByOutputType = {
   isBooked: boolean
   createdAt: Date
   shiftId: string
+  updatedAt: Date | null
   _count: ClinicSlotsCountAggregateOutputType | null
   _min: ClinicSlotsMinAggregateOutputType | null
   _max: ClinicSlotsMaxAggregateOutputType | null
@@ -190,9 +197,10 @@ export type ClinicSlotsWhereInput = {
   isBooked?: Prisma.BoolFilter<"ClinicSlots"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicSlots"> | Date | string
   shiftId?: Prisma.StringFilter<"ClinicSlots"> | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSlots"> | Date | string | null
   appointments?: Prisma.AppointmentListRelationFilter
+  FollowUp?: Prisma.FollowUpListRelationFilter
   shift?: Prisma.XOR<Prisma.ClinicShiftScalarRelationFilter, Prisma.ClinicShiftWhereInput>
-  followup?: Prisma.FollowupListRelationFilter
 }
 
 export type ClinicSlotsOrderByWithRelationInput = {
@@ -202,9 +210,10 @@ export type ClinicSlotsOrderByWithRelationInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   shiftId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  FollowUp?: Prisma.FollowUpOrderByRelationAggregateInput
   shift?: Prisma.ClinicShiftOrderByWithRelationInput
-  followup?: Prisma.followupOrderByRelationAggregateInput
   _relevance?: Prisma.ClinicSlotsOrderByRelevanceInput
 }
 
@@ -219,9 +228,10 @@ export type ClinicSlotsWhereUniqueInput = Prisma.AtLeast<{
   isBooked?: Prisma.BoolFilter<"ClinicSlots"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicSlots"> | Date | string
   shiftId?: Prisma.StringFilter<"ClinicSlots"> | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSlots"> | Date | string | null
   appointments?: Prisma.AppointmentListRelationFilter
+  FollowUp?: Prisma.FollowUpListRelationFilter
   shift?: Prisma.XOR<Prisma.ClinicShiftScalarRelationFilter, Prisma.ClinicShiftWhereInput>
-  followup?: Prisma.FollowupListRelationFilter
 }, "id" | "shiftId_startTime">
 
 export type ClinicSlotsOrderByWithAggregationInput = {
@@ -231,6 +241,7 @@ export type ClinicSlotsOrderByWithAggregationInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   shiftId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClinicSlotsCountOrderByAggregateInput
   _max?: Prisma.ClinicSlotsMaxOrderByAggregateInput
   _min?: Prisma.ClinicSlotsMinOrderByAggregateInput
@@ -246,6 +257,7 @@ export type ClinicSlotsScalarWhereWithAggregatesInput = {
   isBooked?: Prisma.BoolWithAggregatesFilter<"ClinicSlots"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClinicSlots"> | Date | string
   shiftId?: Prisma.StringWithAggregatesFilter<"ClinicSlots"> | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClinicSlots"> | Date | string | null
 }
 
 export type ClinicSlotsCreateInput = {
@@ -254,9 +266,10 @@ export type ClinicSlotsCreateInput = {
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutSlotInput
+  FollowUp?: Prisma.FollowUpCreateNestedManyWithoutClinic_slotsInput
   shift: Prisma.ClinicShiftCreateNestedOneWithoutSlotsInput
-  followup?: Prisma.followupCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsUncheckedCreateInput = {
@@ -266,8 +279,9 @@ export type ClinicSlotsUncheckedCreateInput = {
   isBooked?: boolean
   createdAt?: Date | string
   shiftId: string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutSlotInput
-  followup?: Prisma.followupUncheckedCreateNestedManyWithoutClinic_slotsInput
+  FollowUp?: Prisma.FollowUpUncheckedCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsUpdateInput = {
@@ -276,9 +290,10 @@ export type ClinicSlotsUpdateInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutSlotNestedInput
+  FollowUp?: Prisma.FollowUpUpdateManyWithoutClinic_slotsNestedInput
   shift?: Prisma.ClinicShiftUpdateOneRequiredWithoutSlotsNestedInput
-  followup?: Prisma.followupUpdateManyWithoutClinic_slotsNestedInput
 }
 
 export type ClinicSlotsUncheckedUpdateInput = {
@@ -288,8 +303,9 @@ export type ClinicSlotsUncheckedUpdateInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftId?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutSlotNestedInput
-  followup?: Prisma.followupUncheckedUpdateManyWithoutClinic_slotsNestedInput
+  FollowUp?: Prisma.FollowUpUncheckedUpdateManyWithoutClinic_slotsNestedInput
 }
 
 export type ClinicSlotsCreateManyInput = {
@@ -299,6 +315,7 @@ export type ClinicSlotsCreateManyInput = {
   isBooked?: boolean
   createdAt?: Date | string
   shiftId: string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicSlotsUpdateManyMutationInput = {
@@ -307,6 +324,7 @@ export type ClinicSlotsUpdateManyMutationInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicSlotsUncheckedUpdateManyInput = {
@@ -316,6 +334,7 @@ export type ClinicSlotsUncheckedUpdateManyInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftId?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicSlotsListRelationFilter = {
@@ -346,6 +365,7 @@ export type ClinicSlotsCountOrderByAggregateInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   shiftId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicSlotsMaxOrderByAggregateInput = {
@@ -355,6 +375,7 @@ export type ClinicSlotsMaxOrderByAggregateInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   shiftId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicSlotsMinOrderByAggregateInput = {
@@ -364,6 +385,7 @@ export type ClinicSlotsMinOrderByAggregateInput = {
   isBooked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   shiftId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicSlotsScalarRelationFilter = {
@@ -432,20 +454,20 @@ export type ClinicSlotsUpdateOneRequiredWithoutAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClinicSlotsUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.ClinicSlotsUpdateWithoutAppointmentsInput>, Prisma.ClinicSlotsUncheckedUpdateWithoutAppointmentsInput>
 }
 
-export type ClinicSlotsCreateNestedOneWithoutFollowupInput = {
-  create?: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowupInput>
-  connectOrCreate?: Prisma.ClinicSlotsCreateOrConnectWithoutFollowupInput
+export type ClinicSlotsCreateNestedOneWithoutFollowUpInput = {
+  create?: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowUpInput>
+  connectOrCreate?: Prisma.ClinicSlotsCreateOrConnectWithoutFollowUpInput
   connect?: Prisma.ClinicSlotsWhereUniqueInput
 }
 
-export type ClinicSlotsUpdateOneWithoutFollowupNestedInput = {
-  create?: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowupInput>
-  connectOrCreate?: Prisma.ClinicSlotsCreateOrConnectWithoutFollowupInput
-  upsert?: Prisma.ClinicSlotsUpsertWithoutFollowupInput
+export type ClinicSlotsUpdateOneWithoutFollowUpNestedInput = {
+  create?: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowUpInput>
+  connectOrCreate?: Prisma.ClinicSlotsCreateOrConnectWithoutFollowUpInput
+  upsert?: Prisma.ClinicSlotsUpsertWithoutFollowUpInput
   disconnect?: Prisma.ClinicSlotsWhereInput | boolean
   delete?: Prisma.ClinicSlotsWhereInput | boolean
   connect?: Prisma.ClinicSlotsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ClinicSlotsUpdateToOneWithWhereWithoutFollowupInput, Prisma.ClinicSlotsUpdateWithoutFollowupInput>, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowupInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClinicSlotsUpdateToOneWithWhereWithoutFollowUpInput, Prisma.ClinicSlotsUpdateWithoutFollowUpInput>, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowUpInput>
 }
 
 export type ClinicSlotsCreateWithoutShiftInput = {
@@ -454,8 +476,9 @@ export type ClinicSlotsCreateWithoutShiftInput = {
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutSlotInput
-  followup?: Prisma.followupCreateNestedManyWithoutClinic_slotsInput
+  FollowUp?: Prisma.FollowUpCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsUncheckedCreateWithoutShiftInput = {
@@ -464,8 +487,9 @@ export type ClinicSlotsUncheckedCreateWithoutShiftInput = {
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutSlotInput
-  followup?: Prisma.followupUncheckedCreateNestedManyWithoutClinic_slotsInput
+  FollowUp?: Prisma.FollowUpUncheckedCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsCreateOrConnectWithoutShiftInput = {
@@ -504,6 +528,7 @@ export type ClinicSlotsScalarWhereInput = {
   isBooked?: Prisma.BoolFilter<"ClinicSlots"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicSlots"> | Date | string
   shiftId?: Prisma.StringFilter<"ClinicSlots"> | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicSlots"> | Date | string | null
 }
 
 export type ClinicSlotsCreateWithoutAppointmentsInput = {
@@ -512,8 +537,9 @@ export type ClinicSlotsCreateWithoutAppointmentsInput = {
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
+  FollowUp?: Prisma.FollowUpCreateNestedManyWithoutClinic_slotsInput
   shift: Prisma.ClinicShiftCreateNestedOneWithoutSlotsInput
-  followup?: Prisma.followupCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsUncheckedCreateWithoutAppointmentsInput = {
@@ -523,7 +549,8 @@ export type ClinicSlotsUncheckedCreateWithoutAppointmentsInput = {
   isBooked?: boolean
   createdAt?: Date | string
   shiftId: string
-  followup?: Prisma.followupUncheckedCreateNestedManyWithoutClinic_slotsInput
+  updatedAt?: Date | string | null
+  FollowUp?: Prisma.FollowUpUncheckedCreateNestedManyWithoutClinic_slotsInput
 }
 
 export type ClinicSlotsCreateOrConnectWithoutAppointmentsInput = {
@@ -548,8 +575,9 @@ export type ClinicSlotsUpdateWithoutAppointmentsInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  FollowUp?: Prisma.FollowUpUpdateManyWithoutClinic_slotsNestedInput
   shift?: Prisma.ClinicShiftUpdateOneRequiredWithoutSlotsNestedInput
-  followup?: Prisma.followupUpdateManyWithoutClinic_slotsNestedInput
 }
 
 export type ClinicSlotsUncheckedUpdateWithoutAppointmentsInput = {
@@ -559,62 +587,67 @@ export type ClinicSlotsUncheckedUpdateWithoutAppointmentsInput = {
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftId?: Prisma.StringFieldUpdateOperationsInput | string
-  followup?: Prisma.followupUncheckedUpdateManyWithoutClinic_slotsNestedInput
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  FollowUp?: Prisma.FollowUpUncheckedUpdateManyWithoutClinic_slotsNestedInput
 }
 
-export type ClinicSlotsCreateWithoutFollowupInput = {
+export type ClinicSlotsCreateWithoutFollowUpInput = {
   id?: string
   startTime: Date | string
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutSlotInput
   shift: Prisma.ClinicShiftCreateNestedOneWithoutSlotsInput
 }
 
-export type ClinicSlotsUncheckedCreateWithoutFollowupInput = {
+export type ClinicSlotsUncheckedCreateWithoutFollowUpInput = {
   id?: string
   startTime: Date | string
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
   shiftId: string
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutSlotInput
 }
 
-export type ClinicSlotsCreateOrConnectWithoutFollowupInput = {
+export type ClinicSlotsCreateOrConnectWithoutFollowUpInput = {
   where: Prisma.ClinicSlotsWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowupInput>
+  create: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowUpInput>
 }
 
-export type ClinicSlotsUpsertWithoutFollowupInput = {
-  update: Prisma.XOR<Prisma.ClinicSlotsUpdateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowupInput>
-  create: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowupInput>
+export type ClinicSlotsUpsertWithoutFollowUpInput = {
+  update: Prisma.XOR<Prisma.ClinicSlotsUpdateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowUpInput>
+  create: Prisma.XOR<Prisma.ClinicSlotsCreateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedCreateWithoutFollowUpInput>
   where?: Prisma.ClinicSlotsWhereInput
 }
 
-export type ClinicSlotsUpdateToOneWithWhereWithoutFollowupInput = {
+export type ClinicSlotsUpdateToOneWithWhereWithoutFollowUpInput = {
   where?: Prisma.ClinicSlotsWhereInput
-  data: Prisma.XOR<Prisma.ClinicSlotsUpdateWithoutFollowupInput, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowupInput>
+  data: Prisma.XOR<Prisma.ClinicSlotsUpdateWithoutFollowUpInput, Prisma.ClinicSlotsUncheckedUpdateWithoutFollowUpInput>
 }
 
-export type ClinicSlotsUpdateWithoutFollowupInput = {
+export type ClinicSlotsUpdateWithoutFollowUpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutSlotNestedInput
   shift?: Prisma.ClinicShiftUpdateOneRequiredWithoutSlotsNestedInput
 }
 
-export type ClinicSlotsUncheckedUpdateWithoutFollowupInput = {
+export type ClinicSlotsUncheckedUpdateWithoutFollowUpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftId?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutSlotNestedInput
 }
 
@@ -624,6 +657,7 @@ export type ClinicSlotsCreateManyShiftInput = {
   endTime: Date | string
   isBooked?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicSlotsUpdateWithoutShiftInput = {
@@ -632,8 +666,9 @@ export type ClinicSlotsUpdateWithoutShiftInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutSlotNestedInput
-  followup?: Prisma.followupUpdateManyWithoutClinic_slotsNestedInput
+  FollowUp?: Prisma.FollowUpUpdateManyWithoutClinic_slotsNestedInput
 }
 
 export type ClinicSlotsUncheckedUpdateWithoutShiftInput = {
@@ -642,8 +677,9 @@ export type ClinicSlotsUncheckedUpdateWithoutShiftInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutSlotNestedInput
-  followup?: Prisma.followupUncheckedUpdateManyWithoutClinic_slotsNestedInput
+  FollowUp?: Prisma.FollowUpUncheckedUpdateManyWithoutClinic_slotsNestedInput
 }
 
 export type ClinicSlotsUncheckedUpdateManyWithoutShiftInput = {
@@ -652,6 +688,7 @@ export type ClinicSlotsUncheckedUpdateManyWithoutShiftInput = {
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isBooked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -661,12 +698,12 @@ export type ClinicSlotsUncheckedUpdateManyWithoutShiftInput = {
 
 export type ClinicSlotsCountOutputType = {
   appointments: number
-  followup: number
+  FollowUp: number
 }
 
 export type ClinicSlotsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | ClinicSlotsCountOutputTypeCountAppointmentsArgs
-  followup?: boolean | ClinicSlotsCountOutputTypeCountFollowupArgs
+  FollowUp?: boolean | ClinicSlotsCountOutputTypeCountFollowUpArgs
 }
 
 /**
@@ -689,8 +726,8 @@ export type ClinicSlotsCountOutputTypeCountAppointmentsArgs<ExtArgs extends runt
 /**
  * ClinicSlotsCountOutputType without action
  */
-export type ClinicSlotsCountOutputTypeCountFollowupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.followupWhereInput
+export type ClinicSlotsCountOutputTypeCountFollowUpArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FollowUpWhereInput
 }
 
 
@@ -701,9 +738,10 @@ export type ClinicSlotsSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   isBooked?: boolean
   createdAt?: boolean
   shiftId?: boolean
+  updatedAt?: boolean
   appointments?: boolean | Prisma.ClinicSlots$appointmentsArgs<ExtArgs>
+  FollowUp?: boolean | Prisma.ClinicSlots$FollowUpArgs<ExtArgs>
   shift?: boolean | Prisma.ClinicShiftDefaultArgs<ExtArgs>
-  followup?: boolean | Prisma.ClinicSlots$followupArgs<ExtArgs>
   _count?: boolean | Prisma.ClinicSlotsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clinicSlots"]>
 
@@ -716,13 +754,14 @@ export type ClinicSlotsSelectScalar = {
   isBooked?: boolean
   createdAt?: boolean
   shiftId?: boolean
+  updatedAt?: boolean
 }
 
-export type ClinicSlotsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "startTime" | "endTime" | "isBooked" | "createdAt" | "shiftId", ExtArgs["result"]["clinicSlots"]>
+export type ClinicSlotsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "startTime" | "endTime" | "isBooked" | "createdAt" | "shiftId" | "updatedAt", ExtArgs["result"]["clinicSlots"]>
 export type ClinicSlotsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | Prisma.ClinicSlots$appointmentsArgs<ExtArgs>
+  FollowUp?: boolean | Prisma.ClinicSlots$FollowUpArgs<ExtArgs>
   shift?: boolean | Prisma.ClinicShiftDefaultArgs<ExtArgs>
-  followup?: boolean | Prisma.ClinicSlots$followupArgs<ExtArgs>
   _count?: boolean | Prisma.ClinicSlotsCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -730,8 +769,8 @@ export type $ClinicSlotsPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "ClinicSlots"
   objects: {
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    FollowUp: Prisma.$FollowUpPayload<ExtArgs>[]
     shift: Prisma.$ClinicShiftPayload<ExtArgs>
-    followup: Prisma.$followupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -740,6 +779,7 @@ export type $ClinicSlotsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     isBooked: boolean
     createdAt: Date
     shiftId: string
+    updatedAt: Date | null
   }, ExtArgs["result"]["clinicSlots"]>
   composites: {}
 }
@@ -1081,8 +1121,8 @@ readonly fields: ClinicSlotsFieldRefs;
 export interface Prisma__ClinicSlotsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   appointments<T extends Prisma.ClinicSlots$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicSlots$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  FollowUp<T extends Prisma.ClinicSlots$FollowUpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicSlots$FollowUpArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shift<T extends Prisma.ClinicShiftDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicShiftDefaultArgs<ExtArgs>>): Prisma.Prisma__ClinicShiftClient<runtime.Types.Result.GetResult<Prisma.$ClinicShiftPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  followup<T extends Prisma.ClinicSlots$followupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicSlots$followupArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$followupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1118,6 +1158,7 @@ export interface ClinicSlotsFieldRefs {
   readonly isBooked: Prisma.FieldRef<"ClinicSlots", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ClinicSlots", 'DateTime'>
   readonly shiftId: Prisma.FieldRef<"ClinicSlots", 'String'>
+  readonly updatedAt: Prisma.FieldRef<"ClinicSlots", 'DateTime'>
 }
     
 
@@ -1485,27 +1526,27 @@ export type ClinicSlots$appointmentsArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * ClinicSlots.followup
+ * ClinicSlots.FollowUp
  */
-export type ClinicSlots$followupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ClinicSlots$FollowUpArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the followup
+   * Select specific fields to fetch from the FollowUp
    */
-  select?: Prisma.followupSelect<ExtArgs> | null
+  select?: Prisma.FollowUpSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the followup
+   * Omit specific fields from the FollowUp
    */
-  omit?: Prisma.followupOmit<ExtArgs> | null
+  omit?: Prisma.FollowUpOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.followupInclude<ExtArgs> | null
-  where?: Prisma.followupWhereInput
-  orderBy?: Prisma.followupOrderByWithRelationInput | Prisma.followupOrderByWithRelationInput[]
-  cursor?: Prisma.followupWhereUniqueInput
+  include?: Prisma.FollowUpInclude<ExtArgs> | null
+  where?: Prisma.FollowUpWhereInput
+  orderBy?: Prisma.FollowUpOrderByWithRelationInput | Prisma.FollowUpOrderByWithRelationInput[]
+  cursor?: Prisma.FollowUpWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FollowupScalarFieldEnum | Prisma.FollowupScalarFieldEnum[]
+  distinct?: Prisma.FollowUpScalarFieldEnum | Prisma.FollowUpScalarFieldEnum[]
 }
 
 /**

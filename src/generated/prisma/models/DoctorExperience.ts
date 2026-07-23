@@ -173,7 +173,7 @@ export type DoctorExperienceGroupByOutputType = {
   clinic: string
   description: string | null
   createdAt: Date
-  updatedAt: Date
+  updatedAt: Date | null
   _count: DoctorExperienceCountAggregateOutputType | null
   _min: DoctorExperienceMinAggregateOutputType | null
   _max: DoctorExperienceMaxAggregateOutputType | null
@@ -205,7 +205,7 @@ export type DoctorExperienceWhereInput = {
   clinic?: Prisma.StringFilter<"DoctorExperience"> | string
   description?: Prisma.StringNullableFilter<"DoctorExperience"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"DoctorExperience"> | Date | string | null
   doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
 }
 
@@ -217,7 +217,7 @@ export type DoctorExperienceOrderByWithRelationInput = {
   clinic?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   doctor?: Prisma.doctorsOrderByWithRelationInput
   _relevance?: Prisma.DoctorExperienceOrderByRelevanceInput
 }
@@ -233,7 +233,7 @@ export type DoctorExperienceWhereUniqueInput = Prisma.AtLeast<{
   clinic?: Prisma.StringFilter<"DoctorExperience"> | string
   description?: Prisma.StringNullableFilter<"DoctorExperience"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"DoctorExperience"> | Date | string | null
   doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
 }, "id">
 
@@ -245,7 +245,7 @@ export type DoctorExperienceOrderByWithAggregationInput = {
   clinic?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DoctorExperienceCountOrderByAggregateInput
   _max?: Prisma.DoctorExperienceMaxOrderByAggregateInput
   _min?: Prisma.DoctorExperienceMinOrderByAggregateInput
@@ -262,7 +262,7 @@ export type DoctorExperienceScalarWhereWithAggregatesInput = {
   clinic?: Prisma.StringWithAggregatesFilter<"DoctorExperience"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"DoctorExperience"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DoctorExperience"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DoctorExperience"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DoctorExperience"> | Date | string | null
 }
 
 export type DoctorExperienceCreateInput = {
@@ -272,7 +272,7 @@ export type DoctorExperienceCreateInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
   doctor: Prisma.doctorsCreateNestedOneWithoutDoctorExperiencesInput
 }
 
@@ -284,7 +284,7 @@ export type DoctorExperienceUncheckedCreateInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type DoctorExperienceUpdateInput = {
@@ -294,7 +294,7 @@ export type DoctorExperienceUpdateInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctor?: Prisma.doctorsUpdateOneRequiredWithoutDoctorExperiencesNestedInput
 }
 
@@ -306,7 +306,7 @@ export type DoctorExperienceUncheckedUpdateInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DoctorExperienceCreateManyInput = {
@@ -317,7 +317,7 @@ export type DoctorExperienceCreateManyInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type DoctorExperienceUpdateManyMutationInput = {
@@ -327,7 +327,7 @@ export type DoctorExperienceUpdateManyMutationInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DoctorExperienceUncheckedUpdateManyInput = {
@@ -338,7 +338,7 @@ export type DoctorExperienceUncheckedUpdateManyInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DoctorExperienceListRelationFilter = {
@@ -439,7 +439,7 @@ export type DoctorExperienceCreateWithoutDoctorInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type DoctorExperienceUncheckedCreateWithoutDoctorInput = {
@@ -449,7 +449,7 @@ export type DoctorExperienceUncheckedCreateWithoutDoctorInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type DoctorExperienceCreateOrConnectWithoutDoctorInput = {
@@ -489,7 +489,7 @@ export type DoctorExperienceScalarWhereInput = {
   clinic?: Prisma.StringFilter<"DoctorExperience"> | string
   description?: Prisma.StringNullableFilter<"DoctorExperience"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"DoctorExperience"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"DoctorExperience"> | Date | string | null
 }
 
 export type DoctorExperienceCreateManyDoctorInput = {
@@ -499,7 +499,7 @@ export type DoctorExperienceCreateManyDoctorInput = {
   clinic: string
   description?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type DoctorExperienceUpdateWithoutDoctorInput = {
@@ -509,7 +509,7 @@ export type DoctorExperienceUpdateWithoutDoctorInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DoctorExperienceUncheckedUpdateWithoutDoctorInput = {
@@ -519,7 +519,7 @@ export type DoctorExperienceUncheckedUpdateWithoutDoctorInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DoctorExperienceUncheckedUpdateManyWithoutDoctorInput = {
@@ -529,7 +529,7 @@ export type DoctorExperienceUncheckedUpdateManyWithoutDoctorInput = {
   clinic?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -577,7 +577,7 @@ export type $DoctorExperiencePayload<ExtArgs extends runtime.Types.Extensions.In
     clinic: string
     description: string | null
     createdAt: Date
-    updatedAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["doctorExperience"]>
   composites: {}
 }

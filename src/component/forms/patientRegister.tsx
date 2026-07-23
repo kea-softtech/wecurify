@@ -27,10 +27,9 @@ import {
   creatPatient,
   getPatientdetails,
   updatePatient,
-  // updatePatient,
 } from "@/src/app/api/patientApi";
 import { calculateAge } from "@/src/lib/helperfunction";
-import { bloodGroups, genderOptions } from "../constants/wecurify";
+import { bloodGroups, genderOptions } from "../interfaces/wecurify";
 
 interface RegistrationProps {
   patientId?: string;

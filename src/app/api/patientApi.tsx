@@ -1,4 +1,4 @@
-import { PatientPayload } from "@/src/component/constants/wecurify";
+import { PatientPayload } from "@/src/component/interfaces/wecurify";
 import apiRequest from "@/src/lib/apirequest";
 
 export const createPatientMpin = async (data: {

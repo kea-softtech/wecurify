@@ -1,21 +1,21 @@
 "use client";
 
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalCloseButton,
-  ModalBody,
-  Grid,
-  GridItem,
+  Button,
   FormControl,
   FormLabel,
+  Grid,
+  GridItem,
   Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
   Select,
-  Textarea,
-  Button,
   Text,
+  Textarea,
   VStack,
   useToast,
 } from "@chakra-ui/react";
@@ -28,7 +28,7 @@ import {
   LaboratoryWork,
   PatientPayload,
   Work,
-} from "../constants/wecurify";
+} from "../interfaces/wecurify";
 
 import { getAllClinics } from "@/src/app/api/clinicapi";
 

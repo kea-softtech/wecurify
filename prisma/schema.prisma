@@ -17,45 +17,48 @@ model DoctorDegree {
 }
 
 model LabTest {
-  id                String              @id @default(cuid())
-  lab_test_id       Int?
-  lab_id            Int?
-  category          String?             @db.VarChar(100)
-  test_name         String              @db.VarChar(255)
-  test_code         String?             @db.VarChar(100)
-  test_method       String?             @db.VarChar(100)
-  specimen_type     String?             @db.VarChar(100)
-  test_price        Decimal?            @db.Decimal(10, 2)
-  actual_amount     Decimal?            @db.Decimal(10, 2)
-  increased_by_10   Decimal?            @db.Decimal(10, 2)
-  age               String?             @db.VarChar(50)
-  test_img          String?             @db.Text
-  about_test        String?             @db.Text
-  status            Int?                @db.TinyInt
-  created           DateTime?
-  modified          DateTime?
-  consultation_test consultation_test[]
+  id               String             @id @default(cuid())
+  lab_test_id      Int?
+  lab_id           Int?
+  category         String?            @db.VarChar(100)
+  test_name        String             @db.VarChar(255)
+  test_code        String?            @db.VarChar(100)
+  test_method      String?            @db.VarChar(100)
+  specimen_type    String?            @db.VarChar(100)
+  test_price       Decimal?           @db.Decimal(10, 2)
+  actual_amount    Decimal?           @db.Decimal(10, 2)
+  increased_by_10  Decimal?           @db.Decimal(10, 2)
+  age              String?            @db.VarChar(50)
+  test_img         String?            @db.Text
+  about_test       String?            @db.Text
+  status           Int?               @db.TinyInt
+  created          DateTime?
+  modified         DateTime?
+  ConsultationTest ConsultationTest[]
 
   @@map("lab_tests")
 }
 
 model Allergy {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   allergy   String
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
 }
 
 model Medicine {
-  id           String   @id @default(cuid())
-  medicineName String   @unique
-  createdAt    DateTime @default(now())
+  id           String    @id @default(cuid())
+  medicineName String    @unique
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime?
 }
 
 model Symptom {
-  id                   String                 @id @default(cuid())
-  name                 String                 @unique
-  createdAt            DateTime               @default(now())
-  consultation_symptom consultation_symptom[]
+  id                  String                @id @default(cuid())
+  name                String                @unique
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime?
+  ConsultationSymptom ConsultationSymptom[]
 
   @@map("symptoms")
 }
@@ -64,6 +67,7 @@ model Service {
   id        String          @id @default(cuid())
   name      String          @unique
   createdAt DateTime        @default(now())
+  updatedAt DateTime?
   clinics   ClinicService[]
 
   @@map("services")
@@ -78,7 +82,9 @@ model Clinic {
   IFSCcode      String?
   createdAt     DateTime         @default(now())
   doctorId      String?
+  updatedAt     DateTime?
   appointments  Appointment[]
+  inventories   Inventory[]
   schedules     ClinicSchedule[]
   doctor        doctors?         @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   services      ClinicService[]
@@ -94,6 +100,7 @@ model ClinicSchedule {
   clinicId  String
   dayOfWeek DayOfWeek
   createdAt DateTime      @default(now())
+  updatedAt DateTime?
   clinic    Clinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
   shifts    ClinicShift[]
 
@@ -110,6 +117,7 @@ model ClinicShift {
   slotDuration Int
   isActive     Boolean        @default(true)
   createdAt    DateTime       @default(now())
+  updatedAt    DateTime?
   schedule     ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
   slots        ClinicSlots[]
 
@@ -136,43 +144,99 @@ model ClinicSlots {
   isBooked     Boolean       @default(false)
   createdAt    DateTime      @default(now())
   shiftId      String
+  updatedAt    DateTime?
   appointments Appointment[]
+  FollowUp     FollowUp[]
   shift        ClinicShift   @relation(fields: [shiftId], references: [id], onDelete: Cascade)
-  followup     followup[]
 
   @@unique([shiftId, startTime])
   @@map("clinic_slots")
 }
 
 model doctors {
-  id                String             @id @default(cuid())
-  mobile            String             @unique
-  mpin              String
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  role              Role               @default(DOCTOR)
-  address           String?
-  bio               String?
-  gender            String?
-  name              String?
-  namespace         String?
-  personalEmail     String?
-  photo             String?
-  parentDoctorId    String?
-  appointments      Appointment[]
-  doctorMedicines   DoctorMedicine[]
-  treatments        Treatment[]
-  assistant         Assistant[]
-  clinics           Clinic[]
-  doctorEducations  DoctorEducation[]
-  doctorExperiences DoctorExperience[]
-  parentDoctor      doctors?           @relation("DoctorHierarchy", fields: [parentDoctorId], references: [id])
-  childDoctors      doctors[]          @relation("DoctorHierarchy")
-  labs              Laboratory[]
-  labwork           LaboratoryWork[]
-  work              Work[]
+  id                    String                  @id @default(cuid())
+  mobile                String                  @unique
+  mpin                  String
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  role                  Role                    @default(DOCTOR)
+  address               String?
+  bio                   String?
+  gender                String?
+  name                  String?
+  namespace             String?
+  personalEmail         String?
+  photo                 String?
+  parentDoctorId        String?
+  appointments          Appointment[]
+  ConsultationTreatment ConsultationTreatment[]
+  doctorMedicines       DoctorMedicine[]
+  treatments            Treatment[]
+  assistant             Assistant[]
+  clinics               Clinic[]
+  inventories           Inventory[]
+  doctorEducations      DoctorEducation[]
+  doctorExperiences     DoctorExperience[]
+  parentDoctor          doctors?                @relation("DoctorHierarchy", fields: [parentDoctorId], references: [id])
+  childDoctors          doctors[]               @relation("DoctorHierarchy")
+  labs                  Laboratory[]
+  labwork               LaboratoryWork[]
+  work                  Work[]
 
   @@index([parentDoctorId], map: "doctors_parentDoctorId_fkey")
+}
+model Inventory {
+  id                 String   @id @default(cuid())
+
+  doctorId           String
+  doctor             doctors  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  clinicId           String
+  clinic             Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  itemName           String
+  manufacturerId     String
+  categoryId         String
+  subCategoryId      String
+
+  quantity           Int
+  selectedQuantity   String
+
+  cost               Float
+  spoc               String
+
+  inwardDate         DateTime
+  expiryDate         DateTime
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([doctorId])
+  @@index([clinicId])
+}
+
+model InventoryItem {
+  id         String   @id @default(cuid())
+  itemName   String   @unique
+  createdAt  DateTime @default(now())
+}
+
+model Manufacturer {
+  id                 String   @id @default(cuid())
+  manufacturerName   String   @unique
+  createdAt          DateTime @default(now())
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  category    String   @unique
+  createdAt   DateTime @default(now())
+}
+
+model SubCategory {
+  id            String   @id @default(cuid())
+  subCategory   String   @unique
+  createdAt     DateTime @default(now())
 }
 
 model Assistant {
@@ -220,38 +284,38 @@ model DoctorEducation {
 }
 
 model DoctorExperience {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   doctorId    String
   startYear   DateTime
   endYear     DateTime
   clinic      String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  doctor      doctors  @relation(fields: [doctorId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime? @updatedAt
+  doctor      doctors   @relation(fields: [doctorId], references: [id])
 
-  @@index([doctorId], map: "doctor_experience_doctorId_fkey")
+  @@index([doctorId])
   @@map("doctor_experience")
 }
 
 model Treatment {
-  id                     String                   @id @default(cuid())
-  name                   String
-  fees                   Float
-  doctorId               String
-  doctor                 doctors                  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  consultation_treatment consultation_treatment[]
+  id                    String                  @id @default(cuid())
+  name                  String
+  fees                  Float
+  doctorId              String
+  ConsultationTreatment ConsultationTreatment[]
+  doctor                doctors                 @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId], map: "Treatment_doctorId_fkey")
 }
 
 model DoctorMedicine {
-  id                    String                  @id @default(cuid())
-  name                  String
-  mg                    Int
-  doctorId              String
-  doctor                doctors                 @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  consultation_medicine consultation_medicine[]
+  id                   String                 @id @default(cuid())
+  name                 String
+  mg                   Int
+  doctorId             String
+  ConsultationMedicine ConsultationMedicine[]
+  doctor               doctors                @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId], map: "DoctorMedicine_doctorId_fkey")
 }
@@ -279,30 +343,33 @@ model Patient {
 }
 
 model subscriptionplans {
-  id        String   @id
+  id        String    @id
   name      String
   amount    Int
   frequency Int?
-  status    Boolean  @default(false)
-  features  String?  @db.LongText
-  createdAt DateTime @default(now())
-  updatedAt DateTime
+  status    Boolean   @default(false)
+  features  String?   @db.LongText
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
 }
 
 model Document {
-  id         String     @id @default(cuid())
-  entityType EntityType
-  clinicId   String?
-  docType    String
-  fileUrl    String
-  fileId     String     @unique
-  fileName   String?
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-  clinic     Clinic?    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  id             String               @id @default(cuid())
+  entityType     documents_entityType
+  clinicId       String?
+  docType        String
+  fileUrl        String
+  fileId         String               @unique
+  fileName       String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  consultationId String?
+  clinic         Clinic?              @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  Consultation   Consultation?        @relation(fields: [consultationId], references: [id], onDelete: Cascade)
 
   @@index([entityType])
   @@index([clinicId], map: "documents_clinicId_fkey")
+  @@index([consultationId], map: "documents_consultationId_fkey")
   @@map("documents")
 }
 
@@ -310,6 +377,7 @@ model specialization {
   id             String            @id @default(cuid())
   specialization String            @unique @db.VarChar(255)
   createdAt      DateTime          @default(now())
+  updatedAt      DateTime?
   education      DoctorEducation[]
 }
 
@@ -378,9 +446,9 @@ model Appointment {
   doctor          doctors           @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   patient         Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
   slot            ClinicSlots       @relation(fields: [slotId], references: [id], onDelete: Cascade)
-  consultation    consultation[]
-  followup        followup[]
-  general_info    general_info?
+  Consultation    Consultation?
+  FollowUp        FollowUp[]
+  GeneralInfo     GeneralInfo?
 
   @@index([status, doctorId, patientId, slotId, clinicId])
   @@index([clinicId], map: "Appointment_clinicId_fkey")
@@ -391,7 +459,7 @@ model Appointment {
 }
 
 model assistantModule {
-  id            String         @id @default(cuid())
+  id            String       @id @default(cuid())
   assistantId   String
   moduleId      String
   assistant     Assistant    @relation(fields: [assistantId], references: [id], onDelete: Cascade)
@@ -401,22 +469,23 @@ model assistantModule {
   @@index([moduleId], map: "assistantModule_moduleId_fkey")
 }
 
-model consultation {
-  id                     String                   @id
-  appointmentId          String
-  createdAt              DateTime                 @default(now())
-  updatedAt              DateTime
-  Appointment            Appointment              @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  consultation_medicine  consultation_medicine[]
-  consultation_symptom   consultation_symptom[]
-  consultation_test      consultation_test[]
-  consultation_treatment consultation_treatment[]
-  premedication          premedication?
+model Consultation {
+  id                    String                  @id
+  appointmentId         String                  @unique
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime
+  Appointment           Appointment             @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  ConsultationMedicine  ConsultationMedicine[]
+  ConsultationSymptom   ConsultationSymptom[]
+  ConsultationTest      ConsultationTest[]
+  ConsultationTreatment ConsultationTreatment[]
+  Premedication         Premedication?
+  documents             Document[]
 
   @@index([appointmentId])
 }
 
-model consultation_medicine {
+model ConsultationMedicine {
   id             String         @id
   consultationId String
   medicineId     String
@@ -424,47 +493,51 @@ model consultation_medicine {
   frequency      String?
   duration       String?
   instructions   String?
-  consultation   consultation   @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  Consultation   Consultation   @relation(fields: [consultationId], references: [id], onDelete: Cascade)
   DoctorMedicine DoctorMedicine @relation(fields: [medicineId], references: [id], onDelete: Cascade)
 
   @@index([consultationId], map: "consultation_medicine_consultationId_fkey")
   @@index([medicineId], map: "consultation_medicine_medicineId_fkey")
 }
 
-model consultation_symptom {
+model ConsultationSymptom {
   id             String       @id
   consultationId String
   symptomId      String
-  consultation   consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  Consultation   Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
   symptoms       Symptom      @relation(fields: [symptomId], references: [id], onDelete: Cascade)
 
   @@unique([consultationId, symptomId])
   @@index([symptomId], map: "consultation_symptom_symptomId_fkey")
 }
 
-model consultation_test {
+model ConsultationTest {
   id             String       @id
   consultationId String
   testId         String
-  consultation   consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  Consultation   Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
   lab_tests      LabTest      @relation(fields: [testId], references: [id], onDelete: Cascade)
 
   @@unique([consultationId, testId])
   @@index([testId], map: "consultation_test_testId_fkey")
 }
 
-model consultation_treatment {
-  id             String       @id
-  consultationId String
-  treatmentId    String
-  consultation   consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
-  Treatment      Treatment    @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
+model ConsultationTreatment {
+  id               String       @id
+  consultationId   String
+  treatmentId      String
+  assignedDoctorId String?
+  plannedDate      DateTime?
+  doctors          doctors?     @relation(fields: [assignedDoctorId], references: [id])
+  Consultation     Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  Treatment        Treatment    @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
 
-  @@unique([consultationId, treatmentId])
+  @@unique([consultationId, treatmentId, assignedDoctorId])
+  @@index([assignedDoctorId], map: "ConsultationTreatment_assignedDoctorId_fkey")
   @@index([treatmentId], map: "consultation_treatment_treatmentId_fkey")
 }
 
-model followup {
+model FollowUp {
   id            String       @id
   followUpDate  DateTime?
   slotId        String?
@@ -477,7 +550,7 @@ model followup {
   @@index([slotId], map: "followup_slotId_fkey")
 }
 
-model general_info {
+model GeneralInfo {
   id            String      @id
   age           Int
   temp          Decimal     @db.Decimal(4, 1)
@@ -493,12 +566,12 @@ model general_info {
   @@index([appointmentId])
 }
 
-model premedication {
+model Premedication {
   id                String       @id
   premedicarionNote String?
   investigationNote String?
   consultationId    String       @unique
-  consultation      consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  Consultation      Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
 }
 
 enum AppointmentStatus {
@@ -527,6 +600,8 @@ enum DayOfWeek {
   SUNDAY
 }
 
-enum EntityType {
+enum documents_entityType {
   CLINIC
+  CONSULTATION
+  DOCTOR
 }

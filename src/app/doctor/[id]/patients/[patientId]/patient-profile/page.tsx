@@ -1,9 +1,9 @@
 "use client";
 import { getPatientdetails } from "@/src/app/api/patientApi";
-import { Patient } from "@/src/component/constants/wecurify";
+import { Patient } from "@/src/component/interfaces/wecurify";
 import PatientProfile from "@/src/component/main/patient/profile";
 import { useParams, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const PatientProfilePage = () => {
   const params = useParams();

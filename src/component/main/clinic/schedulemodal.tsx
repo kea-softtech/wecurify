@@ -1,33 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  ModalCloseButton,
-  Button,
+  Badge,
   Box,
-  VStack,
+  Button,
+  Divider,
   HStack,
   Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   Select,
   Switch,
   Text,
-  Badge,
-  Divider,
+  VStack,
   Wrap,
   WrapItem,
 } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
 
 import { generateSlotPreview } from "@/src/lib/helperfunction";
 import {
   ClinicScheduleFormData,
   ShiftFormData,
-} from "../../constants/wecurify";
+} from "../../interfaces/wecurify";
 
 // export interface ShiftFormData {
 //   id?: string;

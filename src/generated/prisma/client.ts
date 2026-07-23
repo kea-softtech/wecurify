@@ -105,6 +105,31 @@ export type ClinicSlots = Prisma.ClinicSlotsModel
  */
 export type doctors = Prisma.doctorsModel
 /**
+ * Model Inventory
+ * 
+ */
+export type Inventory = Prisma.InventoryModel
+/**
+ * Model InventoryItem
+ * 
+ */
+export type InventoryItem = Prisma.InventoryItemModel
+/**
+ * Model Manufacturer
+ * 
+ */
+export type Manufacturer = Prisma.ManufacturerModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model SubCategory
+ * 
+ */
+export type SubCategory = Prisma.SubCategoryModel
+/**
  * Model Assistant
  * 
  */
@@ -180,42 +205,42 @@ export type Appointment = Prisma.AppointmentModel
  */
 export type assistantModule = Prisma.assistantModuleModel
 /**
- * Model consultation
+ * Model Consultation
  * 
  */
-export type consultation = Prisma.consultationModel
+export type Consultation = Prisma.ConsultationModel
 /**
- * Model consultation_medicine
+ * Model ConsultationMedicine
  * 
  */
-export type consultation_medicine = Prisma.consultation_medicineModel
+export type ConsultationMedicine = Prisma.ConsultationMedicineModel
 /**
- * Model consultation_symptom
+ * Model ConsultationSymptom
  * 
  */
-export type consultation_symptom = Prisma.consultation_symptomModel
+export type ConsultationSymptom = Prisma.ConsultationSymptomModel
 /**
- * Model consultation_test
+ * Model ConsultationTest
  * 
  */
-export type consultation_test = Prisma.consultation_testModel
+export type ConsultationTest = Prisma.ConsultationTestModel
 /**
- * Model consultation_treatment
+ * Model ConsultationTreatment
  * 
  */
-export type consultation_treatment = Prisma.consultation_treatmentModel
+export type ConsultationTreatment = Prisma.ConsultationTreatmentModel
 /**
- * Model followup
+ * Model FollowUp
  * 
  */
-export type followup = Prisma.followupModel
+export type FollowUp = Prisma.FollowUpModel
 /**
- * Model general_info
+ * Model GeneralInfo
  * 
  */
-export type general_info = Prisma.general_infoModel
+export type GeneralInfo = Prisma.GeneralInfoModel
 /**
- * Model premedication
+ * Model Premedication
  * 
  */
-export type premedication = Prisma.premedicationModel
+export type Premedication = Prisma.PremedicationModel

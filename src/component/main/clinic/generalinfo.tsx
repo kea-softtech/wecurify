@@ -12,9 +12,9 @@ import {
   useToast,
 } from "@chakra-ui/react";
 
-import { useEffect, useState } from "react";
 import { updateClinicInfo } from "@/src/app/api/clinicapi";
-import { ClinicGeneralInfo } from "../../constants/wecurify";
+import { useEffect, useState } from "react";
+import { ClinicGeneralInfo } from "../../interfaces/wecurify";
 
 interface ClinicInfoProps {
   clinic: ClinicGeneralInfo | null;

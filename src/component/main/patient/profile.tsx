@@ -31,7 +31,7 @@ import {
   FiPhone,
   FiUser,
 } from "react-icons/fi";
-import { Patient } from "../../constants/wecurify";
+import { Patient } from "../../interfaces/wecurify";
 
 interface Props {
   patient: Patient;

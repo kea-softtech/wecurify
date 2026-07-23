@@ -52,7 +52,11 @@ export default function Sidebar({ doctorId }: SidebarProps) {
     },
     { label: "Assistant", path: `/doctor/${doctorId}/assistant`, icon: FiCpu },
     { label: "Reports", path: "/reports", icon: FiFileText },
-    { label: "Inventory", path: "/inventory", icon: FiArchive },
+    {
+      label: "Inventory",
+      path: `/doctor/${doctorId}/inventory`,
+      icon: FiArchive,
+    },
   ];
   return (
     <Box bg="gray.50" w="250px" minH="100vh" shadow="md" p={4}>

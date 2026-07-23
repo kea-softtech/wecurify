@@ -5,25 +5,25 @@ import { insertClinic, updateClinic } from "@/src/app/api/clinicapi";
 import {
   Box,
   Button,
-  FormControl,
-  FormLabel,
-  Input,
-  Stack,
-  Heading,
   Checkbox,
   CheckboxGroup,
-  SimpleGrid,
-  useToast,
-  IconButton,
-  Text,
   Divider,
   Flex,
+  FormControl,
+  FormLabel,
+  Heading,
+  IconButton,
+  Input,
+  SimpleGrid,
+  Stack,
+  Text,
+  useToast,
 } from "@chakra-ui/react";
 
 import { AddIcon, DeleteIcon } from "@chakra-ui/icons";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ClinicPayload, DAYS, Shift } from "../constants/wecurify";
+import { useState } from "react";
+import { ClinicPayload, DAYS, Shift } from "../interfaces/wecurify";
 
 type Service = {
   id: string;

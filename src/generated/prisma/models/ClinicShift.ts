@@ -43,6 +43,7 @@ export type ClinicShiftMinAggregateOutputType = {
   slotDuration: number | null
   isActive: boolean | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ClinicShiftMaxAggregateOutputType = {
@@ -54,6 +55,7 @@ export type ClinicShiftMaxAggregateOutputType = {
   slotDuration: number | null
   isActive: boolean | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ClinicShiftCountAggregateOutputType = {
@@ -65,6 +67,7 @@ export type ClinicShiftCountAggregateOutputType = {
   slotDuration: number
   isActive: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -86,6 +89,7 @@ export type ClinicShiftMinAggregateInputType = {
   slotDuration?: true
   isActive?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ClinicShiftMaxAggregateInputType = {
@@ -97,6 +101,7 @@ export type ClinicShiftMaxAggregateInputType = {
   slotDuration?: true
   isActive?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ClinicShiftCountAggregateInputType = {
@@ -108,6 +113,7 @@ export type ClinicShiftCountAggregateInputType = {
   slotDuration?: true
   isActive?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -206,6 +212,7 @@ export type ClinicShiftGroupByOutputType = {
   slotDuration: number
   isActive: boolean
   createdAt: Date
+  updatedAt: Date | null
   _count: ClinicShiftCountAggregateOutputType | null
   _avg: ClinicShiftAvgAggregateOutputType | null
   _sum: ClinicShiftSumAggregateOutputType | null
@@ -240,6 +247,7 @@ export type ClinicShiftWhereInput = {
   slotDuration?: Prisma.IntFilter<"ClinicShift"> | number
   isActive?: Prisma.BoolFilter<"ClinicShift"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicShift"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicShift"> | Date | string | null
   schedule?: Prisma.XOR<Prisma.ClinicScheduleScalarRelationFilter, Prisma.ClinicScheduleWhereInput>
   slots?: Prisma.ClinicSlotsListRelationFilter
 }
@@ -253,6 +261,7 @@ export type ClinicShiftOrderByWithRelationInput = {
   slotDuration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   schedule?: Prisma.ClinicScheduleOrderByWithRelationInput
   slots?: Prisma.ClinicSlotsOrderByRelationAggregateInput
   _relevance?: Prisma.ClinicShiftOrderByRelevanceInput
@@ -270,6 +279,7 @@ export type ClinicShiftWhereUniqueInput = Prisma.AtLeast<{
   slotDuration?: Prisma.IntFilter<"ClinicShift"> | number
   isActive?: Prisma.BoolFilter<"ClinicShift"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicShift"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicShift"> | Date | string | null
   schedule?: Prisma.XOR<Prisma.ClinicScheduleScalarRelationFilter, Prisma.ClinicScheduleWhereInput>
   slots?: Prisma.ClinicSlotsListRelationFilter
 }, "id">
@@ -283,6 +293,7 @@ export type ClinicShiftOrderByWithAggregationInput = {
   slotDuration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClinicShiftCountOrderByAggregateInput
   _avg?: Prisma.ClinicShiftAvgOrderByAggregateInput
   _max?: Prisma.ClinicShiftMaxOrderByAggregateInput
@@ -302,6 +313,7 @@ export type ClinicShiftScalarWhereWithAggregatesInput = {
   slotDuration?: Prisma.IntWithAggregatesFilter<"ClinicShift"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"ClinicShift"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClinicShift"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClinicShift"> | Date | string | null
 }
 
 export type ClinicShiftCreateInput = {
@@ -312,6 +324,7 @@ export type ClinicShiftCreateInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   schedule: Prisma.ClinicScheduleCreateNestedOneWithoutShiftsInput
   slots?: Prisma.ClinicSlotsCreateNestedManyWithoutShiftInput
 }
@@ -325,6 +338,7 @@ export type ClinicShiftUncheckedCreateInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   slots?: Prisma.ClinicSlotsUncheckedCreateNestedManyWithoutShiftInput
 }
 
@@ -336,6 +350,7 @@ export type ClinicShiftUpdateInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schedule?: Prisma.ClinicScheduleUpdateOneRequiredWithoutShiftsNestedInput
   slots?: Prisma.ClinicSlotsUpdateManyWithoutShiftNestedInput
 }
@@ -349,6 +364,7 @@ export type ClinicShiftUncheckedUpdateInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slots?: Prisma.ClinicSlotsUncheckedUpdateManyWithoutShiftNestedInput
 }
 
@@ -361,6 +377,7 @@ export type ClinicShiftCreateManyInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicShiftUpdateManyMutationInput = {
@@ -371,6 +388,7 @@ export type ClinicShiftUpdateManyMutationInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicShiftUncheckedUpdateManyInput = {
@@ -382,6 +400,7 @@ export type ClinicShiftUncheckedUpdateManyInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicShiftListRelationFilter = {
@@ -409,6 +428,7 @@ export type ClinicShiftCountOrderByAggregateInput = {
   slotDuration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicShiftAvgOrderByAggregateInput = {
@@ -424,6 +444,7 @@ export type ClinicShiftMaxOrderByAggregateInput = {
   slotDuration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicShiftMinOrderByAggregateInput = {
@@ -435,6 +456,7 @@ export type ClinicShiftMinOrderByAggregateInput = {
   slotDuration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicShiftSumOrderByAggregateInput = {
@@ -522,6 +544,7 @@ export type ClinicShiftCreateWithoutScheduleInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   slots?: Prisma.ClinicSlotsCreateNestedManyWithoutShiftInput
 }
 
@@ -533,6 +556,7 @@ export type ClinicShiftUncheckedCreateWithoutScheduleInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   slots?: Prisma.ClinicSlotsUncheckedCreateNestedManyWithoutShiftInput
 }
 
@@ -574,6 +598,7 @@ export type ClinicShiftScalarWhereInput = {
   slotDuration?: Prisma.IntFilter<"ClinicShift"> | number
   isActive?: Prisma.BoolFilter<"ClinicShift"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ClinicShift"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"ClinicShift"> | Date | string | null
 }
 
 export type ClinicShiftCreateWithoutSlotsInput = {
@@ -584,6 +609,7 @@ export type ClinicShiftCreateWithoutSlotsInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
   schedule: Prisma.ClinicScheduleCreateNestedOneWithoutShiftsInput
 }
 
@@ -596,6 +622,7 @@ export type ClinicShiftUncheckedCreateWithoutSlotsInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicShiftCreateOrConnectWithoutSlotsInput = {
@@ -622,6 +649,7 @@ export type ClinicShiftUpdateWithoutSlotsInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schedule?: Prisma.ClinicScheduleUpdateOneRequiredWithoutShiftsNestedInput
 }
 
@@ -634,6 +662,7 @@ export type ClinicShiftUncheckedUpdateWithoutSlotsInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicShiftCreateManyScheduleInput = {
@@ -644,6 +673,7 @@ export type ClinicShiftCreateManyScheduleInput = {
   slotDuration: number
   isActive?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string | null
 }
 
 export type ClinicShiftUpdateWithoutScheduleInput = {
@@ -654,6 +684,7 @@ export type ClinicShiftUpdateWithoutScheduleInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slots?: Prisma.ClinicSlotsUpdateManyWithoutShiftNestedInput
 }
 
@@ -665,6 +696,7 @@ export type ClinicShiftUncheckedUpdateWithoutScheduleInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slots?: Prisma.ClinicSlotsUncheckedUpdateManyWithoutShiftNestedInput
 }
 
@@ -676,6 +708,7 @@ export type ClinicShiftUncheckedUpdateManyWithoutScheduleInput = {
   slotDuration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -718,6 +751,7 @@ export type ClinicShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   slotDuration?: boolean
   isActive?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   schedule?: boolean | Prisma.ClinicScheduleDefaultArgs<ExtArgs>
   slots?: boolean | Prisma.ClinicShift$slotsArgs<ExtArgs>
   _count?: boolean | Prisma.ClinicShiftCountOutputTypeDefaultArgs<ExtArgs>
@@ -734,9 +768,10 @@ export type ClinicShiftSelectScalar = {
   slotDuration?: boolean
   isActive?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ClinicShiftOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scheduleId" | "shiftName" | "startTime" | "endTime" | "slotDuration" | "isActive" | "createdAt", ExtArgs["result"]["clinicShift"]>
+export type ClinicShiftOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scheduleId" | "shiftName" | "startTime" | "endTime" | "slotDuration" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["clinicShift"]>
 export type ClinicShiftInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   schedule?: boolean | Prisma.ClinicScheduleDefaultArgs<ExtArgs>
   slots?: boolean | Prisma.ClinicShift$slotsArgs<ExtArgs>
@@ -758,6 +793,7 @@ export type $ClinicShiftPayload<ExtArgs extends runtime.Types.Extensions.Interna
     slotDuration: number
     isActive: boolean
     createdAt: Date
+    updatedAt: Date | null
   }, ExtArgs["result"]["clinicShift"]>
   composites: {}
 }
@@ -1137,6 +1173,7 @@ export interface ClinicShiftFieldRefs {
   readonly slotDuration: Prisma.FieldRef<"ClinicShift", 'Int'>
   readonly isActive: Prisma.FieldRef<"ClinicShift", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ClinicShift", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"ClinicShift", 'DateTime'>
 }
     
 

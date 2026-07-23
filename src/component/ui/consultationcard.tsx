@@ -8,15 +8,9 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import {
-  FiUser,
-  FiPhone,
-  FiHome,
-  FiCalendar,
-  FiClock,
-} from "react-icons/fi";
-import { formatDate, formatTime } from "../constants/wecurify";
 import { FaUserDoctor } from "react-icons/fa6";
+import { FiCalendar, FiClock, FiHome, FiPhone, FiUser } from "react-icons/fi";
+import { formatDate, formatTime } from "../interfaces/wecurify";
 
 interface ConsultationProps {
   name: string;

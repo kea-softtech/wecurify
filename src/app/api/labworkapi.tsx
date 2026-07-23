@@ -2,7 +2,7 @@ import {
   Laboratory,
   LaboratoryWork,
   Work,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import apiRequest from "@/src/lib/apirequest";
 
 export const insertWork = async (data: Work) => {

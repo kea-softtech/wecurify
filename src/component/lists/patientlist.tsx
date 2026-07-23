@@ -1,7 +1,7 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { PatientPayload } from "../constants/wecurify";
 import { getAllPatients } from "@/src/app/api/patientApi";
+import { useEffect, useState } from "react";
+import { PatientPayload } from "../interfaces/wecurify";
 import DataTable from "../ui/table";
 
 const PatientList = () => {

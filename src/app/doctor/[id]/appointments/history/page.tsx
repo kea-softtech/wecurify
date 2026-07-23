@@ -1,13 +1,10 @@
 "use client";
-import {
-  getClinicAppointmets,
-  getDocorClinics,
-} from "@/src/app/api/clinicapi";
+import { getClinicAppointmets, getDocorClinics } from "@/src/app/api/clinicapi";
 import {
   Appointment,
   AppointmentIB,
   ClinicPayload,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import ConsultationCard from "@/src/component/ui/consultationcard";
 import { useHeader } from "@/src/component/ui/headercontext";
 import {
@@ -15,13 +12,13 @@ import {
   Flex,
   Heading,
   Select,
-  Text,
-  Tabs,
-  TabList,
-  TabPanels,
-  Tab,
-  TabPanel,
   SimpleGrid,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+  Text,
 } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

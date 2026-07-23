@@ -1,9 +1,18 @@
 "use client";
 
 import {
+  createShift,
+  deleteShift,
+  getSlotByShiftId,
+  updateShift,
+} from "@/src/app/api/clinicapi";
+import { formatTimeForInput } from "@/src/lib/helperfunction";
+import {
   Button,
+  Divider,
   FormControl,
   FormLabel,
+  HStack,
   Input,
   Modal,
   ModalBody,
@@ -11,9 +20,6 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
-  VStack,
-  Divider,
-  HStack,
   Table,
   Tbody,
   Td,
@@ -21,16 +27,10 @@ import {
   Th,
   Thead,
   Tr,
+  VStack,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import {
-  createShift,
-  updateShift,
-  deleteShift,
-  getSlotByShiftId,
-} from "@/src/app/api/clinicapi";
-import { ClinicShiftPayload, ClinicSlot } from "../../constants/wecurify";
-import { formatTimeForInput } from "@/src/lib/helperfunction";
+import { ClinicShiftPayload, ClinicSlot } from "../../interfaces/wecurify";
 
 interface ShiftModalProps {
   isOpen: boolean;

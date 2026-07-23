@@ -42,6 +42,11 @@ const allowedModels = [
   "AccessModule",
   "Assistant",
   "assistantModule",
+  "Inventory",
+  "InventoryItem",
+  "Manufacturer",
+  "Category",
+  "SubCategory",
 ];
 
 function validateModel(model: string) {

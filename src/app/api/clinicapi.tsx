@@ -2,7 +2,7 @@ import {
   ClinicPayload,
   ClinicSchedulePayload,
   ClinicShiftPayload,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import apiRequest, { BASE_URL } from "@/src/lib/apirequest";
 
 export const insertClinic = async (data: ClinicPayload) => {

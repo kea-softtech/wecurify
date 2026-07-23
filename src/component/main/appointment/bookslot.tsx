@@ -15,8 +15,8 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { createAppointment, getClinicById } from "@/src/app/api/clinicapi";
+import { ClinicSlot, Schedule } from "../../interfaces/wecurify";
 import BookingConfirmationModal from "./bookslotmodal";
-import { ClinicSlot, Schedule } from "../../constants/wecurify";
 
 interface Props {
   clinicId: string;

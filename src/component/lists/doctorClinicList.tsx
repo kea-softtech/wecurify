@@ -1,10 +1,10 @@
 "use client";
-import { Stack } from "@chakra-ui/react";
-import React, { useEffect, useState } from "react";
-import ClinicCard from "../ui/cliniccard";
-import { useRouter } from "next/navigation";
-import { Clinic } from "../constants/wecurify";
 import { getAllClinics } from "@/src/app/api/clinicapi";
+import { Stack } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Clinic } from "../interfaces/wecurify";
+import ClinicCard from "../ui/cliniccard";
 interface props {
   dId?: string;
   pId?: string;

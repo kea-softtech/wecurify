@@ -2,12 +2,11 @@ import { prisma } from "@/src/lib/dbconnection";
 import {
   ClinicSchedulePayload,
   ClinicShiftPayload,
-  CreateClinicPayload,
   Schedule,
   Shift,
-} from "../component/constants/wecurify";
-import { generateSlots } from "./helperfunction";
+} from "../component/interfaces/wecurify";
 import { ClinicCreateInput } from "../generated/prisma/models";
+import { generateSlots } from "./helperfunction";
 // import { ClinicPayload } from "../app/api/clinicapi";
 export function transformRelations(model: string, body: ClinicCreateInput) {
   const data = { ...body };
