@@ -52,6 +52,11 @@ const allowedModels = [
   "ConsultationTreatment",
   "ConsultationMedicine",
   "ConsultationTest",
+  "Inventory",
+  "InventoryItem",
+  "Manufacturer",
+  "Category",
+  "SubCategory",
 ];
 
 function validateModel(model: string) {

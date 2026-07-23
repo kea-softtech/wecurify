@@ -3,7 +3,7 @@ import type {
   EducationForm,
   ExperienceForm,
   Treatment,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import apiRequest from "@/src/lib/apirequest";
 
 export interface DoctorData {

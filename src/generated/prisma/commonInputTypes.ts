@@ -317,21 +317,21 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
-export type EnumEntityTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.EntityType | Prisma.EnumEntityTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.EntityType[]
-  notIn?: $Enums.EntityType[]
-  not?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel> | $Enums.EntityType
+export type Enumdocuments_entityTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.documents_entityType | Prisma.Enumdocuments_entityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.documents_entityType[]
+  notIn?: $Enums.documents_entityType[]
+  not?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel> | $Enums.documents_entityType
 }
 
-export type EnumEntityTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.EntityType | Prisma.EnumEntityTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.EntityType[]
-  notIn?: $Enums.EntityType[]
-  not?: Prisma.NestedEnumEntityTypeWithAggregatesFilter<$PrismaModel> | $Enums.EntityType
+export type Enumdocuments_entityTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.documents_entityType | Prisma.Enumdocuments_entityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.documents_entityType[]
+  notIn?: $Enums.documents_entityType[]
+  not?: Prisma.NestedEnumdocuments_entityTypeWithAggregatesFilter<$PrismaModel> | $Enums.documents_entityType
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel>
 }
 
 export type DecimalFilter<$PrismaModel = never> = {
@@ -676,21 +676,21 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumEntityTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.EntityType | Prisma.EnumEntityTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.EntityType[]
-  notIn?: $Enums.EntityType[]
-  not?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel> | $Enums.EntityType
+export type NestedEnumdocuments_entityTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.documents_entityType | Prisma.Enumdocuments_entityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.documents_entityType[]
+  notIn?: $Enums.documents_entityType[]
+  not?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel> | $Enums.documents_entityType
 }
 
-export type NestedEnumEntityTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.EntityType | Prisma.EnumEntityTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.EntityType[]
-  notIn?: $Enums.EntityType[]
-  not?: Prisma.NestedEnumEntityTypeWithAggregatesFilter<$PrismaModel> | $Enums.EntityType
+export type NestedEnumdocuments_entityTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.documents_entityType | Prisma.Enumdocuments_entityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.documents_entityType[]
+  notIn?: $Enums.documents_entityType[]
+  not?: Prisma.NestedEnumdocuments_entityTypeWithAggregatesFilter<$PrismaModel> | $Enums.documents_entityType
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumEntityTypeFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumdocuments_entityTypeFilter<$PrismaModel>
 }
 
 export type NestedDecimalFilter<$PrismaModel = never> = {

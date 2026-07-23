@@ -1,12 +1,12 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { TreatmentIB } from "../constants/wecurify";
-import { useToast } from "@chakra-ui/react";
 import {
   deleteTreatment,
   getDoctorTreatment,
 } from "@/src/app/api/treatmentapi";
 import TreatmentModal from "@/src/doctor/modalbox/treatmentmodal";
+import { useToast } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { TreatmentIB } from "../interfaces/wecurify";
 import DataTable from "../ui/table";
 
 interface props {

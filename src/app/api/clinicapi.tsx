@@ -1,8 +1,8 @@
-import {
+import type {
   ClinicPayload,
   ClinicSchedulePayload,
   ClinicShiftPayload,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import { AppointmentStatus } from "@/src/generated/prisma/enums";
 import apiRequest, { BASE_URL } from "@/src/lib/apirequest";
 

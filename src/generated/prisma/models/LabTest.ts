@@ -1630,9 +1630,15 @@ export type LabTestDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+<<<<<<< HEAD
  * LabTest.consultationTests
  */
 export type LabTest$consultationTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+=======
+ * LabTest.ConsultationTest
+ */
+export type LabTest$ConsultationTestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+>>>>>>> Complete add, edit, delete  Inventory flow
   /**
    * Select specific fields to fetch from the ConsultationTest
    */

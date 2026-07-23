@@ -10,7 +10,7 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { Patient } from "../constants/wecurify";
+import { Patient } from "../interfaces/wecurify";
 
 interface PatientCardProps {
   patient: Patient;

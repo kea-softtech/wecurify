@@ -34,6 +34,7 @@ export type ClinicMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   doctorId: string | null
+  updatedAt: Date | null
 }
 
 export type ClinicMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type ClinicMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   doctorId: string | null
+  updatedAt: Date | null
 }
 
 export type ClinicCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type ClinicCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   doctorId: number
+  updatedAt: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type ClinicMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   doctorId?: true
+  updatedAt?: true
 }
 
 export type ClinicMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type ClinicMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   doctorId?: true
+  updatedAt?: true
 }
 
 export type ClinicCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type ClinicCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   doctorId?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type ClinicGroupByOutputType = {
   createdAt: Date
   updatedAt: Date | null
   doctorId: string | null
+  updatedAt: Date | null
   _count: ClinicCountAggregateOutputType | null
   _min: ClinicMinAggregateOutputType | null
   _max: ClinicMaxAggregateOutputType | null
@@ -214,7 +221,9 @@ export type ClinicWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Clinic"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
   doctorId?: Prisma.StringNullableFilter<"Clinic"> | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
   appointments?: Prisma.AppointmentListRelationFilter
+  inventories?: Prisma.InventoryListRelationFilter
   schedules?: Prisma.ClinicScheduleListRelationFilter
   doctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
   services?: Prisma.ClinicServiceListRelationFilter
@@ -232,7 +241,9 @@ export type ClinicOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   doctorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  inventories?: Prisma.InventoryOrderByRelationAggregateInput
   schedules?: Prisma.ClinicScheduleOrderByRelationAggregateInput
   doctor?: Prisma.doctorsOrderByWithRelationInput
   services?: Prisma.ClinicServiceOrderByRelationAggregateInput
@@ -254,7 +265,9 @@ export type ClinicWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Clinic"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
   doctorId?: Prisma.StringNullableFilter<"Clinic"> | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
   appointments?: Prisma.AppointmentListRelationFilter
+  inventories?: Prisma.InventoryListRelationFilter
   schedules?: Prisma.ClinicScheduleListRelationFilter
   doctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
   services?: Prisma.ClinicServiceListRelationFilter
@@ -272,6 +285,7 @@ export type ClinicOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   doctorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClinicCountOrderByAggregateInput
   _max?: Prisma.ClinicMaxOrderByAggregateInput
   _min?: Prisma.ClinicMinOrderByAggregateInput
@@ -290,6 +304,7 @@ export type ClinicScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Clinic"> | Date | string
   updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Clinic"> | Date | string | null
   doctorId?: Prisma.StringNullableWithAggregatesFilter<"Clinic"> | string | null
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Clinic"> | Date | string | null
 }
 
 export type ClinicCreateInput = {
@@ -302,6 +317,7 @@ export type ClinicCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
@@ -319,7 +335,9 @@ export type ClinicUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
@@ -336,6 +354,7 @@ export type ClinicUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
@@ -353,7 +372,9 @@ export type ClinicUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
@@ -370,6 +391,7 @@ export type ClinicCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
 }
 
 export type ClinicUpdateManyMutationInput = {
@@ -393,6 +415,7 @@ export type ClinicUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClinicOrderByRelevanceInput = {
@@ -411,6 +434,7 @@ export type ClinicCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicMaxOrderByAggregateInput = {
@@ -423,6 +447,7 @@ export type ClinicMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicMinOrderByAggregateInput = {
@@ -435,6 +460,7 @@ export type ClinicMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   doctorId?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ClinicScalarRelationFilter = {
@@ -527,6 +553,20 @@ export type ClinicUncheckedUpdateManyWithoutDoctorNestedInput = {
   deleteMany?: Prisma.ClinicScalarWhereInput | Prisma.ClinicScalarWhereInput[]
 }
 
+export type ClinicCreateNestedOneWithoutInventoriesInput = {
+  create?: Prisma.XOR<Prisma.ClinicCreateWithoutInventoriesInput, Prisma.ClinicUncheckedCreateWithoutInventoriesInput>
+  connectOrCreate?: Prisma.ClinicCreateOrConnectWithoutInventoriesInput
+  connect?: Prisma.ClinicWhereUniqueInput
+}
+
+export type ClinicUpdateOneRequiredWithoutInventoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClinicCreateWithoutInventoriesInput, Prisma.ClinicUncheckedCreateWithoutInventoriesInput>
+  connectOrCreate?: Prisma.ClinicCreateOrConnectWithoutInventoriesInput
+  upsert?: Prisma.ClinicUpsertWithoutInventoriesInput
+  connect?: Prisma.ClinicWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClinicUpdateToOneWithWhereWithoutInventoriesInput, Prisma.ClinicUpdateWithoutInventoriesInput>, Prisma.ClinicUncheckedUpdateWithoutInventoriesInput>
+}
+
 export type ClinicCreateNestedOneWithoutDocumentInput = {
   create?: Prisma.XOR<Prisma.ClinicCreateWithoutDocumentInput, Prisma.ClinicUncheckedCreateWithoutDocumentInput>
   connectOrCreate?: Prisma.ClinicCreateOrConnectWithoutDocumentInput
@@ -581,6 +621,7 @@ export type ClinicCreateWithoutSchedulesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentCreateNestedManyWithoutClinicInput
@@ -597,7 +638,9 @@ export type ClinicUncheckedCreateWithoutSchedulesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutClinicInput
@@ -629,6 +672,7 @@ export type ClinicUpdateWithoutSchedulesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUpdateManyWithoutClinicNestedInput
@@ -645,7 +689,9 @@ export type ClinicUncheckedUpdateWithoutSchedulesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutClinicNestedInput
@@ -661,6 +707,7 @@ export type ClinicCreateWithoutServicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   document?: Prisma.DocumentCreateNestedManyWithoutClinicInput
@@ -677,7 +724,9 @@ export type ClinicUncheckedCreateWithoutServicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutClinicInput
@@ -709,6 +758,7 @@ export type ClinicUpdateWithoutServicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   document?: Prisma.DocumentUpdateManyWithoutClinicNestedInput
@@ -725,7 +775,9 @@ export type ClinicUncheckedUpdateWithoutServicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutClinicNestedInput
@@ -741,6 +793,7 @@ export type ClinicCreateWithoutDoctorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentCreateNestedManyWithoutClinicInput
@@ -757,6 +810,7 @@ export type ClinicUncheckedCreateWithoutDoctorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
@@ -802,6 +856,91 @@ export type ClinicScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Clinic"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
   doctorId?: Prisma.StringNullableFilter<"Clinic"> | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"Clinic"> | Date | string | null
+}
+
+export type ClinicCreateWithoutInventoriesInput = {
+  id?: string
+  clinicName: string
+  address?: string | null
+  clinicNumber?: string | null
+  accountNumber?: string | null
+  IFSCcode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
+  doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
+  services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
+  document?: Prisma.DocumentCreateNestedManyWithoutClinicInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutClinicInput
+}
+
+export type ClinicUncheckedCreateWithoutInventoriesInput = {
+  id?: string
+  clinicName: string
+  address?: string | null
+  clinicNumber?: string | null
+  accountNumber?: string | null
+  IFSCcode?: string | null
+  createdAt?: Date | string
+  doctorId?: string | null
+  updatedAt?: Date | string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
+  services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
+  document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutClinicInput
+}
+
+export type ClinicCreateOrConnectWithoutInventoriesInput = {
+  where: Prisma.ClinicWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClinicCreateWithoutInventoriesInput, Prisma.ClinicUncheckedCreateWithoutInventoriesInput>
+}
+
+export type ClinicUpsertWithoutInventoriesInput = {
+  update: Prisma.XOR<Prisma.ClinicUpdateWithoutInventoriesInput, Prisma.ClinicUncheckedUpdateWithoutInventoriesInput>
+  create: Prisma.XOR<Prisma.ClinicCreateWithoutInventoriesInput, Prisma.ClinicUncheckedCreateWithoutInventoriesInput>
+  where?: Prisma.ClinicWhereInput
+}
+
+export type ClinicUpdateToOneWithWhereWithoutInventoriesInput = {
+  where?: Prisma.ClinicWhereInput
+  data: Prisma.XOR<Prisma.ClinicUpdateWithoutInventoriesInput, Prisma.ClinicUncheckedUpdateWithoutInventoriesInput>
+}
+
+export type ClinicUpdateWithoutInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clinicName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  IFSCcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
+  doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
+  services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
+  document?: Prisma.DocumentUpdateManyWithoutClinicNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutClinicNestedInput
+}
+
+export type ClinicUncheckedUpdateWithoutInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clinicName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  IFSCcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
+  services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
+  document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutClinicNestedInput
 }
 
 export type ClinicCreateWithoutDocumentInput = {
@@ -814,6 +953,7 @@ export type ClinicCreateWithoutDocumentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
@@ -830,7 +970,9 @@ export type ClinicUncheckedCreateWithoutDocumentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutClinicInput
@@ -862,6 +1004,7 @@ export type ClinicUpdateWithoutDocumentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
@@ -878,7 +1021,9 @@ export type ClinicUncheckedUpdateWithoutDocumentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutClinicNestedInput
@@ -894,6 +1039,7 @@ export type ClinicCreateWithoutLabworkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
@@ -910,7 +1056,9 @@ export type ClinicUncheckedCreateWithoutLabworkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
@@ -942,6 +1090,7 @@ export type ClinicUpdateWithoutLabworkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
@@ -958,7 +1107,9 @@ export type ClinicUncheckedUpdateWithoutLabworkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
@@ -973,6 +1124,7 @@ export type ClinicCreateWithoutAppointmentsInput = {
   IFSCcode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string | null
+  inventories?: Prisma.InventoryCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleCreateNestedManyWithoutClinicInput
   doctor?: Prisma.doctorsCreateNestedOneWithoutClinicsInput
   services?: Prisma.ClinicServiceCreateNestedManyWithoutClinicInput
@@ -990,6 +1142,8 @@ export type ClinicUncheckedCreateWithoutAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   doctorId?: string | null
+  updatedAt?: Date | string | null
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutClinicInput
   schedules?: Prisma.ClinicScheduleUncheckedCreateNestedManyWithoutClinicInput
   services?: Prisma.ClinicServiceUncheckedCreateNestedManyWithoutClinicInput
   document?: Prisma.DocumentUncheckedCreateNestedManyWithoutClinicInput
@@ -1021,6 +1175,7 @@ export type ClinicUpdateWithoutAppointmentsInput = {
   IFSCcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   doctor?: Prisma.doctorsUpdateOneWithoutClinicsNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
@@ -1038,6 +1193,8 @@ export type ClinicUncheckedUpdateWithoutAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
@@ -1065,6 +1222,7 @@ export type ClinicUpdateWithoutDoctorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUpdateManyWithoutClinicNestedInput
@@ -1081,6 +1239,7 @@ export type ClinicUncheckedUpdateWithoutDoctorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutClinicNestedInput
   schedules?: Prisma.ClinicScheduleUncheckedUpdateManyWithoutClinicNestedInput
   services?: Prisma.ClinicServiceUncheckedUpdateManyWithoutClinicNestedInput
   document?: Prisma.DocumentUncheckedUpdateManyWithoutClinicNestedInput
@@ -1105,6 +1264,7 @@ export type ClinicUncheckedUpdateManyWithoutDoctorInput = {
 
 export type ClinicCountOutputType = {
   appointments: number
+  inventories: number
   schedules: number
   services: number
   document: number
@@ -1113,6 +1273,7 @@ export type ClinicCountOutputType = {
 
 export type ClinicCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | ClinicCountOutputTypeCountAppointmentsArgs
+  inventories?: boolean | ClinicCountOutputTypeCountInventoriesArgs
   schedules?: boolean | ClinicCountOutputTypeCountSchedulesArgs
   services?: boolean | ClinicCountOutputTypeCountServicesArgs
   document?: boolean | ClinicCountOutputTypeCountDocumentArgs
@@ -1134,6 +1295,13 @@ export type ClinicCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type ClinicCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AppointmentWhereInput
+}
+
+/**
+ * ClinicCountOutputType without action
+ */
+export type ClinicCountOutputTypeCountInventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryWhereInput
 }
 
 /**
@@ -1175,7 +1343,9 @@ export type ClinicSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   doctorId?: boolean
+  updatedAt?: boolean
   appointments?: boolean | Prisma.Clinic$appointmentsArgs<ExtArgs>
+  inventories?: boolean | Prisma.Clinic$inventoriesArgs<ExtArgs>
   schedules?: boolean | Prisma.Clinic$schedulesArgs<ExtArgs>
   doctor?: boolean | Prisma.Clinic$doctorArgs<ExtArgs>
   services?: boolean | Prisma.Clinic$servicesArgs<ExtArgs>
@@ -1196,11 +1366,13 @@ export type ClinicSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   doctorId?: boolean
+  updatedAt?: boolean
 }
 
 export type ClinicOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clinicName" | "address" | "clinicNumber" | "accountNumber" | "IFSCcode" | "createdAt" | "updatedAt" | "doctorId", ExtArgs["result"]["clinic"]>
 export type ClinicInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | Prisma.Clinic$appointmentsArgs<ExtArgs>
+  inventories?: boolean | Prisma.Clinic$inventoriesArgs<ExtArgs>
   schedules?: boolean | Prisma.Clinic$schedulesArgs<ExtArgs>
   doctor?: boolean | Prisma.Clinic$doctorArgs<ExtArgs>
   services?: boolean | Prisma.Clinic$servicesArgs<ExtArgs>
@@ -1213,6 +1385,7 @@ export type $ClinicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Clinic"
   objects: {
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    inventories: Prisma.$InventoryPayload<ExtArgs>[]
     schedules: Prisma.$ClinicSchedulePayload<ExtArgs>[]
     doctor: Prisma.$doctorsPayload<ExtArgs> | null
     services: Prisma.$ClinicServicePayload<ExtArgs>[]
@@ -1229,6 +1402,7 @@ export type $ClinicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     createdAt: Date
     updatedAt: Date | null
     doctorId: string | null
+    updatedAt: Date | null
   }, ExtArgs["result"]["clinic"]>
   composites: {}
 }
@@ -1570,6 +1744,7 @@ readonly fields: ClinicFieldRefs;
 export interface Prisma__ClinicClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   appointments<T extends Prisma.Clinic$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Clinic$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventories<T extends Prisma.Clinic$inventoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Clinic$inventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   schedules<T extends Prisma.Clinic$schedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Clinic$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   doctor<T extends Prisma.Clinic$doctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Clinic$doctorArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   services<T extends Prisma.Clinic$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Clinic$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1613,6 +1788,7 @@ export interface ClinicFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Clinic", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Clinic", 'DateTime'>
   readonly doctorId: Prisma.FieldRef<"Clinic", 'String'>
+  readonly updatedAt: Prisma.FieldRef<"Clinic", 'DateTime'>
 }
     
 
@@ -1977,6 +2153,30 @@ export type Clinic$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Clinic.inventories
+ */
+export type Clinic$inventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inventory
+   */
+  select?: Prisma.InventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inventory
+   */
+  omit?: Prisma.InventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryInclude<ExtArgs> | null
+  where?: Prisma.InventoryWhereInput
+  orderBy?: Prisma.InventoryOrderByWithRelationInput | Prisma.InventoryOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryScalarFieldEnum | Prisma.InventoryScalarFieldEnum[]
 }
 
 /**

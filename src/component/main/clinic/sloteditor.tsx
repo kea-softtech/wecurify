@@ -23,7 +23,7 @@ import {
   updateSlot,
 } from "@/src/app/api/clinicapi";
 
-import { ClinicSlot } from "../../constants/wecurify";
+import { ClinicSlot } from "../../interfaces/wecurify";
 
 interface Props {
   isOpen: boolean;

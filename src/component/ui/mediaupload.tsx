@@ -15,7 +15,7 @@ import {
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Docs } from "../constants/wecurify";
+import { Docs } from "../interfaces/wecurify";
 
 interface DocumentUploadProps {
   entityType: "CLINIC" | "CONSULTATION" | "DOCTOR";

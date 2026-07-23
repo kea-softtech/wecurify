@@ -11,14 +11,9 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { FiUser, FiPhone, FiHome, FiCalendar, FiClock } from "react-icons/fi";
-import {
-  followup,
-  FollowUpIB,
-  formatDate,
-  formatTime,
-} from "../constants/wecurify";
+
 import { FaTrashCan, FaUserDoctor } from "react-icons/fa6";
-import { DeleteIcon } from "@chakra-ui/icons";
+import { formatDate, formatTime, type FollowUpIB } from "../interfaces/wecurify";
 
 interface ConsultationProps {
   name: string;
@@ -47,8 +42,6 @@ export default function ConsultationCard({
   OnDelete,
 }: ConsultationProps) {
   const nextFollowUp = followup?.[0];
-
-  console.log("nextFollowUp------", nextFollowUp);
 
   const followupDate = nextFollowUp?.followUpDate;
   const followupStartTime = nextFollowUp?.slots?.startTime;

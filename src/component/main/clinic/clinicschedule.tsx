@@ -19,20 +19,20 @@ import {
   VStack,
 } from "@chakra-ui/react";
 
-import { AddIcon, DeleteIcon, EditIcon, TimeIcon } from "@chakra-ui/icons";
-import ClinicScheduleModal from "./schedulemodal";
-import {
-  ClinicSchedulePayload,
-  ClinicSlot,
-  formatTime,
-  ShiftIB,
-} from "../../constants/wecurify";
-import { useState } from "react";
 import {
   createClinicSchedule,
   deleteShift,
   getClinicScheduleById,
 } from "@/src/app/api/clinicapi";
+import { AddIcon, DeleteIcon, EditIcon, TimeIcon } from "@chakra-ui/icons";
+import { useState } from "react";
+import {
+  ClinicSchedulePayload,
+  ClinicSlot,
+  formatTime,
+  ShiftIB,
+} from "../../interfaces/wecurify";
+import ClinicScheduleModal from "./schedulemodal";
 import ShiftModal from "./shiftmodal";
 import SlotEditorModal from "./sloteditor";
 

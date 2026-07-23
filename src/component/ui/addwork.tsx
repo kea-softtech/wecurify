@@ -1,24 +1,24 @@
 "use client";
 
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalCloseButton,
-  ModalBody,
+  Button,
   FormControl,
   FormLabel,
   Input,
-  Button,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
   VStack,
   useToast,
 } from "@chakra-ui/react";
 
 import { useState } from "react";
 
-import { Work } from "../constants/wecurify";
 import { insertWork } from "@/src/app/api/labworkapi";
+import { Work } from "../interfaces/wecurify";
 
 type AddWorkModalProps = {
   isOpen: boolean;

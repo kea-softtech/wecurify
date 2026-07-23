@@ -1,4 +1,4 @@
-import { ClinicSlot } from "../component/constants/wecurify";
+import { ClinicSlot } from "../component/interfaces/wecurify";
 
 export const generateSlots = (
   startTime: string,

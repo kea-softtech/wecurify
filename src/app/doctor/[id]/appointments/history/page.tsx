@@ -1,7 +1,6 @@
 "use client";
 import {
   deleteAppointment,
-  getClinicAppointmets,
   getClinicAppointmetsWithStatus,
   getDocorClinics,
   getDoctorAppointmentsWithStatus,
@@ -11,7 +10,7 @@ import {
   Appointment,
   AppointmentIB,
   ClinicPayload,
-} from "@/src/component/constants/wecurify";
+} from "@/src/component/interfaces/wecurify";
 import ConsultationCard from "@/src/component/ui/consultationcard";
 import { useHeader } from "@/src/component/ui/headercontext";
 import {
@@ -19,15 +18,12 @@ import {
   Flex,
   Center,
   Spinner,
-  Heading,
   Select,
-  Text,
-  Tabs,
-  TabList,
-  TabPanels,
-  Tab,
-  TabPanel,
   SimpleGrid,
+  Tab,
+  TabList,
+  Tabs,
+  Text,
 } from "@chakra-ui/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -49,13 +45,7 @@ export default function AppointmentsHistoryPage() {
     { label: "COMPLETED", value: "COMPLETED" },
   ];
   const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    fetchClinics();
-
-    // setHeader({
-    //   title: "Appointment History",
-    // });
-  }, []);
+  
 
   const fetchClinics = async () => {
     try {
@@ -65,6 +55,13 @@ export default function AppointmentsHistoryPage() {
       console.log(error);
     }
   };
+
+  useEffect(() => {
+    fetchClinics();
+    // setHeader({
+    //   title: "Appointment History",
+    // });
+  }, []);
 
   const fetchAppointments = async (
     doctorId: string,

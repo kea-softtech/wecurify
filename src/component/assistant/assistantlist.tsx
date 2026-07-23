@@ -9,7 +9,7 @@ import { FaUser } from "react-icons/fa";
 import {
   getAssistantsByDoctorId,
   type CreateAssistant,
-} from "../api/assistantapi";
+} from "../../app/api/assistantapi";
 
 interface AssistantListProps {
   doctorId: string;

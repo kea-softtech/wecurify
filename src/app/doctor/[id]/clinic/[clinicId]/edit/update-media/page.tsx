@@ -1,9 +1,9 @@
 "use client";
 import { getDocuments } from "@/src/app/api/clinicapi";
-import { Docs } from "@/src/component/constants/wecurify";
+import { Docs } from "@/src/component/interfaces/wecurify";
 import DocumentUpload from "@/src/component/ui/mediaupload";
 import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const UpdateMedia = () => {
   const params = useParams();

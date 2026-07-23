@@ -259,6 +259,7 @@ export type doctorsWhereInput = {
   doctorMedicines?: Prisma.DoctorMedicineListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
   clinics?: Prisma.ClinicListRelationFilter
+  inventories?: Prisma.InventoryListRelationFilter
   doctorEducations?: Prisma.DoctorEducationListRelationFilter
   doctorExperiences?: Prisma.DoctorExperienceListRelationFilter
   parentDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
@@ -289,6 +290,7 @@ export type doctorsOrderByWithRelationInput = {
   doctorMedicines?: Prisma.DoctorMedicineOrderByRelationAggregateInput
   treatments?: Prisma.TreatmentOrderByRelationAggregateInput
   clinics?: Prisma.ClinicOrderByRelationAggregateInput
+  inventories?: Prisma.InventoryOrderByRelationAggregateInput
   doctorEducations?: Prisma.DoctorEducationOrderByRelationAggregateInput
   doctorExperiences?: Prisma.DoctorExperienceOrderByRelationAggregateInput
   parentDoctor?: Prisma.doctorsOrderByWithRelationInput
@@ -323,6 +325,7 @@ export type doctorsWhereUniqueInput = Prisma.AtLeast<{
   doctorMedicines?: Prisma.DoctorMedicineListRelationFilter
   treatments?: Prisma.TreatmentListRelationFilter
   clinics?: Prisma.ClinicListRelationFilter
+  inventories?: Prisma.InventoryListRelationFilter
   doctorEducations?: Prisma.DoctorEducationListRelationFilter
   doctorExperiences?: Prisma.DoctorExperienceListRelationFilter
   parentDoctor?: Prisma.XOR<Prisma.DoctorsNullableScalarRelationFilter, Prisma.doctorsWhereInput> | null
@@ -392,6 +395,7 @@ export type doctorsCreateInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -422,6 +426,7 @@ export type doctorsUncheckedCreateInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -450,6 +455,7 @@ export type doctorsUpdateInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -480,6 +486,7 @@ export type doctorsUncheckedUpdateInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -694,6 +701,20 @@ export type doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput = {
   deleteMany?: Prisma.doctorsScalarWhereInput | Prisma.doctorsScalarWhereInput[]
 }
 
+export type doctorsCreateNestedOneWithoutInventoriesInput = {
+  create?: Prisma.XOR<Prisma.doctorsCreateWithoutInventoriesInput, Prisma.doctorsUncheckedCreateWithoutInventoriesInput>
+  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutInventoriesInput
+  connect?: Prisma.doctorsWhereUniqueInput
+}
+
+export type doctorsUpdateOneRequiredWithoutInventoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.doctorsCreateWithoutInventoriesInput, Prisma.doctorsUncheckedCreateWithoutInventoriesInput>
+  connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutInventoriesInput
+  upsert?: Prisma.doctorsUpsertWithoutInventoriesInput
+  connect?: Prisma.doctorsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.doctorsUpdateToOneWithWhereWithoutInventoriesInput, Prisma.doctorsUpdateWithoutInventoriesInput>, Prisma.doctorsUncheckedUpdateWithoutInventoriesInput>
+}
+
 export type doctorsCreateNestedOneWithoutAssistantInput = {
   create?: Prisma.XOR<Prisma.doctorsCreateWithoutAssistantInput, Prisma.doctorsUncheckedCreateWithoutAssistantInput>
   connectOrCreate?: Prisma.doctorsCreateOrConnectWithoutAssistantInput
@@ -854,6 +875,8 @@ export type doctorsCreateWithoutClinicsInput = {
   Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
+
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -883,6 +906,7 @@ export type doctorsUncheckedCreateWithoutClinicsInput = {
   Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -926,6 +950,8 @@ export type doctorsUpdateWithoutClinicsInput = {
   Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
+
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -955,6 +981,8 @@ export type doctorsUncheckedUpdateWithoutClinicsInput = {
   Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
+
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -983,6 +1011,7 @@ export type doctorsCreateWithoutChildDoctorsInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -1012,6 +1041,7 @@ export type doctorsUncheckedCreateWithoutChildDoctorsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
@@ -1044,6 +1074,7 @@ export type doctorsCreateWithoutParentDoctorInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
@@ -1072,6 +1103,7 @@ export type doctorsUncheckedCreateWithoutParentDoctorInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -1121,6 +1153,7 @@ export type doctorsUpdateWithoutChildDoctorsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -1150,6 +1183,7 @@ export type doctorsUncheckedUpdateWithoutChildDoctorsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
@@ -1194,6 +1228,138 @@ export type doctorsScalarWhereInput = {
   parentDoctorId?: Prisma.StringNullableFilter<"doctors"> | string | null
 }
 
+export type doctorsCreateWithoutInventoriesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutDoctorsInput
+  doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
+  assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
+  parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
+  childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsUncheckedCreateWithoutInventoriesInput = {
+  id?: string
+  mobile: string
+  mpin: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  address?: string | null
+  bio?: string | null
+  gender?: string | null
+  name?: string | null
+  namespace?: string | null
+  personalEmail?: string | null
+  photo?: string | null
+  parentDoctorId?: string | null
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutDoctorsInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
+  treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
+  assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
+  clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
+  childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
+  labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
+  labwork?: Prisma.LaboratoryWorkUncheckedCreateNestedManyWithoutDoctorInput
+  work?: Prisma.WorkUncheckedCreateNestedManyWithoutDoctorInput
+}
+
+export type doctorsCreateOrConnectWithoutInventoriesInput = {
+  where: Prisma.doctorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutInventoriesInput, Prisma.doctorsUncheckedCreateWithoutInventoriesInput>
+}
+
+export type doctorsUpsertWithoutInventoriesInput = {
+  update: Prisma.XOR<Prisma.doctorsUpdateWithoutInventoriesInput, Prisma.doctorsUncheckedUpdateWithoutInventoriesInput>
+  create: Prisma.XOR<Prisma.doctorsCreateWithoutInventoriesInput, Prisma.doctorsUncheckedCreateWithoutInventoriesInput>
+  where?: Prisma.doctorsWhereInput
+}
+
+export type doctorsUpdateToOneWithWhereWithoutInventoriesInput = {
+  where?: Prisma.doctorsWhereInput
+  data: Prisma.XOR<Prisma.doctorsUpdateWithoutInventoriesInput, Prisma.doctorsUncheckedUpdateWithoutInventoriesInput>
+}
+
+export type doctorsUpdateWithoutInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutDoctorsNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
+  assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
+  parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
+  childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUpdateManyWithoutDoctorNestedInput
+}
+
+export type doctorsUncheckedUpdateWithoutInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  mpin?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namespace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutDoctorsNestedInput
+  doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
+  treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
+  assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
+  clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
+  doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
+  childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
+  labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
+  labwork?: Prisma.LaboratoryWorkUncheckedUpdateManyWithoutDoctorNestedInput
+  work?: Prisma.WorkUncheckedUpdateManyWithoutDoctorNestedInput
+}
+
 export type doctorsCreateWithoutAssistantInput = {
   id?: string
   mobile: string
@@ -1209,9 +1375,11 @@ export type doctorsCreateWithoutAssistantInput = {
   personalEmail?: string | null
   photo?: string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDoctorInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentCreateNestedManyWithoutDoctorsInput
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -1238,9 +1406,11 @@ export type doctorsUncheckedCreateWithoutAssistantInput = {
   photo?: string | null
   parentDoctorId?: string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUncheckedCreateNestedManyWithoutDoctorsInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -1281,9 +1451,11 @@ export type doctorsUpdateWithoutAssistantInput = {
   personalEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutDoctorNestedInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUpdateManyWithoutDoctorsNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -1310,9 +1482,11 @@ export type doctorsUncheckedUpdateWithoutAssistantInput = {
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+  ConsultationTreatment?: Prisma.ConsultationTreatmentUncheckedUpdateManyWithoutDoctorsNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -1341,6 +1515,7 @@ export type doctorsCreateWithoutDoctorEducationsInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
@@ -1370,6 +1545,7 @@ export type doctorsUncheckedCreateWithoutDoctorEducationsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
@@ -1413,6 +1589,7 @@ export type doctorsUpdateWithoutDoctorEducationsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
@@ -1442,6 +1619,7 @@ export type doctorsUncheckedUpdateWithoutDoctorEducationsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
@@ -1469,6 +1647,7 @@ export type doctorsCreateWithoutDoctorExperiencesInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
   childDoctors?: Prisma.doctorsCreateNestedManyWithoutParentDoctorInput
@@ -1498,6 +1677,7 @@ export type doctorsUncheckedCreateWithoutDoctorExperiencesInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
   labs?: Prisma.LaboratoryUncheckedCreateNestedManyWithoutDoctorInput
@@ -1541,6 +1721,7 @@ export type doctorsUpdateWithoutDoctorExperiencesInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
@@ -1570,6 +1751,7 @@ export type doctorsUncheckedUpdateWithoutDoctorExperiencesInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
   labs?: Prisma.LaboratoryUncheckedUpdateManyWithoutDoctorNestedInput
@@ -1596,6 +1778,7 @@ export type doctorsCreateWithoutTreatmentsInput = {
   Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -1625,6 +1808,7 @@ export type doctorsUncheckedCreateWithoutTreatmentsInput = {
   Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -1668,6 +1852,7 @@ export type doctorsUpdateWithoutTreatmentsInput = {
   Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -1697,6 +1882,7 @@ export type doctorsUncheckedUpdateWithoutTreatmentsInput = {
   Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -1724,6 +1910,7 @@ export type doctorsCreateWithoutDoctorMedicinesInput = {
   Assistant?: Prisma.AssistantCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -1753,6 +1940,7 @@ export type doctorsUncheckedCreateWithoutDoctorMedicinesInput = {
   Assistant?: Prisma.AssistantUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -1796,6 +1984,7 @@ export type doctorsUpdateWithoutDoctorMedicinesInput = {
   Assistant?: Prisma.AssistantUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -1825,6 +2014,7 @@ export type doctorsUncheckedUpdateWithoutDoctorMedicinesInput = {
   Assistant?: Prisma.AssistantUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -1853,6 +2043,7 @@ export type doctorsCreateWithoutWorkInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -1882,6 +2073,7 @@ export type doctorsUncheckedCreateWithoutWorkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -1925,6 +2117,7 @@ export type doctorsUpdateWithoutWorkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -1954,6 +2147,7 @@ export type doctorsUncheckedUpdateWithoutWorkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -1981,6 +2175,7 @@ export type doctorsCreateWithoutLabsInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -2010,6 +2205,7 @@ export type doctorsUncheckedCreateWithoutLabsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -2053,6 +2249,7 @@ export type doctorsUpdateWithoutLabsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -2082,6 +2279,7 @@ export type doctorsUncheckedUpdateWithoutLabsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -2109,6 +2307,7 @@ export type doctorsCreateWithoutLabworkInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -2138,6 +2337,7 @@ export type doctorsUncheckedCreateWithoutLabworkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -2181,6 +2381,7 @@ export type doctorsUpdateWithoutLabworkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -2210,6 +2411,7 @@ export type doctorsUncheckedUpdateWithoutLabworkInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -2236,6 +2438,7 @@ export type doctorsCreateWithoutAppointmentsInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -2265,6 +2468,7 @@ export type doctorsUncheckedCreateWithoutAppointmentsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -2308,6 +2512,7 @@ export type doctorsUpdateWithoutAppointmentsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -2337,6 +2542,7 @@ export type doctorsUncheckedUpdateWithoutAppointmentsInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -2365,6 +2571,7 @@ export type doctorsCreateWithoutConsultationTreatmentInput = {
   doctorMedicines?: Prisma.DoctorMedicineCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceCreateNestedManyWithoutDoctorInput
   parentDoctor?: Prisma.doctorsCreateNestedOneWithoutChildDoctorsInput
@@ -2394,6 +2601,7 @@ export type doctorsUncheckedCreateWithoutConsultationTreatmentInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedCreateNestedManyWithoutDoctorInput
   treatments?: Prisma.TreatmentUncheckedCreateNestedManyWithoutDoctorInput
   clinics?: Prisma.ClinicUncheckedCreateNestedManyWithoutDoctorInput
+  inventories?: Prisma.InventoryUncheckedCreateNestedManyWithoutDoctorInput
   doctorEducations?: Prisma.DoctorEducationUncheckedCreateNestedManyWithoutDoctorInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedCreateNestedManyWithoutDoctorInput
   childDoctors?: Prisma.doctorsUncheckedCreateNestedManyWithoutParentDoctorInput
@@ -2437,6 +2645,7 @@ export type doctorsUpdateWithoutConsultationTreatmentInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   parentDoctor?: Prisma.doctorsUpdateOneWithoutChildDoctorsNestedInput
@@ -2466,6 +2675,7 @@ export type doctorsUncheckedUpdateWithoutConsultationTreatmentInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -2509,6 +2719,7 @@ export type doctorsUpdateWithoutParentDoctorInput = {
   doctorMedicines?: Prisma.DoctorMedicineUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUpdateManyWithoutParentDoctorNestedInput
@@ -2537,6 +2748,7 @@ export type doctorsUncheckedUpdateWithoutParentDoctorInput = {
   doctorMedicines?: Prisma.DoctorMedicineUncheckedUpdateManyWithoutDoctorNestedInput
   treatments?: Prisma.TreatmentUncheckedUpdateManyWithoutDoctorNestedInput
   clinics?: Prisma.ClinicUncheckedUpdateManyWithoutDoctorNestedInput
+  inventories?: Prisma.InventoryUncheckedUpdateManyWithoutDoctorNestedInput
   doctorEducations?: Prisma.DoctorEducationUncheckedUpdateManyWithoutDoctorNestedInput
   doctorExperiences?: Prisma.DoctorExperienceUncheckedUpdateManyWithoutDoctorNestedInput
   childDoctors?: Prisma.doctorsUncheckedUpdateManyWithoutParentDoctorNestedInput
@@ -2573,6 +2785,7 @@ export type DoctorsCountOutputType = {
   doctorMedicines: number
   treatments: number
   clinics: number
+  inventories: number
   doctorEducations: number
   doctorExperiences: number
   childDoctors: number
@@ -2588,6 +2801,7 @@ export type DoctorsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   doctorMedicines?: boolean | DoctorsCountOutputTypeCountDoctorMedicinesArgs
   treatments?: boolean | DoctorsCountOutputTypeCountTreatmentsArgs
   clinics?: boolean | DoctorsCountOutputTypeCountClinicsArgs
+  inventories?: boolean | DoctorsCountOutputTypeCountInventoriesArgs
   doctorEducations?: boolean | DoctorsCountOutputTypeCountDoctorEducationsArgs
   doctorExperiences?: boolean | DoctorsCountOutputTypeCountDoctorExperiencesArgs
   childDoctors?: boolean | DoctorsCountOutputTypeCountChildDoctorsArgs
@@ -2640,6 +2854,13 @@ export type DoctorsCountOutputTypeCountTreatmentsArgs<ExtArgs extends runtime.Ty
  */
 export type DoctorsCountOutputTypeCountClinicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClinicWhereInput
+}
+
+/**
+ * DoctorsCountOutputType without action
+ */
+export type DoctorsCountOutputTypeCountInventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryWhereInput
 }
 
 /**
@@ -2712,6 +2933,7 @@ export type doctorsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   doctorMedicines?: boolean | Prisma.doctors$doctorMedicinesArgs<ExtArgs>
   treatments?: boolean | Prisma.doctors$treatmentsArgs<ExtArgs>
   clinics?: boolean | Prisma.doctors$clinicsArgs<ExtArgs>
+  inventories?: boolean | Prisma.doctors$inventoriesArgs<ExtArgs>
   doctorEducations?: boolean | Prisma.doctors$doctorEducationsArgs<ExtArgs>
   doctorExperiences?: boolean | Prisma.doctors$doctorExperiencesArgs<ExtArgs>
   parentDoctor?: boolean | Prisma.doctors$parentDoctorArgs<ExtArgs>
@@ -2749,6 +2971,7 @@ export type doctorsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   doctorMedicines?: boolean | Prisma.doctors$doctorMedicinesArgs<ExtArgs>
   treatments?: boolean | Prisma.doctors$treatmentsArgs<ExtArgs>
   clinics?: boolean | Prisma.doctors$clinicsArgs<ExtArgs>
+  inventories?: boolean | Prisma.doctors$inventoriesArgs<ExtArgs>
   doctorEducations?: boolean | Prisma.doctors$doctorEducationsArgs<ExtArgs>
   doctorExperiences?: boolean | Prisma.doctors$doctorExperiencesArgs<ExtArgs>
   parentDoctor?: boolean | Prisma.doctors$parentDoctorArgs<ExtArgs>
@@ -2768,6 +2991,7 @@ export type $doctorsPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     doctorMedicines: Prisma.$DoctorMedicinePayload<ExtArgs>[]
     treatments: Prisma.$TreatmentPayload<ExtArgs>[]
     clinics: Prisma.$ClinicPayload<ExtArgs>[]
+    inventories: Prisma.$InventoryPayload<ExtArgs>[]
     doctorEducations: Prisma.$DoctorEducationPayload<ExtArgs>[]
     doctorExperiences: Prisma.$DoctorExperiencePayload<ExtArgs>[]
     parentDoctor: Prisma.$doctorsPayload<ExtArgs> | null
@@ -3137,6 +3361,7 @@ export interface Prisma__doctorsClient<T, Null = never, ExtArgs extends runtime.
   doctorMedicines<T extends Prisma.doctors$doctorMedicinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$doctorMedicinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DoctorMedicinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   treatments<T extends Prisma.doctors$treatmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$treatmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clinics<T extends Prisma.doctors$clinicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$clinicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventories<T extends Prisma.doctors$inventoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$inventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   doctorEducations<T extends Prisma.doctors$doctorEducationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$doctorEducationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DoctorEducationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   doctorExperiences<T extends Prisma.doctors$doctorExperiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$doctorExperiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DoctorExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parentDoctor<T extends Prisma.doctors$parentDoctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctors$parentDoctorArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3648,6 +3873,30 @@ export type doctors$clinicsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ClinicScalarFieldEnum | Prisma.ClinicScalarFieldEnum[]
+}
+
+/**
+ * doctors.inventories
+ */
+export type doctors$inventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inventory
+   */
+  select?: Prisma.InventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inventory
+   */
+  omit?: Prisma.InventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryInclude<ExtArgs> | null
+  where?: Prisma.InventoryWhereInput
+  orderBy?: Prisma.InventoryOrderByWithRelationInput | Prisma.InventoryOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryScalarFieldEnum | Prisma.InventoryScalarFieldEnum[]
 }
 
 /**

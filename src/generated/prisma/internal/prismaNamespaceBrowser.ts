@@ -61,6 +61,11 @@ export const ModelName = {
   ClinicService: 'ClinicService',
   ClinicSlots: 'ClinicSlots',
   doctors: 'doctors',
+  Inventory: 'Inventory',
+  InventoryItem: 'InventoryItem',
+  Manufacturer: 'Manufacturer',
+  Category: 'Category',
+  SubCategory: 'SubCategory',
   Assistant: 'Assistant',
   AccessModule: 'AccessModule',
   DoctorEducation: 'DoctorEducation',
@@ -256,6 +261,63 @@ export const DoctorsScalarFieldEnum = {
 export type DoctorsScalarFieldEnum = (typeof DoctorsScalarFieldEnum)[keyof typeof DoctorsScalarFieldEnum]
 
 
+export const InventoryScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  clinicId: 'clinicId',
+  itemName: 'itemName',
+  manufacturerId: 'manufacturerId',
+  categoryId: 'categoryId',
+  subCategoryId: 'subCategoryId',
+  quantity: 'quantity',
+  selectedQuantity: 'selectedQuantity',
+  cost: 'cost',
+  spoc: 'spoc',
+  inwardDate: 'inwardDate',
+  expiryDate: 'expiryDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryScalarFieldEnum = (typeof InventoryScalarFieldEnum)[keyof typeof InventoryScalarFieldEnum]
+
+
+export const InventoryItemScalarFieldEnum = {
+  id: 'id',
+  itemName: 'itemName',
+  createdAt: 'createdAt'
+} as const
+
+export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
+
+
+export const ManufacturerScalarFieldEnum = {
+  id: 'id',
+  manufacturerName: 'manufacturerName',
+  createdAt: 'createdAt'
+} as const
+
+export type ManufacturerScalarFieldEnum = (typeof ManufacturerScalarFieldEnum)[keyof typeof ManufacturerScalarFieldEnum]
+
+
+export const CategoryScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  createdAt: 'createdAt'
+} as const
+
+export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const SubCategoryScalarFieldEnum = {
+  id: 'id',
+  subCategory: 'subCategory',
+  createdAt: 'createdAt'
+} as const
+
+export type SubCategoryScalarFieldEnum = (typeof SubCategoryScalarFieldEnum)[keyof typeof SubCategoryScalarFieldEnum]
+
+
 export const AssistantScalarFieldEnum = {
   id: 'id',
   doctorId: 'doctorId',
@@ -371,7 +433,8 @@ export const DocumentScalarFieldEnum = {
   fileId: 'fileId',
   fileName: 'fileName',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  consultationId: 'consultationId'
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
@@ -675,6 +738,53 @@ export const doctorsOrderByRelevanceFieldEnum = {
 export type doctorsOrderByRelevanceFieldEnum = (typeof doctorsOrderByRelevanceFieldEnum)[keyof typeof doctorsOrderByRelevanceFieldEnum]
 
 
+export const InventoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  clinicId: 'clinicId',
+  itemName: 'itemName',
+  manufacturerId: 'manufacturerId',
+  categoryId: 'categoryId',
+  subCategoryId: 'subCategoryId',
+  selectedQuantity: 'selectedQuantity',
+  spoc: 'spoc'
+} as const
+
+export type InventoryOrderByRelevanceFieldEnum = (typeof InventoryOrderByRelevanceFieldEnum)[keyof typeof InventoryOrderByRelevanceFieldEnum]
+
+
+export const InventoryItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  itemName: 'itemName'
+} as const
+
+export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
+
+
+export const ManufacturerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  manufacturerName: 'manufacturerName'
+} as const
+
+export type ManufacturerOrderByRelevanceFieldEnum = (typeof ManufacturerOrderByRelevanceFieldEnum)[keyof typeof ManufacturerOrderByRelevanceFieldEnum]
+
+
+export const CategoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  category: 'category'
+} as const
+
+export type CategoryOrderByRelevanceFieldEnum = (typeof CategoryOrderByRelevanceFieldEnum)[keyof typeof CategoryOrderByRelevanceFieldEnum]
+
+
+export const SubCategoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  subCategory: 'subCategory'
+} as const
+
+export type SubCategoryOrderByRelevanceFieldEnum = (typeof SubCategoryOrderByRelevanceFieldEnum)[keyof typeof SubCategoryOrderByRelevanceFieldEnum]
+
+
 export const AssistantOrderByRelevanceFieldEnum = {
   id: 'id',
   doctorId: 'doctorId',
@@ -765,7 +875,8 @@ export const DocumentOrderByRelevanceFieldEnum = {
   docType: 'docType',
   fileUrl: 'fileUrl',
   fileId: 'fileId',
-  fileName: 'fileName'
+  fileName: 'fileName',
+  consultationId: 'consultationId'
 } as const
 
 export type DocumentOrderByRelevanceFieldEnum = (typeof DocumentOrderByRelevanceFieldEnum)[keyof typeof DocumentOrderByRelevanceFieldEnum]

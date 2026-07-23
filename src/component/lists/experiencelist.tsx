@@ -1,10 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { ExperienceIB, formatDate } from "../constants/wecurify";
-import DataTable from "../ui/table";
 import { deleteExperience, getDoctorExperience } from "@/src/app/api/doctorapi";
-import { useToast } from "@chakra-ui/react";
 import ExperienceModal from "@/src/doctor/modalbox/experiencemodal";
+import { useToast } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { ExperienceIB, formatDate } from "../interfaces/wecurify";
+import DataTable from "../ui/table";
 interface props {
   docId: string;
 }

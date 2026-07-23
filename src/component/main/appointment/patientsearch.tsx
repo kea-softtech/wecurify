@@ -19,7 +19,7 @@ import {
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Patient } from "../../constants/wecurify";
+import { Patient } from "../../interfaces/wecurify";
 import PatientCard from "../../ui/patientCard";
 
 interface Props {

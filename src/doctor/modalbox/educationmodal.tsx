@@ -4,19 +4,19 @@ import {
   getDegree,
   getSpecialization,
 } from "@/src/app/api/doctorapi";
-import type { EducationForm } from "@/src/component/constants/wecurify";
+import type { EducationForm } from "@/src/component/interfaces/wecurify";
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalCloseButton,
-  ModalBody,
-  ModalFooter,
   Button,
   FormControl,
   FormLabel,
   Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   Select,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";

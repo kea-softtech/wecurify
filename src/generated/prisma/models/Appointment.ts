@@ -260,9 +260,15 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   doctor?: Prisma.XOR<Prisma.DoctorsScalarRelationFilter, Prisma.doctorsWhereInput>
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   slot?: Prisma.XOR<Prisma.ClinicSlotsScalarRelationFilter, Prisma.ClinicSlotsWhereInput>
+<<<<<<< HEAD
   consultations?: Prisma.XOR<Prisma.ConsultationNullableScalarRelationFilter, Prisma.ConsultationWhereInput> | null
   generalInfo?: Prisma.XOR<Prisma.GeneralInfoNullableScalarRelationFilter, Prisma.GeneralInfoWhereInput> | null
   followup?: Prisma.FollowUpListRelationFilter
+=======
+  Consultation?: Prisma.XOR<Prisma.ConsultationNullableScalarRelationFilter, Prisma.ConsultationWhereInput> | null
+  FollowUp?: Prisma.FollowUpListRelationFilter
+  GeneralInfo?: Prisma.XOR<Prisma.GeneralInfoNullableScalarRelationFilter, Prisma.GeneralInfoWhereInput> | null
+>>>>>>> Complete add, edit, delete  Inventory flow
 }, "id">
 
 export type AppointmentOrderByWithAggregationInput = {
@@ -635,20 +641,20 @@ export type AppointmentUpdateOneRequiredWithoutConsultationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutConsultationsInput, Prisma.AppointmentUpdateWithoutConsultationsInput>, Prisma.AppointmentUncheckedUpdateWithoutConsultationsInput>
 }
 
-export type AppointmentCreateNestedOneWithoutFollowupInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowupInput
+export type AppointmentCreateNestedOneWithoutFollowUpInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowUpInput, Prisma.AppointmentUncheckedCreateWithoutFollowUpInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowUpInput
   connect?: Prisma.AppointmentWhereUniqueInput
 }
 
-export type AppointmentUpdateOneWithoutFollowupNestedInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowupInput
-  upsert?: Prisma.AppointmentUpsertWithoutFollowupInput
+export type AppointmentUpdateOneWithoutFollowUpNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowUpInput, Prisma.AppointmentUncheckedCreateWithoutFollowUpInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutFollowUpInput
+  upsert?: Prisma.AppointmentUpsertWithoutFollowUpInput
   disconnect?: Prisma.AppointmentWhereInput | boolean
   delete?: Prisma.AppointmentWhereInput | boolean
   connect?: Prisma.AppointmentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutFollowupInput, Prisma.AppointmentUpdateWithoutFollowupInput>, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutFollowUpInput, Prisma.AppointmentUpdateWithoutFollowUpInput>, Prisma.AppointmentUncheckedUpdateWithoutFollowUpInput>
 }
 
 export type AppointmentCreateNestedOneWithoutGeneralInfoInput = {
@@ -968,7 +974,7 @@ export type AppointmentUncheckedUpdateWithoutConsultationsInput = {
   followup?: Prisma.FollowUpUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
-export type AppointmentCreateWithoutFollowupInput = {
+export type AppointmentCreateWithoutFollowUpInput = {
   id?: string
   status?: $Enums.AppointmentStatus
   appointmentDate: Date | string
@@ -982,7 +988,7 @@ export type AppointmentCreateWithoutFollowupInput = {
   generalInfo?: Prisma.GeneralInfoCreateNestedOneWithoutAppointmentInput
 }
 
-export type AppointmentUncheckedCreateWithoutFollowupInput = {
+export type AppointmentUncheckedCreateWithoutFollowUpInput = {
   id?: string
   doctorId: string
   clinicId: string
@@ -996,23 +1002,23 @@ export type AppointmentUncheckedCreateWithoutFollowupInput = {
   generalInfo?: Prisma.GeneralInfoUncheckedCreateNestedOneWithoutAppointmentInput
 }
 
-export type AppointmentCreateOrConnectWithoutFollowupInput = {
+export type AppointmentCreateOrConnectWithoutFollowUpInput = {
   where: Prisma.AppointmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowUpInput, Prisma.AppointmentUncheckedCreateWithoutFollowUpInput>
 }
 
-export type AppointmentUpsertWithoutFollowupInput = {
-  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowupInput, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
-  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowupInput, Prisma.AppointmentUncheckedCreateWithoutFollowupInput>
+export type AppointmentUpsertWithoutFollowUpInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowUpInput, Prisma.AppointmentUncheckedUpdateWithoutFollowUpInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutFollowUpInput, Prisma.AppointmentUncheckedCreateWithoutFollowUpInput>
   where?: Prisma.AppointmentWhereInput
 }
 
-export type AppointmentUpdateToOneWithWhereWithoutFollowupInput = {
+export type AppointmentUpdateToOneWithWhereWithoutFollowUpInput = {
   where?: Prisma.AppointmentWhereInput
-  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowupInput, Prisma.AppointmentUncheckedUpdateWithoutFollowupInput>
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutFollowUpInput, Prisma.AppointmentUncheckedUpdateWithoutFollowUpInput>
 }
 
-export type AppointmentUpdateWithoutFollowupInput = {
+export type AppointmentUpdateWithoutFollowUpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1026,7 +1032,7 @@ export type AppointmentUpdateWithoutFollowupInput = {
   generalInfo?: Prisma.GeneralInfoUpdateOneWithoutAppointmentNestedInput
 }
 
-export type AppointmentUncheckedUpdateWithoutFollowupInput = {
+export type AppointmentUncheckedUpdateWithoutFollowUpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
   clinicId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1754,9 +1760,15 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
   doctor<T extends Prisma.doctorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.doctorsDefaultArgs<ExtArgs>>): Prisma.Prisma__doctorsClient<runtime.Types.Result.GetResult<Prisma.$doctorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   slot<T extends Prisma.ClinicSlotsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicSlotsDefaultArgs<ExtArgs>>): Prisma.Prisma__ClinicSlotsClient<runtime.Types.Result.GetResult<Prisma.$ClinicSlotsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+<<<<<<< HEAD
   consultations<T extends Prisma.Appointment$consultationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$consultationsArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   generalInfo<T extends Prisma.Appointment$generalInfoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$generalInfoArgs<ExtArgs>>): Prisma.Prisma__GeneralInfoClient<runtime.Types.Result.GetResult<Prisma.$GeneralInfoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   followup<T extends Prisma.Appointment$followupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$followupArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+=======
+  Consultation<T extends Prisma.Appointment$ConsultationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$ConsultationArgs<ExtArgs>>): Prisma.Prisma__ConsultationClient<runtime.Types.Result.GetResult<Prisma.$ConsultationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  FollowUp<T extends Prisma.Appointment$FollowUpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$FollowUpArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  GeneralInfo<T extends Prisma.Appointment$GeneralInfoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$GeneralInfoArgs<ExtArgs>>): Prisma.Prisma__GeneralInfoClient<runtime.Types.Result.GetResult<Prisma.$GeneralInfoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+>>>>>>> Complete add, edit, delete  Inventory flow
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

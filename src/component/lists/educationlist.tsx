@@ -1,10 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { EducationIB, Education } from "../constants/wecurify";
-import DataTable from "../ui/table";
-import EducationModal from "@/src/doctor/modalbox/educationmodal";
 import { deleteEducation, getDoctorEducation } from "@/src/app/api/doctorapi";
+import EducationModal from "@/src/doctor/modalbox/educationmodal";
 import { useToast } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { Education, EducationIB } from "../interfaces/wecurify";
+import DataTable from "../ui/table";
 interface props {
   docId: string;
 }
