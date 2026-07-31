@@ -65,11 +65,7 @@ export const getInventories = async () => {
 };
 
 export const getInventoryByDoctor = async (doctorId: string) => {
-  return apiRequest("Inventory", "GET", {
-    where: {
-      doctorId: doctorId,
-    },
-  });
+  return apiRequest(`Inventory?doctorId=${doctorId}`, "GET");
 };
 
 export const getInventoryByClinic = async (clinicId: string) => {
@@ -85,7 +81,7 @@ export const getInventoryById = async (id: string) => {
 export const deleteInventory = async (id: string) => {
   return apiRequest("Inventory", "DELETE", {
     where: {
-      id:id,
+      id: id,
     },
   });
 };

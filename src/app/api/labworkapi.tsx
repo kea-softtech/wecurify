@@ -14,6 +14,9 @@ export const getAllWork = async () => {
 export const getDoctorWork = async (did: string) => {
   return apiRequest(`Work?doctorId=${did}`, "GET");
 };
+export const getLaboratoryWork = async (labworkId: string) => {
+  return apiRequest(`LaboratoryWork?labworkId=${labworkId}`, "GET");
+};
 export const insertLaboratory = async (data: Laboratory) => {
   return apiRequest("Laboratory", "POST", data);
 };
@@ -32,6 +35,28 @@ export const insertLaboratoryWork = async (data: LaboratoryWork) => {
 export const getDoctorLaboratoryWork = async (id: string) => {
   return apiRequest(`LaboratoryWork?doctorId=${id}`, "GET");
 };
+
+export const getDocLabWorkWithFilters = (
+  doctorId: string,
+  filters: {
+    labId?: string;
+    startDate?: string;
+    endDate?: string;
+  },
+) => {
+  return apiRequest("LaboratoryWork", "GET", {
+    doctorId,
+    ...filters,
+  });
+};
+
+// export const getLabWorkByDoctorId = async (doctorId: string) => {
+//   return apiRequest(`LaboratoryWork`, "GET", {
+//     where: {
+//       doctorId: doctorId,
+//     },
+//   });
+// };
 
 //  <FormControl>
 //               <FormLabel fontSize="13px" fontWeight="600">

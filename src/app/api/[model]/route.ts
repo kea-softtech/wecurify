@@ -17,10 +17,8 @@ const allowedModels = [
   "ClinicService",
   "hospitals",
   "Patient",
-  "appointments",
   "subscriptionplans",
   "documents",
-  "appointment",
   "DoctorDegree",
   "specialization",
   "Service",
@@ -46,7 +44,17 @@ const allowedModels = [
   "InventoryItem",
   "Manufacturer",
   "Category",
+  "GeneralInfo",
+  "FollowUp",
+  "Premedication",
+  "Consultation",
   "SubCategory",
+  "ConsultationSymptom",
+  "ConsultationMedicine",
+  "ConsultationTreatment",
+  "ConsultationTest",
+  "LabTest",
+  "Symptom",
 ];
 
 function validateModel(model: string) {
@@ -91,7 +99,7 @@ export async function POST(
       });
 
       if (body.moduleIds?.length) {
-        await prisma.assistantModule.createMany({
+        await prisma.assistant.createMany({
           data: body.moduleIds.map((moduleId: string) => ({
             assistantId: assistant.id,
             moduleId,
@@ -144,6 +152,9 @@ export async function GET(
       "doctorId",
       "status",
       "parentDoctorId",
+      "appointmentId",
+      "consultationId",
+      "labworkId",
     ];
 
     queryFields.forEach((field) => {
@@ -207,12 +218,54 @@ export async function GET(
         clinic: true,
         lab: true,
         patient: true,
+        doctor: true,
       },
       Appointment: {
-        clinic: true,
+        clinic: {
+          include: {
+            document: true,
+          },
+        },
         doctor: true,
         slot: true,
         patient: true,
+        followup: {
+          include: {
+            slots: true,
+          },
+        },
+        consultations: {
+          include: {
+            symptoms: {
+              include: {
+                symptom: true,
+              },
+            },
+
+            medicines: {
+              include: {
+                medicine: true,
+              },
+            },
+
+            treatment: {
+              include: {
+                treatment: true,
+                assignedDoctor: true,
+              },
+            },
+
+            tests: {
+              include: {
+                test: true,
+              },
+            },
+
+            preMedication: true,
+
+            document: true,
+          },
+        },
       },
       DoctorEducation: {
         degree: true,
@@ -241,6 +294,9 @@ export async function GET(
       FollowUp: {
         appointment: true,
         slots: true,
+      },
+      Inventory: {
+        doctor: true,
       },
     };
 
@@ -402,31 +458,39 @@ export async function DELETE(
       //   field: "hospitalId",
       //   folder: "HOSPITAL",
       // },
+      Consultation: {
+        field: "consultationId",
+        folder: "CONSULTATION",
+      },
+      Clinic: {
+        field: "clinicId",
+        folder: "CLINIC",
+      },
     };
 
-    // if (entityMap[validModel]) {
-    //   const { field, folder } = entityMap[validModel];
+    if (entityMap[validModel]) {
+      const { field, folder } = entityMap[validModel];
 
-    //   const docs = await prisma.document.findMany({
-    //     where: { [field]: where.id },
-    //   });
+      const docs = await prisma.document.findMany({
+        where: { [field]: where.id },
+      });
 
-    //   for (const doc of docs) {
-    //     try {
-    //       await imagekit.deleteFile(doc.fileId);
-    //       await imagekit.purgeCache(doc.fileUrl);
-    //       //  console.log("Deleted file:", doc.fileId);
-    //     } catch (err) {
-    //       console.error("Failed to delete ImageKit file:", doc.fileId);
-    //     }
-    //   }
+      for (const doc of docs) {
+        try {
+          await imagekit.deleteFile(doc.fileId);
+          await imagekit.purgeCache(doc.fileUrl);
+          //  console.log("Deleted file:", doc.fileId);
+        } catch (err) {
+          console.error("Failed to delete ImageKit file:", doc.fileId);
+        }
+      }
 
-    //   try {
-    //     //  await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
-    //   } catch (err) {
-    //     console.error("Failed to delete folder");
-    //   }
-    // }
+      try {
+        await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
+      } catch (err) {
+        console.error("Failed to delete folder");
+      }
+    }
 
     const deleted = await crud.remove(validModel as any, where);
 

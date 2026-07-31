@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { Appointment } from "../../constants/summary";
+import type { Appointment } from "../../interfaces/summary";
+
 const styles = StyleSheet.create({
   page: {
     padding: 30,

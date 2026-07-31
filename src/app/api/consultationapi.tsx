@@ -1,5 +1,6 @@
+import type { ClinicSlots } from "@/src/generated/prisma/client";
 import apiRequest from "@/src/lib/apirequest";
-import { ClinicSlots } from "@prisma/client";
+
 
 export interface Consultation {
   id: string;
@@ -173,7 +174,7 @@ export const deleteConsultationTest = (id: string) =>
 export interface Premedication {
   id: string;
   consultationId: string;
-  premedicarionNote?: string;
+  premedicationNote?: string;
   investigationNote?: string;
 }
 

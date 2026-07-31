@@ -1,31 +1,27 @@
 "use client";
 import {
   deleteAppointment,
-  getClinicAppointmets,
   getClinicAppointmetsWithStatus,
   getDocorClinics,
   getDoctorAppointmentsWithStatus,
 } from "@/src/app/api/clinicapi";
-
-import {
+import type {
   Appointment,
   AppointmentIB,
   ClinicPayload,
 } from "@/src/component/interfaces/wecurify";
+
 import ConsultationCard from "@/src/component/ui/consultationcard";
 import { useHeader } from "@/src/component/ui/headercontext";
 import {
   Box,
-  Flex,
   Center,
-  Spinner,
-  Heading,
+  Flex,
   Select,
   SimpleGrid,
+  Spinner,
   Tab,
   TabList,
-  TabPanel,
-  TabPanels,
   Tabs,
   Text,
 } from "@chakra-ui/react";
@@ -38,7 +34,8 @@ export default function AppointmentsHistoryPage() {
   const [clinic, setClinic] = useState<ClinicPayload[]>([]);
   const [apt, setApt] = useState<AppointmentIB[]>([]);
   const router = useRouter();
-
+  const [selectedStatus, setSelectedStatus] = useState("ONGOING");
+  const [selectedClinic, setSelectedClinic] = useState("");
   const { setHeader } = useHeader();
   const statuses = [
     { label: "INPROGRESS", value: "IN_PROGRESS" },
@@ -48,16 +45,10 @@ export default function AppointmentsHistoryPage() {
     { label: "COMPLETED", value: "COMPLETED" },
   ];
   const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    fetchClinics();
 
-    // setHeader({
-    //   title: "Appointment History",
-    // });
-  }, []);
   // useEffect(() => {}, []);
 
-  const fetchClinic = async () => {
+  const fetchClinics = async () => {
     try {
       const res = await getDocorClinics(doctorId);
       setClinic(res.data);
@@ -65,6 +56,14 @@ export default function AppointmentsHistoryPage() {
       console.log(error);
     }
   };
+
+  useEffect(() => {
+    fetchClinics();
+
+    // setHeader({
+    //   title: "Appointment History",
+    // });
+  }, []);
 
   const fetchAppointments = async (
     doctorId: string,
@@ -75,13 +74,10 @@ export default function AppointmentsHistoryPage() {
 
     try {
       let data;
-
       if (clinicId) {
         data = await getClinicAppointmetsWithStatus(clinicId, status);
-        console.log("fetchAppointments----clinicId---", data.data);
       } else {
         data = await getDoctorAppointmentsWithStatus(doctorId, status);
-        console.log("fetchAppointments----doctorId---", data.data);
       }
 
       const formattedData = data.data.map((apt: Appointment) => ({
@@ -94,9 +90,6 @@ export default function AppointmentsHistoryPage() {
         followup: apt.followup,
       }));
 
-      console.log("formattedData[0]", formattedData[0]);
-      console.log("formattedData[0].followup", formattedData[0].followup);
-
       setApt(formattedData);
       console.log(data);
     } catch (error) {
@@ -108,7 +101,6 @@ export default function AppointmentsHistoryPage() {
 
   useEffect(() => {
     if (!doctorId) return;
-
     if (selectedClinic) {
       fetchAppointments(doctorId, selectedStatus, selectedClinic);
     } else {
@@ -128,7 +120,6 @@ export default function AppointmentsHistoryPage() {
     <Flex minH="100vh" direction="column">
       <Flex flex="1">
         {/* <Sidebar doctorId={doctorId} /> */}
-
         <Box flex="1" p={6}>
           <Tabs
             index={statuses.findIndex((s) => s.value === selectedStatus)}

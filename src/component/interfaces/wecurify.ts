@@ -1,8 +1,9 @@
-import {
+import type {
   DoctorDegree,
   doctors,
   specialization,
 } from "@/src/generated/prisma/client";
+import { LabTest, Medicine, Symptom } from "@prisma/client";
 
 export interface Docs {
   id: string;
@@ -25,6 +26,12 @@ export interface Laboratory {
   labContact: string;
   doctorId: string;
 }
+export interface LaboratoryFilter {
+  id: string;
+  labName: string;
+  labContact: string;
+  doctorId: string;
+}
 export interface LaboratoryWork {
   id?: string;
   workName: string;
@@ -41,6 +48,43 @@ export interface LaboratoryWork {
   lab?: Laboratory;
   clinic?: ClinicGeneralInfo;
   patient?: Patient;
+}
+
+export interface LaboratoryWorkList {
+  id: string;
+
+  workName: string;
+
+  lab?: Laboratory;
+
+  price: string;
+
+  contact: string;
+
+  givenDate: string;
+
+  receivedDate: string;
+
+  comment?: string;
+
+  clinic: ClinicGeneralInfo;
+
+  patient: Patient;
+}
+export interface LaboratoryFilters {
+  doctorId: string;
+
+  page: number;
+
+  limit: number;
+
+  selectedLab?: string;
+
+  search?: string;
+
+  startDate?: string;
+
+  endDate?: string;
 }
 export const DAYS = [
   "MONDAY",
@@ -317,8 +361,17 @@ export interface Appointment {
   doctor: doctors;
   clinic: ClinicGeneralInfo;
   slot: ClinicSlot;
+  followup?: followup[];
+  consultations: AppointmentConsultation;
+  followupstartTime?: string;
+  followupdate?: string;
 }
-
+export interface AppointmentConsultation {
+  symptoms: Symptom;
+  medicines: Medicine;
+  treatments: Treatment;
+  tests: LabTest;
+}
 export const formatDate = (date: string | Date) => {
   return new Date(date).toLocaleDateString("en-IN", {
     day: "2-digit",
@@ -398,4 +451,74 @@ export interface CreateClinicPayload {
       isActive?: boolean;
     }[];
   }[];
+}
+export interface Doctor {
+  id: string;
+  name: string;
+  gender: string;
+  personalEmail: string;
+  address: string;
+  bio?: string;
+  role: string;
+  namespace?: string;
+  photo?: string;
+}
+
+export interface LabTestItem {
+  id: string;
+  test_name: string;
+  test_price: string;
+  about_test: string;
+  category: string;
+  specimen_type: string;
+  test_method: string;
+  actual_amount: string;
+  increased_by_10: string;
+  lab_id: number;
+  lab_test_id: number;
+  test_code: string;
+  test_img: string | null;
+  age: string | null;
+  created: string | null;
+  modified: string | null;
+  status: number;
+}
+export interface SymptomIB {
+  id?: string;
+  name: string;
+}
+
+export interface ConsultationTreatmentIB {
+  id?: string;
+  consultationId: string;
+  treatmentId: string;
+  assignedDoctorId: string;
+  plannedDate: string;
+  treatment?: Treatment;
+  assignedDoctor?: doctors;
+}
+export interface MedicineItem {
+  medicineId: string;
+  medicineName: string;
+  take: string;
+  duration: string;
+  mg: string;
+  note: string;
+  frequency: {
+    morning: boolean;
+    afternoon: boolean;
+    evening: boolean;
+    night: boolean;
+  };
+}
+
+export interface ConsultationMedicineIB {
+  id?: string;
+  consultationId: string;
+  medicineId: string;
+  frequency: string;
+  dosage: string;
+  duration: string;
+  instructions: string;
+  medicine?: MedicineIB;
 }

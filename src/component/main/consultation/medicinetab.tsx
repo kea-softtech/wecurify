@@ -30,6 +30,7 @@ interface Props {
 export default function MedicinesTab({ doctorId, consultationId }: Props) {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
+  console.log("doctorId, consultationId",doctorId, consultationId)
   const [medicineList, setMedicineList] = useState<MedicineItem[]>([]);
   const [data, setData] = useState<ConsultationMedicineIB[]>([]);
   const [loading, setLoading] = useState(true);

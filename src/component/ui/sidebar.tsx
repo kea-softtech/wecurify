@@ -38,7 +38,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       path: `/doctor/${doctorId}/lab-work`,
       icon: FiDroplet,
     },
-    { label: "Calendar", path: "/calendar", icon: FiList },
+    { label: "Calendar", path: `/doctor/${doctorId}/calendar`, icon: FiList },
     {
       label: "Add Doctors",
       path: `/doctor/${doctorId}/doctorpractitionars`,
@@ -51,7 +51,11 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       icon: FiUsers,
     },
     { label: "Assistant", path: `/doctor/${doctorId}/assistant`, icon: FiCpu },
-    { label: "Reports", path: "/reports", icon: FiFileText },
+    {
+      label: "Reports",
+      path: `/doctor/${doctorId}/reports/labworklist`,
+      icon: FiFileText,
+    },
     {
       label: "Inventory",
       path: `/doctor/${doctorId}/inventory`,

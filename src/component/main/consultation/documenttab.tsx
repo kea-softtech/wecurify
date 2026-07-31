@@ -1,9 +1,9 @@
 "use client";
 import { useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { Docs } from "../../constants/wecurify";
 import { getDocuments } from "@/src/app/api/clinicapi";
 import DocumentUpload from "../../ui/mediaupload";
+import type { Docs } from "../../interfaces/wecurify";
 
 interface props {
   consultationId?: string;

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import ImageKit from "imagekit";
 import { prisma } from "@/src/lib/dbconnection";
 
-const allowedEntities = ["CLINIC"] as const;
+const allowedEntities = ["CLINIC","CONSULTATION"] as const;
 const imagekit = new ImageKit({
   publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     });
 
     //  FK mapping
-    const data: any = {
+    const data:any = {
       entityType,
       docType,
       fileId: uploadResult.fileId,
@@ -58,22 +58,17 @@ export async function POST(req: NextRequest) {
     };
 
     if (entityType === "CLINIC") data.clinicId = entityId;
-    const clinic = await prisma.clinic.findUnique({
-      where: {
-        id: entityId,
-      },
-    });
-
-    console.log("--------------clinic", clinic);
+    if (entityType === "CONSULTATION") data.consultationId = entityId;
+   
 
     const createdDoc = await prisma.document.create({ data });
 
     return NextResponse.json(createdDoc);
     return;
-  } catch (error: any) {
+  } catch (error) {
     console.error(error);
     return NextResponse.json(
-      { error: error.message || "Upload failed" },
+      { error:  "Upload failed" },
       { status: 500 },
     );
   }
