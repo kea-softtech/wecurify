@@ -1,9 +1,11 @@
 import type {
   DoctorDegree,
   doctors,
+  LabTest,
+  Medicine,
   specialization,
+  Symptom,
 } from "@/src/generated/prisma/client";
-import { LabTest, Medicine, Symptom } from "@prisma/client";
 
 export interface Docs {
   id: string;
@@ -109,7 +111,12 @@ export type Shift = {
 export type Schedule = {
   id?: string;
   dayOfWeek: DayOfWeek;
-  shifts: Shift[];
+  startTime: string;
+  endTime: string;
+  slotDuration: number;
+  consultationFee: number;
+  isActive?: boolean;
+  slots?: ClinicSlot[];
 };
 
 export type ClinicPayload = {
@@ -120,7 +127,6 @@ export type ClinicPayload = {
   accountNumber?: string;
   IFSCcode?: string;
   services: string[];
-  schedules: Schedule[];
   doctorId: string;
   documents?: {
     entityType: "CLINIC";
@@ -279,7 +285,8 @@ export interface ClinicService {
 export interface ClinicSchedule {
   id: string;
   dayOfWeek: string;
-  shifts: ClinicShift[];
+  shifts?: ClinicShift[];
+  slots?: ClinicSlot[];
 }
 
 export interface ClinicShift {

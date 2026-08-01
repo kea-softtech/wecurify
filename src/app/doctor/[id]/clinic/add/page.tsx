@@ -1,6 +1,6 @@
 "use client";
 import { fetchAllServices } from "@/src/app/api/servicesapi";
-import ClinicForm from "@/src/component/forms/addClinicform";
+import ClinicForm from "@/src/component/forms/clinicform";
 import { Box } from "@chakra-ui/react";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -26,9 +26,10 @@ const AddClinicPage = () => {
   };
 
   return (
-    <Box maxH="100vh" overflowY="auto" p={4}>
+    <>
+      {/* <ClinicForm services={services} doctorId={docId} /> */}
       <ClinicForm services={services} doctorId={docId} />
-    </Box>
+    </>
   );
 };
 

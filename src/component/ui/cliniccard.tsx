@@ -30,8 +30,13 @@ export default function ClinicCard({ clinic, onBook }: ClinicCardProps) {
 
   const days = clinic.schedules.map((s) => s.dayOfWeek);
 
-  const totalShifts = clinic.schedules.reduce(
-    (acc, schedule) => acc + schedule.shifts.length,
+  // const totalShifts = clinic.schedule.reduce(
+  //   (acc, slots) => acc + schedule.slots.length,
+  //   0,
+  // );
+
+  const totalSlots = clinic.schedules.reduce(
+    (acc, schedule) => acc + (schedule.slots?.length ?? 0),
     0,
   );
 
@@ -85,7 +90,7 @@ export default function ClinicCard({ clinic, onBook }: ClinicCardProps) {
                 </HStack>
 
                 <Text fontSize="sm" color="gray.600">
-                  {totalShifts} Shifts Available
+                  {totalSlots} Slots
                 </Text>
               </HStack>
             </Stack>

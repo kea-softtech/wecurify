@@ -133,7 +133,7 @@ const TestTab = ({ doctorId, consultationId }: Props) => {
             <FormLabel fontWeight="600">Lab Tests</FormLabel>
 
             <Input
-              placeholder="Choose Test Name"
+              placeholder="Search Test Name"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
