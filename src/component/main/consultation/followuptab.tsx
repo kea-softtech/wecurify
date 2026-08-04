@@ -4,6 +4,7 @@ import {
   getScheduleByClinic,
   updateAppointmentStatus,
 } from "@/src/app/api/clinicapi";
+import { createFollowUp } from "@/src/app/api/consultationapi";
 import {
   Box,
   Button,
@@ -13,10 +14,9 @@ import {
   Text,
   useToast,
 } from "@chakra-ui/react";
-import Calendar from "react-calendar";
 import { useEffect, useMemo, useState } from "react";
+import Calendar from "react-calendar";
 import "../consultation/calendar.css";
-import { createFollowUp } from "@/src/app/api/consultationapi";
 interface Props {
   doctorId: string;
   clinicId: string;
@@ -39,7 +39,7 @@ interface Shift {
 interface Schedule {
   id: string;
   dayOfWeek: string;
-  shifts: Shift[];
+  slots: Slot[];
 }
 
 export default function FollowUpTab({ clinicId, appointmentId }: Props) {
@@ -150,28 +150,20 @@ export default function FollowUpTab({ clinicId, appointmentId }: Props) {
           {!selectedSchedule ? (
             <Text color="red.500">Slots are unavailable on {dayName}</Text>
           ) : (
-            selectedSchedule.shifts.map((shift) => (
-              <Box key={shift.id} mb={8}>
-                <Text fontWeight="bold" mb={3}>
-                  {shift.shiftName}
-                </Text>
-
-                <SimpleGrid columns={4} spacing={3}>
-                  {shift.slots
-                    .filter((slot) => !slot.isBooked)
-                    .map((slot) => (
-                      <Button
-                        key={slot.id}
-                        variant={selectedSlot === slot.id ? "solid" : "outline"}
-                        colorScheme="blue"
-                        onClick={() => setSelectedSlot(slot.id)}
-                      >
-                        {formatTime(slot.startTime)}
-                      </Button>
-                    ))}
-                </SimpleGrid>
-              </Box>
-            ))
+            <SimpleGrid columns={4} spacing={3}>
+              {selectedSchedule.slots
+                ?.filter((slot) => !slot.isBooked)
+                .map((slot) => (
+                  <Button
+                    key={slot.id}
+                    variant={selectedSlot === slot.id ? "solid" : "outline"}
+                    colorScheme="blue"
+                    onClick={() => setSelectedSlot(slot.id)}
+                  >
+                    {formatTime(slot.startTime)}
+                  </Button>
+                ))}
+            </SimpleGrid>
           )}
         </Box>
       </Flex>

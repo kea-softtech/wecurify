@@ -3,11 +3,8 @@ import { crud } from "@/src/lib/crud";
 import { prisma } from "@/src/lib/dbconnection";
 import {
   createClinic,
-  createShiftWithSlots,
-  insertClinicScheduleWithSlots,
-  updateClinicScheduleWithSlots,
+  generateScheduleSlots,
   updateClinicServices,
-  updateShiftWithSlots,
 } from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
@@ -78,15 +75,6 @@ export async function POST(
       return NextResponse.json({ data: clinic });
     }
 
-    if (validmodel === "ClinicSchedule") {
-      const schedule = await insertClinicScheduleWithSlots(body);
-      return NextResponse.json({ data: schedule });
-    }
-
-    if (validmodel === "ClinicShift") {
-      const shift = await createShiftWithSlots(body);
-      return NextResponse.json({ data: shift });
-    }
     if (validmodel === "Assistant") {
       const assistant = await prisma.assistant.create({
         data: {
@@ -109,6 +97,46 @@ export async function POST(
       return NextResponse.json({ data: assistant });
     }
 
+    if (validmodel === "ClinicSchedule") {
+      const today = new Date().toISOString().split("T")[0];
+
+      const schedule = await prisma.clinicSchedule.create({
+        data: {
+          clinicId: body.clinicId,
+          dayOfWeek: body.dayOfWeek,
+          startTime: body.startTime,
+          endTime: body.endTime,
+          slotDuration: body.slotDuration,
+          consultationFee: body.consultationFee,
+          isActive: body.isActive ?? true,
+        },
+      });
+
+      await generateScheduleSlots({
+        scheduleId: schedule.id,
+        startTime: schedule.startTime,
+        endTime: schedule.endTime,
+        slotDuration: schedule.slotDuration,
+        date: today,
+      });
+
+      const result = await prisma.clinicSchedule.findUnique({
+        where: {
+          id: schedule.id,
+        },
+        include: {
+          slots: {
+            orderBy: {
+              startTime: "asc",
+            },
+          },
+        },
+      });
+
+      return NextResponse.json({
+        data: result,
+      });
+    }
     // Generic create for all other models
     const created = await crud.create(validmodel as keyof typeof prisma, body);
 
@@ -188,17 +216,9 @@ export async function GET(
           },
 
           include: {
-            shifts: {
+            slots: {
               orderBy: {
-                createdAt: "asc",
-              },
-
-              include: {
-                slots: {
-                  orderBy: {
-                    startTime: "asc",
-                  },
-                },
+                startTime: "asc",
               },
             },
           },
@@ -208,11 +228,7 @@ export async function GET(
         labwork: true,
       },
       ClinicSchedule: {
-        shifts: {
-          include: {
-            slots: true,
-          },
-        },
+        slots: true,
       },
       LaboratoryWork: {
         clinic: true,
@@ -392,6 +408,34 @@ export async function PUT(
     console.log("DATA RECEIVED:", data);
     const updatedData = data;
 
+        if (validmodel === "Clinic") {
+      const {
+        services,
+        schedules,
+        documents,
+        doctorId,
+        id,
+        createdAt,
+        updatedAt,
+        ...clinicData
+      } = data;
+
+      const updatedClinic = await crud.update(
+        validmodel as any,
+        where,
+        clinicData,
+      );
+
+      if (Array.isArray(services)) {
+        await updateClinicServices(where.id, services);
+      }
+
+      return NextResponse.json({
+        success: true,
+        data: updatedClinic,
+      });
+    }
+
     if (model === "ClinicService") {
       const clinicId = data?.clinicId ?? where?.id ?? where?.clinicId;
       const serviceIds = Array.isArray(data)
@@ -408,18 +452,7 @@ export async function PUT(
       const updatedClinic = await updateClinicServices(clinicId, serviceIds);
 
       return NextResponse.json(updatedClinic);
-    }
-    if (validmodel === "ClinicSchedule") {
-      const scheduleId = where?.id;
-      const update = await updateClinicScheduleWithSlots(
-        scheduleId,
-        updatedData,
-      );
-
-      return NextResponse.json({
-        data: update,
-      });
-    }
+    }    
     if (validmodel === "Assistant") {
       // Update assistant details
       const assistant = await prisma.assistant.update({
@@ -482,14 +515,6 @@ export async function PUT(
 
       return NextResponse.json({
         data: assistant,
-      });
-    }
-
-    if (validmodel === "ClinicShift") {
-      const id = where?.id;
-      const update = updateShiftWithSlots(id, updatedData);
-      return NextResponse.json({
-        data: update,
       });
     }
     const updated = many
@@ -594,205 +619,3 @@ export async function DELETE(
     );
   }
 }
-
-// import { crud } from "@/src/lib/crud";
-// import { prisma } from "@/src/lib/dbconnection";
-// import ImageKit from "imagekit";
-// import { NextRequest, NextResponse } from "next/server";
-
-// // const allowedModels = ["DoctorDegree"];
-
-// const allowedModels: PrismaModels[] = ["doctor", "appointment", "DoctorDegree"];
-// // const allowedModels: PrismaModels[] = [""];
-
-// function validateModel(model: string): PrismaModels {
-//   if (!(model in prisma) || !allowedModels.includes(model as PrismaModels)) {
-//     throw new Error(`Model '${model}' is not allowed.`);
-//   }
-//   return model as PrismaModels;
-// }
-
-// export async function POST(
-//   req: NextRequest,
-//   { params }: { params: { model: string } },
-// ) {
-//   try {
-//     const { model } = params;
-//     const validModel = validateModel(model);
-//     const body = await req.json();
-//     console.log("POST body:---------", body);
-
-//     try {
-//       const created = await crud.create(validModel, body);
-//       return NextResponse.json({ data: created });
-//     } catch (err) {
-//       console.error("Doctor create failed:", err);
-//       return NextResponse.json(
-//         { error: "Failed to create doctor" },
-//         { status: 500 },
-//       );
-//     }
-//   } catch (error) {
-//     console.error("POST error:", error);
-//     return NextResponse.json({ message: "server error" }, { status: 500 });
-//   }
-// }
-
-// export async function GET(
-//   req: NextRequest,
-//   { params }: { params: { model: string } },
-// ) {
-//   try {
-//     const { model } = params;
-//     const validModel = validateModel(model);
-//     const url = new URL(req.url);
-
-//     const where: Record<string, unknown> = {};
-//     const include: Record<string, unknown> = {};
-//     const orderBy: Record<string, "asc" | "desc"> = {};
-
-//     const id = url.searchParams.get("id");
-//     if (id) where["id"] = id;
-
-//     const includeParam = url.searchParams.get("include");
-//     if (includeParam) {
-//       try {
-//         Object.assign(include, JSON.parse(includeParam));
-//       } catch {
-//         console.error("Invalid include JSON:", includeParam);
-//       }
-//     }
-
-//     const orderField = url.searchParams.get("orderbyField");
-//     const orderDir = url.searchParams.get("orderbyDirection");
-//     if (orderField && (orderDir === "asc" || orderDir === "desc")) {
-//       orderBy[orderField] = orderDir;
-//     } else {
-//       orderBy["id"] = "desc";
-//     }
-
-//     const many = !where["id"];
-//     const page = Number(url.searchParams.get("page") || 1);
-//     const limit = Number(url.searchParams.get("limit") || 8);
-//     const skip = many ? (page - 1) * limit : undefined;
-
-//     const result = many
-//       ? await prisma[validModel].findMany({
-//           where,
-//           include,
-//           orderBy,
-//           ...(skip !== undefined && { skip, take: limit }),
-//         })
-//       : await prisma[validModel].findUnique({ where, include });
-
-//     if (!result) return NextResponse.json({ data: null });
-
-//     if (many) {
-//       const total = await prisma[validModel].count({ where });
-//       return NextResponse.json({
-//         data: result,
-//         pagination: {
-//           total,
-//           page,
-//           limit,
-//           totalPages: Math.ceil(total / limit),
-//         },
-//       });
-//     }
-
-//     return NextResponse.json({ data: result });
-//   } catch (error) {
-//     console.error("GET error:", error);
-//     return NextResponse.json(
-//       { error: (error as Error).message },
-//       { status: 500 },
-//     );
-//   }
-// }
-
-// export async function PUT(
-//   req: NextRequest,
-//   { params }: { params: { model: string } },
-// ) {
-//   try {
-//     const { model } = params;
-//     const validModel = validateModel(model);
-//     const body = await req.json();
-//     const { where, data, many } = body;
-
-//     const updated = many
-//       ? await crud.updateMany(validModel, where, data)
-//       : await crud.update(validModel, where, data);
-
-//     return NextResponse.json(updated);
-//   } catch (error) {
-//     console.error("PUT error:", error);
-//     return NextResponse.json(
-//       { error: (error as Error).message },
-//       { status: 400 },
-//     );
-//   }
-// }
-
-// const imagekit = new ImageKit({
-//   publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
-//   privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
-//   urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
-// });
-
-// export async function DELETE(
-//   req: NextRequest,
-//   { params }: { params: { model: string } },
-// ) {
-//   try {
-//     const { model } = params;
-//     const validModel = validateModel(model);
-//     const body = await req.json().catch(() => ({}));
-//     const where = body?.where ?? {};
-
-//     if (!where?.id) {
-//       return NextResponse.json(
-//         { error: "Missing 'id' in request body" },
-//         { status: 400 },
-//       );
-//     }
-
-//     const entityMap: Record<string, { field: string; folder: string }> = {
-//       // Example:
-//       // Hospital: { field: "hospitalId", folder: "HOSPITAL" },
-//     };
-
-//     // if (entityMap[validModel]) {
-//     //   const { field, folder } = entityMap[validModel];
-
-//     //   const docs = await prisma.document.findMany({
-//     //     where: { [field]: where.id },
-//     //   });
-
-//     //   for (const doc of docs) {
-//     //     try {
-//     //       await imagekit.deleteFile(doc.fileId);
-//     //       await imagekit.purgeCache(doc.fileUrl);
-//     //       //  console.log("Deleted file:", doc.fileId);
-//     //     } catch (err) {
-//     //       console.error("Failed to delete ImageKit file:", doc.fileId);
-//     //     }
-//     //   }
-
-//     //   try {
-//     //     //  await imagekit.deleteFolder(`/wecurify/${folder}/${where.id}`);
-//     //   } catch (err) {
-//     //     console.error("Failed to delete folder");
-//     //   }
-//     // }
-
-//     const deleted = await crud.remove(validModel, where);
-//     return NextResponse.json({ data: deleted }, { status: 200 });
-//   } catch (error) {
-//     console.error("DELETE error:", error);
-//     return NextResponse.json(
-//       { error: (error as Error).message },
-//       { status: 400 },
-//     );
-//   }
-// }

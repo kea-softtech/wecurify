@@ -10,12 +10,11 @@ import {
   Spinner,
   Text,
   useDisclosure,
-  VStack,
 } from "@chakra-ui/react";
 import { useEffect, useMemo, useState } from "react";
 
 import { createAppointment, getClinicById } from "@/src/app/api/clinicapi";
-import { ClinicSlot, Schedule } from "../../interfaces/wecurify";
+import { Schedule } from "../../interfaces/wecurify";
 import BookingConfirmationModal from "./bookslotmodal";
 
 interface Props {
@@ -40,35 +39,25 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
 
   const [bookingLoading, setBookingLoading] = useState(false);
   const [weekOffset, setWeekOffset] = useState(0);
-  useEffect(() => {
-    fetchClinic();
-  }, []);
 
   const fetchClinic = async () => {
     try {
+      setLoading(true);
+
       const res = await getClinicById(clinicId);
 
       setClinic(res.data);
 
-      if (res.data?.schedules?.length) {
+      if (res.data.schedules?.length) {
         setSelectedDay(res.data.schedules[0]);
       }
-      if (res.data?.schedules?.length) {
-        const firstDate = availableDates?.[0];
-
-        if (firstDate) {
-          setSelectedDate(firstDate);
-        }
-      }
-    } catch (error) {
-      console.error(error);
     } finally {
       setLoading(false);
     }
   };
 
   const groupedShifts = useMemo(() => {
-    return selectedDate?.schedule?.shifts || [];
+    return selectedDate?.schedule?.slots || [];
   }, [selectedDate]);
 
   const next7Days = useMemo(() => {
@@ -132,7 +121,16 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
 
     return dates;
   }, [clinic]);
-
+  useEffect(() => {
+    if (availableDates.length > 0 && !selectedDate) {
+      setSelectedDate(availableDates[0]);
+    }
+  }, [availableDates, selectedDate]);
+  useEffect(() => {
+    if (clinicId) {
+      fetchClinic();
+    }
+  }, [clinicId]);
   const formatTime = (time: string) => {
     return new Date(time).toLocaleTimeString("en-IN", {
       hour: "2-digit",
@@ -176,7 +174,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
       </Flex>
     );
   }
-
+  const slots = selectedDate?.schedule?.slots ?? [];
   return (
     <>
       <Box
@@ -232,15 +230,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
           </Flex>
 
           {/* Date Strip */}
-          <SimpleGrid
-            columns={{
-              base: 2,
-              sm: 4,
-              md: 7,
-            }}
-            spacing={2}
-            mb={8}
-          >
+          <SimpleGrid columns={{ base: 2, sm: 4, md: 7 }} spacing={2} mb={8}>
             {next7Days.map((item) => {
               const isSelected =
                 selectedDate?.date.toDateString() === item.date.toDateString();
@@ -248,16 +238,14 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
               return (
                 <Box
                   key={item.date.toISOString()}
-                  p={2}
-                  borderRadius="xl"
+                  p={3}
+                  borderRadius="lg"
                   border="1px solid"
                   borderColor={isSelected ? "blue.500" : "gray.200"}
                   bg={isSelected ? "blue.500" : "white"}
-                  color={isSelected ? "white" : "inherit"}
+                  color={isSelected ? "white" : "black"}
                   cursor={item.isAvailable ? "pointer" : "not-allowed"}
                   opacity={item.isAvailable ? 1 : 0.5}
-                  textAlign="center"
-                  transition="all 0.2s"
                   onClick={() => {
                     if (!item.isAvailable) return;
 
@@ -269,75 +257,33 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
                     setSelectedSlot(null);
                   }}
                 >
-                  <Text fontSize="sm" fontWeight="600">
+                  <Text fontWeight="bold">
                     {item.date.toLocaleDateString("en-IN", {
                       weekday: "short",
                     })}
                   </Text>
 
-                  <Text fontSize="3xl" fontWeight="bold" my={1}>
-                    {item.date.getDate()}
-                  </Text>
+                  <Text fontSize="2xl">{item.date.getDate()}</Text>
 
-                  <Text fontSize="sm">
+                  <Text>
                     {item.date.toLocaleDateString("en-IN", {
                       month: "short",
                     })}
-                  </Text>
-
-                  <Text
-                    mt={2}
-                    fontSize="xs"
-                    color={
-                      isSelected
-                        ? "white"
-                        : item.isAvailable
-                          ? "green.500"
-                          : "red.400"
-                    }
-                  >
-                    {item.isAvailable ? "Available" : "Closed"}
                   </Text>
                 </Box>
               );
             })}
           </SimpleGrid>
 
-          {/* Slots */}
-          <VStack align="stretch" spacing={8}>
-            {groupedShifts.map((shift: any) => (
-              <Box key={shift.id}>
-                <Heading size="sm" mb={4}>
-                  {shift.shiftName}
-                </Heading>
-
-                <SimpleGrid
-                  columns={{
-                    base: 2,
-                    md: 4,
-                    lg: 6,
-                  }}
-                  spacing={3}
-                >
-                  {shift.slots
-                    ?.filter((slot: ClinicSlot) => !slot.isBooked)
-                    .map((slot: ClinicSlot) => (
-                      <Button
-                        key={slot.id}
-                        variant={
-                          selectedSlot?.id === slot.id ? "solid" : "outline"
-                        }
-                        colorScheme="blue"
-                        onClick={() => setSelectedSlot(slot)}
-                      >
-                        {formatTime(slot.startTime)}
-                      </Button>
-                    ))}
-                </SimpleGrid>
-              </Box>
-            ))}
-          </VStack>
-
+          <SimpleGrid columns={{ base: 2, md: 4, lg: 6 }} spacing={3}>
+            {slots
+              .filter((slot) => !slot.isBooked)
+              .map((slot) => (
+                <Button key={slot.id} onClick={() => setSelectedSlot(slot)}>
+                  {formatTime(slot.startTime)}
+                </Button>
+              ))}
+          </SimpleGrid>
           {/* Selected Slot */}
           {selectedSlot && (
             <Box

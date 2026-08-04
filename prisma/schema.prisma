@@ -94,35 +94,37 @@ model Clinic {
   @@index([doctorId], map: "clinics_doctorId_fkey")
   @@map("clinics")
 }
-
 model ClinicSchedule {
-  id        String        @id @default(cuid())
-  clinicId  String
-  dayOfWeek DayOfWeek
-  createdAt DateTime      @default(now())
-  updatedAt DateTime?     @updatedAt
-  clinic    Clinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  shifts    ClinicShift[]
+  id              String        @id @default(cuid())
+  clinicId        String
+  clinic          Clinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  dayOfWeek       DayOfWeek
+  startTime       String
+  endTime         String
+  slotDuration    Int
+  consultationFee Decimal?      @db.Decimal(10,2)
+  isActive        Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime?     @updatedAt
+  slots           ClinicSlots[]
 
   @@unique([clinicId, dayOfWeek])
   @@map("clinic_schedules")
 }
+model ClinicSlots {
+  id             String      @id @default(cuid())
+  scheduleId     String
+  schedule        ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  startTime      DateTime
+  endTime        DateTime
+  isBooked       Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime?    @updatedAt
+  appointments   Appointment[]
+  followup       FollowUp[]
+  @@unique([scheduleId, startTime])
 
-model ClinicShift {
-  id           String         @id @default(cuid())
-  scheduleId   String
-  shiftName    String?
-  startTime    String
-  endTime      String
-  slotDuration Int
-  isActive     Boolean        @default(true)
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime?      @updatedAt
-  schedule     ClinicSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
-  slots        ClinicSlots[]
-
-  @@index([scheduleId], map: "clinic_shifts_scheduleId_fkey")
-  @@map("clinic_shifts")
+  @@map("clinic_slots")
 }
 
 model ClinicService {
@@ -135,22 +137,6 @@ model ClinicService {
   @@unique([clinicId, serviceId])
   @@index([serviceId], map: "clinnic_services_serviceId_fkey")
   @@map("clinnic_services")
-}
-
-model ClinicSlots {
-  id           String        @id @default(cuid())
-  startTime    DateTime
-  endTime      DateTime
-  isBooked     Boolean       @default(false)
-  createdAt    DateTime      @default(now())
-  shiftId      String
-  updatedAt    DateTime?     @updatedAt
-  appointments Appointment[]
-  FollowUp     FollowUp[]
-  shift        ClinicShift   @relation(fields: [shiftId], references: [id], onDelete: Cascade)
-
-  @@unique([shiftId, startTime])
-  @@map("clinic_slots")
 }
 
 model doctors {

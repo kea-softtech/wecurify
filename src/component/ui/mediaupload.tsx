@@ -9,7 +9,6 @@ import {
   Heading,
   HStack,
   Input,
-  Select,
   Stack,
   useToast,
 } from "@chakra-ui/react";
@@ -77,17 +76,6 @@ export default function DocumentUpload({
       </Heading>
 
       <Stack direction={{ base: "column", md: "row" }} spacing={4} mb={4}>
-        {/* <FormControl>
-          <FormLabel>Document Type</FormLabel>
-          <Select value={docType} onChange={(e) => setDocType(e.target.value)}>
-            {docTypes.map((type) => (
-              <option key={type.value} value={type.value}>
-                {type.label}
-              </option>
-            ))}
-          </Select>
-        </FormControl> */}
-
         <FormControl>
           <FormLabel>Select File</FormLabel>
           <Input
