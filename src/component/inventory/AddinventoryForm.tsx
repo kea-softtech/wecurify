@@ -1,5 +1,6 @@
 "use client";
 
+import { getDocorClinics } from "@/src/app/api/clinicapi";
 import {
   createCategory,
   createInventory,
@@ -9,7 +10,6 @@ import {
   updateInventory,
 } from "@/src/app/api/inventoryapi";
 import { useInventory } from "@/src/hooks/useInventroy";
-import { getDocorClinics } from "@/src/app/api/clinicapi";
 import {
   inventorySchema,
   type InventoryFormValues,
@@ -29,10 +29,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import SearchableSelectField from "../common/SearchableSelectField";
+import type { Inventory } from "../interfaces/inventory";
 import type { ClinicPayload } from "../interfaces/wecurify";
 import DateFields from "./DateFields";
 import QuantityField from "./QuantityField";
-import type { Inventory } from "../interfaces/inventory";
 
 interface Props {
   doctorId: string;
@@ -47,6 +47,7 @@ export default function AddInventoryForm({
   inventory,
   isViewMode,
 }: Props) {
+  console.log("doctorId----------", doctorId);
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -104,16 +105,17 @@ export default function AddInventoryForm({
     const fetchClinics = async () => {
       try {
         const response = await getDocorClinics(doctorId);
+        console.log("Clinics fetched successfully:", response.data);
         setClinics(response.data || []);
       } catch (error) {
         console.error(error);
       }
     };
-
     if (doctorId) {
       fetchClinics();
     }
   }, [doctorId]);
+
   const onSubmit = async (data: InventoryFormValues) => {
     try {
       setLoading(true);

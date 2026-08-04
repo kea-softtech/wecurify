@@ -262,6 +262,16 @@ model AccessModule {
 
   @@map("accessModules")
 }
+model assistantModule {
+  id            String       @id @default(cuid())
+  assistantId   String
+  moduleId      String
+  assistant     Assistant    @relation(fields: [assistantId], references: [id], onDelete: Cascade)
+  accessModules AccessModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([assistantId, moduleId])
+  @@index([moduleId], map: "assistantModule_moduleId_fkey")
+}
 
 model DoctorEducation {
   id               String         @id @default(cuid())
@@ -422,7 +432,8 @@ model LaboratoryWork {
   lab          Laboratory @relation(fields: [labId], references: [id], onDelete: Cascade)
   patient      Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
   work         Work       @relation(fields: [workId], references: [id], onDelete: Cascade)
-
+  consultationId String?
+  consultation   Consultation? @relation(fields: [consultationId], references: [id])
   @@index([workId, labId, clinicId])
   @@index([clinicId], map: "laboratory_work_clinicId_fkey")
   @@index([labId], map: "laboratory_work_labId_fkey")
@@ -457,16 +468,6 @@ model Appointment {
   @@map("Appointment")
 }
 
-model assistantModule {
-  id            String       @id @default(cuid())
-  assistantId   String
-  moduleId      String
-  assistant     Assistant    @relation(fields: [assistantId], references: [id], onDelete: Cascade)
-  accessModules AccessModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-
-  @@unique([assistantId, moduleId])
-  @@index([moduleId], map: "assistantModule_moduleId_fkey")
-}
 
 model Consultation {
   id                    String                  @id @default(cuid())
@@ -474,12 +475,13 @@ model Consultation {
   createdAt             DateTime                @default(now())
   updatedAt             DateTime                 @updatedAt
   appointment           Appointment             @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  medicines              ConsultationMedicine[]
-  symptoms               ConsultationSymptom[]
-  tests                   ConsultationTest[]
-  treatment               ConsultationTreatment[]
+  medicines             ConsultationMedicine[]
+  symptoms              ConsultationSymptom[]
+  tests                 ConsultationTest[]
+  laboratoryWorks       LaboratoryWork[]
+  treatment             ConsultationTreatment[]
   preMedication         Premedication?
-  document            Document[]
+  document              Document[]
 
   @@index([appointmentId])
 }

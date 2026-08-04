@@ -99,7 +99,7 @@ export async function POST(
       });
 
       if (body.moduleIds?.length) {
-        await prisma.assistant.createMany({
+        await prisma.assistantModule.createMany({
           data: body.moduleIds.map((moduleId: string) => ({
             assistantId: assistant.id,
             moduleId,
@@ -364,7 +364,14 @@ export async function GET(
         },
       });
     }
-
+    if (!many && validmodel === "Assistant" && result) {
+      return NextResponse.json({
+        data: {
+          ...result,
+          moduleIds: result.assistantModule.map((item: any) => item.moduleId),
+        },
+      });
+    }
     return NextResponse.json({ data: result });
   } catch (error) {
     console.error(" GET ERROR:", error);
@@ -413,6 +420,71 @@ export async function PUT(
         data: update,
       });
     }
+    if (validmodel === "Assistant") {
+      // Update assistant details
+      const assistant = await prisma.assistant.update({
+        where: {
+          id: where.id,
+        },
+        data: {
+          username: updatedData.username,
+          email: updatedData.email,
+          mobile: updatedData.mobile,
+          ...(updatedData.password ? { password: updatedData.password } : {}),
+        },
+      });
+
+      // Existing module mappings
+      const existingModules = await prisma.assistantModule.findMany({
+        where: {
+          assistantId: where.id,
+        },
+        select: {
+          moduleId: true,
+        },
+      });
+
+      const existingIds = existingModules.map((item) => item.moduleId);
+      const selectedIds = updatedData.moduleIds || [];
+
+      // Modules to add
+      const modulesToAdd = selectedIds.filter(
+        (id: string) => !existingIds.includes(id),
+      );
+
+      // Modules to remove
+      const modulesToRemove = existingIds.filter(
+        (id: string) => !selectedIds.includes(id),
+      );
+
+      // Insert new modules
+      if (modulesToAdd.length > 0) {
+        await prisma.assistantModule.createMany({
+          data: modulesToAdd.map((moduleId: string) => ({
+            assistantId: where.id,
+            moduleId,
+          })),
+          skipDuplicates: true,
+        });
+      }
+
+      // Delete unchecked modules
+      if (modulesToRemove.length > 0) {
+        await prisma.assistantModule.deleteMany({
+          where: {
+            assistantId: where.id,
+            moduleId: {
+              in: modulesToRemove,
+            },
+          },
+        });
+      }
+
+      return NextResponse.json({
+        data: assistant,
+      });
+    }
+
     if (validmodel === "ClinicShift") {
       const id = where?.id;
       const update = updateShiftWithSlots(id, updatedData);
@@ -425,9 +497,17 @@ export async function PUT(
       : await crud.update(validmodel as any, where, updatedData);
 
     return NextResponse.json(updated);
-  } catch (error) {
+  } catch (error: any) {
     console.error("PUT error:", error);
-    return NextResponse.json({ message: "PUT failed" }, { status: 400 });
+    return NextResponse.json(
+      {
+        message: error.message,
+        error: String(error),
+      },
+      { status: 500 },
+    );
+
+    // return NextResponse.json({ message: "PUT failed" }, { status: 400 });
   }
 }
 
@@ -491,7 +571,17 @@ export async function DELETE(
         console.error("Failed to delete folder");
       }
     }
+    if (validModel === "Assistant") {
+      const deleted = await prisma.assistant.delete({
+        where: {
+          id: where.id,
+        },
+      });
 
+      return NextResponse.json({
+        data: deleted,
+      });
+    }
     const deleted = await crud.remove(validModel as any, where);
 
     return NextResponse.json({ data: deleted }, { status: 200 });

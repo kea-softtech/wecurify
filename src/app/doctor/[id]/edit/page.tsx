@@ -10,7 +10,7 @@ import {
   Tab,
   TabPanel,
 } from "@chakra-ui/react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import DoctorDetails from "@/src/doctor/adddetails";
 import MedicineList from "@/src/component/lists/medicinelist";
 import TreatmentList from "@/src/component/lists/treatmentlist";

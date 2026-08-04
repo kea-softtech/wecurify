@@ -43,7 +43,6 @@ export default function Inventory() {
         },
       ],
     });
-
     getInward();
   }, []);
 
@@ -73,7 +72,6 @@ export default function Inventory() {
       <InventoryTable
         doctorId={doctorId}
         inventory={inventory}
-        // loading={loading}
         onView={handleView}
         onEdit={handleEdit}
         onDelete={handleDelete}
@@ -92,6 +90,4 @@ export default function Inventory() {
     </>
   );
 }
-function getInward() {
-  throw new Error("Function not implemented.");
-}
+

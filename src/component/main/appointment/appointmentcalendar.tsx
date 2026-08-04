@@ -1,5 +1,6 @@
 "use client";
 
+import { getDoctorAppointments } from "@/src/app/api/clinicapi";
 import {
   Accordion,
   AccordionButton,
@@ -12,13 +13,12 @@ import {
   Spinner,
   Text,
 } from "@chakra-ui/react";
+import dayjs from "dayjs";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
-import dayjs from "dayjs";
-import { getDoctorAppointments } from "@/src/app/api/clinicapi";
 import "../appointment/calendar.css";
-import { useRouter } from "next/navigation";
 
 interface Appointment {
   id: string;
@@ -45,16 +45,17 @@ interface Props {
 }
 
 export default function DoctorAppointmentCalendar({ doctorId }: Props) {
+  console.log("doctorId in DoctorAppointmentCalendar======>>", doctorId);
   const [loading, setLoading] = useState(true);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const router = useRouter();
+
   const fetchAppointments = async () => {
     try {
       setLoading(true);
-
       const res = await getDoctorAppointments(doctorId);
-
+      console.log("res in DoctorAppointmentCalendar======>>", res.data);
       setAppointments(res?.data || []);
     } catch (error) {
       console.log(error);
