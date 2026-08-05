@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaUser } from "react-icons/fa";
 import {
+  deleteAssistant,
   getAssistantsByDoctorId,
   type CreateAssistant,
 } from "../../app/api/assistantapi";
@@ -36,106 +37,136 @@ export default function AssistantList({ doctorId }: AssistantListProps) {
   useEffect(() => {
     const fetchAssistants = async () => {
       const data = await getAssistantsByDoctorId(doctorId);
-      console.log(data.data);
       setAssistants(data.data);
     };
 
     fetchAssistants();
   }, [doctorId]);
+  const handleDelete = async (id: string) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this assistant?",
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await deleteAssistant(id);
+
+      setAssistants((prev) => prev.filter((item) => item.id !== id));
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
-    // <Box p={6}>
-    //   <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={5}>
-    //     {assistants.map((assistant) => (
-    //       <Box
-    //         key={assistant.id}
-    //         border="1px solid"
-    //         borderColor="gray.200"
-    //         borderRadius="md"
-    //         p={5}
-    //       >
-    //         <Text fontWeight="bold">{assistant.username}</Text>
-    //         <Text mt={2}>{assistant.email}</Text>
-    //         <Text mt={2}>{assistant.mobile}</Text>
-
-    //         <Flex justify="flex-end" gap={3} mt={5}>
-    //           <Button backgroundColor="app.primary" color="app.color">
-    //             Edit
-    //           </Button>
-    //           <Button variant="outline">Delete</Button>
-    //         </Flex>
-    //       </Box>
-    //     ))}
-    //   </SimpleGrid>
-    // </Box>
     <Box p={6}>
-      <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
-        {assistants.map((assistant) => (
-          <Box
-            key={assistant.id}
-            bg="white"
-            border="1px solid"
-            borderColor="gray.200"
-            borderRadius="lg"
-            overflow="hidden"
-            boxShadow="sm"
-            _hover={{
-              boxShadow: "md",
-              transform: "translateY(-2px)",
-            }}
-            transition="all .2s"
-          >
-            {/* Card Body */}
-            <Box p={5}>
-              <Flex align="center" mb={3}>
-                <Icon as={FaUser} color="app.primary" mr={2} />
-                <Text fontWeight="bold" fontSize="lg">
-                  {assistant.username}
+      {assistants.length === 0 ? (
+        <Flex justify="center" align="center" h="300px">
+          <Text fontSize="lg" color="gray.500" fontWeight="medium">
+            No assistants available.
+          </Text>
+        </Flex>
+      ) : (
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
+          {assistants.map((assistant) => (
+            <Box
+              key={assistant.id}
+              bg="white"
+              borderRadius="xl"
+              overflow="hidden"
+              border="1px solid"
+              borderColor="gray.200"
+              boxShadow="sm"
+              transition=".25s"
+              _hover={{
+                boxShadow: "xl",
+                transform: "translateY(-4px)",
+              }}
+            >
+              <Box p={6}>
+                <Flex align="center" mb={5}>
+                  <Flex
+                    w="50px"
+                    h="50px"
+                    borderRadius="full"
+                    bg="blue.50"
+                    align="center"
+                    justify="center"
+                    mr={4}
+                  >
+                    <Icon as={FaUser} color="app.primary" boxSize={5} />
+                  </Flex>
+
+                  <Box>
+                    <Text fontWeight="700" fontSize="lg">
+                      {assistant.username}
+                    </Text>
+
+                    <Text fontSize="sm" color="gray.500">
+                      Assistant
+                    </Text>
+                  </Box>
+                </Flex>
+
+                <Flex align="center" mb={3}>
+                  <EmailIcon color="gray.500" mr={3} />
+                  <Text fontSize="sm" color="gray.600">
+                    {assistant.email || "No Email"}
+                  </Text>
+                </Flex>
+
+                <Flex align="center">
+                  <PhoneIcon color="gray.500" mr={3} />
+                  <Text fontSize="sm" color="gray.600">
+                    {assistant.mobile}
+                  </Text>
+                </Flex>
+              </Box>
+
+              <Flex
+                justify="space-between"
+                align="center"
+                px={6}
+                py={4}
+                bg="gray.50"
+                borderTop="1px solid"
+                borderColor="gray.100"
+              >
+                <Text fontSize="xs" color="gray.500">
+                  Assistant Account
                 </Text>
-              </Flex>
 
-              <Flex align="center" mb={2}>
-                <EmailIcon color="app.primary" mr={2} />
-                <Text color="gray.600">{assistant.email || "N/A"}</Text>
-              </Flex>
+                <Flex gap={2}>
+                  <Button
+                    size="sm"
+                    bg="app.primary"
+                    color="white"
+                    _hover={{
+                      bg: "#1E40AF",
+                    }}
+                    onClick={() =>
+                      router.push(
+                        `/doctor/${doctorId}/assistant/edit/${assistant.id}`,
+                      )
+                    }
+                  >
+                    Edit
+                  </Button>
 
-              <Flex align="center">
-                <PhoneIcon color="app.primary" mr={2} />
-                <Text color="gray.600">{assistant.mobile}</Text>
+                  <Button
+                    size="sm"
+                    colorScheme="red"
+                    variant="outline"
+                    onClick={() => handleDelete(assistant.id!)}
+                  >
+                    Delete
+                  </Button>
+                </Flex>
               </Flex>
             </Box>
-
-            {/* Footer */}
-            <Flex
-              justify="flex-end"
-              gap={3}
-              px={5}
-              py={4}
-              borderTop="1px solid"
-              borderColor="gray.100"
-            >
-              <Button
-                size="sm"
-                bg="app.primary"
-                color="white"
-                _hover={{ opacity: 0.9 }}
-              >
-                Edit
-              </Button>
-
-              <Button
-                size="sm"
-                variant="outline"
-                color="app.primary"
-                borderColor="app.primary"
-                _hover={{ opacity: 0.9 }}
-              >
-                Delete
-              </Button>
-            </Flex>
-          </Box>
-        ))}
-      </SimpleGrid>
+          ))}
+        </SimpleGrid>
+      )}
     </Box>
   );
 }

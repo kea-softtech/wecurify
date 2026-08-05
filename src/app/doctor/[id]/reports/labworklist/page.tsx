@@ -38,6 +38,7 @@ export default function LaboratoryWork() {
       try {
         setLoading(true);
         const response = await getDoctorLaboratoryWork(doctorId);
+        console.log("Laboratory work fetched successfully:", response.data);
         setLaboratoryWork(response.data);
       } catch (error) {
         console.error(error);
@@ -101,6 +102,7 @@ export default function LaboratoryWork() {
       console.log(error);
     }
   };
+  
   return (
     <Box p={5}>
       <LaboratoryFilterForLab
