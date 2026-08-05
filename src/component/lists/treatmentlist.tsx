@@ -68,6 +68,10 @@ const TreatmentList = ({ docId }: props) => {
         doctorId={docId}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
+        onSuccess={() => {
+          fetch();
+          setIsOpen(false);
+        }}
       />
     </>
   );

@@ -15,7 +15,12 @@ export interface Docs {
   fileId: string;
   fileName: string;
 }
-
+export interface consultationSymptom {
+  consultaionId: string;
+  id: string;
+  symptomId: string;
+  symptom: SymptomIB;
+}
 export interface Work {
   id?: string;
   workType: string;

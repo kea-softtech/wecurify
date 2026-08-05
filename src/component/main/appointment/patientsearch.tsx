@@ -58,7 +58,6 @@ export default function PatientSearch({ doctorId }: Props) {
     <Box maxW="900px" mx="auto" p={6}>
       <VStack align="stretch" spacing={6}>
         <Heading size="md">Search Patient</Heading>
-
         <InputGroup>
           <InputLeftElement>
             <SearchIcon />

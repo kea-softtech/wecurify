@@ -1,30 +1,77 @@
 "use client";
-import React, { useState } from "react";
+
+import {
+  createConsultationSymptom,
+  deleteConsultationSymptom,
+  getConsultationSymptom,
+} from "@/src/app/api/consultationapi";
+import { getSymptom, insertSymptom } from "@/src/app/api/treatmentapi";
+import { ConsultationSymptom } from "@/src/generated/prisma/client";
+import { AddIcon, CloseIcon } from "@chakra-ui/icons";
 import {
   Box,
+  Button,
   Grid,
   GridItem,
-  Select,
-  Input,
-  Button,
-  Text,
-  IconButton,
-  VStack,
   HStack,
+  IconButton,
+  Input,
+  Select,
+  Text,
+  VStack,
 } from "@chakra-ui/react";
-import { AddIcon, CloseIcon } from "@chakra-ui/icons";
+import { useEffect, useState } from "react";
+import type { SymptomIB } from "../../interfaces/wecurify";
 
-const Symptoms = () => {
+interface props {
+  consultationId?: string;
+}
+const Symptoms = ({ consultationId }: props) => {
+  console.log("---------in sysmptoms tab");
+  console.log(consultationId);
+  const [symptoms, setSymptoms] = useState<SymptomIB[]>([]);
   const [selected, setSelected] = useState("");
   const [customInputs, setCustomInputs] = useState<string[]>([]);
-  const [symptomsList, setSymptomsList] = useState<string[]>([
-    "Vomiting",
-    "Tick Bite",
-    "Toe Pain",
-  ]);
+  const [selectedSymptoms, setSelectedSymptoms] = useState<SymptomIB[]>([]);
+  const [consultationSymptoms, setConsultationSymptoms] = useState<
+    ConsultationSymptom[]
+  >([]);
+
+  const fetchConsultationSymptoms = async () => {
+    if (!consultationId) return;
+    const res = await getConsultationSymptom(consultationId);
+    console.log("getConsultationSymptomres:", res.data);
+    setConsultationSymptoms(res.data);
+
+    setSelectedSymptoms(
+      res.data.map((item: any) => ({
+        id: item.symptoms.id,
+        name: item.symptoms.name,
+      })),
+    );
+  };
+
+  useEffect(() => {
+    if (consultationId) {
+      fetchConsultationSymptoms();
+    }
+  }, [consultationId]);
+  const fetchSymptoms = async () => {
+    try {
+      const res = await getSymptom();
+      console.log("Symptoms:", res.data);
+      setSymptoms(res.data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchSymptoms();
+  }, []);
 
   const handleAddField = () => {
-    setCustomInputs([...customInputs, ""]);
+    setCustomInputs((prev) => [...prev, ""]);
   };
 
   const handleInputChange = (value: string, index: number) => {
@@ -34,94 +81,161 @@ const Symptoms = () => {
   };
 
   const handleRemoveField = (index: number) => {
-    const updated = customInputs.filter((_, i) => i !== index);
-    setCustomInputs(updated);
+    setCustomInputs((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSave = () => {
-    const newSymptoms = [
-      ...(selected ? [selected] : []),
-      ...customInputs.filter((s) => s.trim() !== ""),
-    ];
+  const handleSave = async () => {
+    try {
+      const createdSymptoms = await Promise.all(
+        customInputs
+          .map((v) => v.trim())
+          .filter(Boolean)
+          .map(async (name) => {
+            const res = await insertSymptom({ name });
+            return res.data;
+          }),
+      );
 
-    setSymptomsList([...symptomsList, ...newSymptoms]);
-    setSelected("");
-    setCustomInputs([]);
+      const allSelected = [...selectedSymptoms, ...createdSymptoms];
+
+      for (const symptom of allSelected) {
+        const exists = consultationSymptoms.some(
+          (item) => item.symptomId === symptom.id,
+        );
+
+        if (!exists) {
+          await createConsultationSymptom({
+            consultationId: consultationId!,
+            symptomId: symptom.id,
+          });
+        }
+      }
+
+      for (const item of consultationSymptoms) {
+        const stillExists = allSelected.some(
+          (symptom) => symptom.id === item.symptomId,
+        );
+
+        if (!stillExists) {
+          await deleteConsultationSymptom(item.id);
+        }
+      }
+
+      await fetchConsultationSymptoms();
+      await fetchSymptoms();
+
+      setCustomInputs([]);
+      setSelected("");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
-    <>
-      <Box>
-        <Grid templateColumns="repeat(2, 1fr)" gap={10}>
-          {/* LEFT SIDE */}
-          <GridItem>
-            <Text mb={2}>Choose Symptoms</Text>
+    <Box>
+      <Grid templateColumns="repeat(2,1fr)" gap={10}>
+        <GridItem>
+          <Text mb={2}>Choose Symptoms</Text>
 
-            <HStack align="center" mb={4}>
-              <Select
-                placeholder="Choose a Symptoms"
-                value={selected}
-                onChange={(e) => setSelected(e.target.value)}
-              >
-                <option value="Fever">Fever</option>
-                <option value="Cold">Cold</option>
-                <option value="Headache">Headache</option>
-              </Select>
+          <HStack align="start" mb={4}>
+            <Select
+              placeholder="Choose Symptom"
+              value={selected}
+              onChange={(e) => {
+                const symptom = symptoms.find((s) => s.id === e.target.value);
 
-              <IconButton
-                aria-label="add"
-                icon={<AddIcon />}
-                onClick={handleAddField}
-                colorScheme="blue"
-                variant="ghost"
-              />
-            </HStack>
+                if (!symptom?.id) return;
 
-            {/* Dynamic Inputs (Shown after + click) */}
-            <VStack spacing={3} align="stretch">
-              {customInputs.map((val, index) => (
-                <HStack key={index}>
-                  <Input
-                    placeholder="Enter your symptoms"
-                    value={val}
-                    onChange={(e) => handleInputChange(e.target.value, index)}
-                  />
-                  <IconButton
-                    aria-label="remove"
-                    icon={<CloseIcon />}
-                    size="sm"
-                    colorScheme="blue"
-                    variant="ghost"
-                    onClick={() => handleRemoveField(index)}
-                  />
-                </HStack>
+                setSelected(symptom.id);
+
+                if (!selectedSymptoms.some((item) => item.id === symptom.id)) {
+                  setSelectedSymptoms((prev) => [...prev, symptom]);
+                }
+              }}
+            >
+              {symptoms.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
               ))}
-            </VStack>
-          </GridItem>
+            </Select>
 
-          {/* RIGHT SIDE */}
-          {/* <GridItem>
-          <Text fontWeight="semibold" mb={2}>
-            List of Symptoms
-          </Text>
+            <IconButton
+              aria-label="Add"
+              icon={<AddIcon />}
+              colorScheme="blue"
+              variant="ghost"
+              onClick={handleAddField}
+            />
+          </HStack>
 
-          <VStack align="start" spacing={1}>
-            {symptomsList.map((symptom, i) => (
-              <Text key={i}>{symptom}</Text>
+          <VStack align="stretch" spacing={3}>
+            {customInputs.map((value, index) => (
+              <HStack key={index}>
+                <Input
+                  placeholder="Enter Symptom"
+                  value={value}
+                  onChange={(e) => handleInputChange(e.target.value, index)}
+                />
+
+                <IconButton
+                  aria-label="Remove"
+                  icon={<CloseIcon />}
+                  size="sm"
+                  colorScheme="red"
+                  variant="ghost"
+                  onClick={() => handleRemoveField(index)}
+                />
+              </HStack>
             ))}
           </VStack>
-        </GridItem> */}
-        </Grid>
+        </GridItem>
 
-        {/* ACTIONS */}
-        <Box mt={6} display="flex" justifyContent="flex-end" gap={3}>
-          <Button colorScheme="blue" onClick={handleSave}>
-            Save Symptom
-          </Button>
-          <Button variant="outline">Next</Button>
-        </Box>
+        {/* RIGHT */}
+
+        <GridItem>
+          <Text fontWeight="bold" mb={3}>
+            Selected Symptoms
+          </Text>
+
+          <VStack align="stretch" spacing={2}>
+            {selectedSymptoms.map((item, index) => (
+              <HStack
+                key={index}
+                justify="space-between"
+                border="1px solid"
+                borderColor="gray.200"
+                p={2}
+                borderRadius="md"
+              >
+                <Text>{item.name}</Text>
+
+                <IconButton
+                  aria-label="Delete"
+                  icon={<CloseIcon />}
+                  size="xs"
+                  colorScheme="red"
+                  variant="ghost"
+                  onClick={() =>
+                    setSelectedSymptoms((prev) =>
+                      prev.filter((_, i) => i !== index),
+                    )
+                  }
+                />
+              </HStack>
+            ))}
+          </VStack>
+        </GridItem>
+      </Grid>
+
+      <Box mt={6} display="flex" justifyContent="flex-end" gap={3}>
+        <Button colorScheme="blue" onClick={handleSave}>
+          Save Symptom
+        </Button>
+
+        <Button variant="outline">Next</Button>
       </Box>
-    </>
+    </Box>
   );
 };
 

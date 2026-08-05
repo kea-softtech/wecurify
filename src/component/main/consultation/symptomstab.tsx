@@ -21,21 +21,18 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import type { SymptomIB } from "../../interfaces/wecurify";
+import type { consultationSymptom, SymptomIB } from "../../interfaces/wecurify";
 
 interface props {
   consultationId?: string;
 }
 const Symptoms = ({ consultationId }: props) => {
-
-  console.log("---------in sysmptoms tab");
-  console.log(consultationId)
   const [symptoms, setSymptoms] = useState<SymptomIB[]>([]);
   const [selected, setSelected] = useState("");
   const [customInputs, setCustomInputs] = useState<string[]>([]);
   const [selectedSymptoms, setSelectedSymptoms] = useState<SymptomIB[]>([]);
   const [consultationSymptoms, setConsultationSymptoms] = useState<
-    ConsultationSymptom[]
+    consultationSymptom[]
   >([]);
 
   const fetchConsultationSymptoms = async () => {
@@ -45,9 +42,9 @@ const Symptoms = ({ consultationId }: props) => {
     setConsultationSymptoms(res.data);
 
     setSelectedSymptoms(
-      res.data.map((item: any) => ({
-        id: item.symptoms.id,
-        name: item.symptoms.name,
+      res.data.map((item: consultationSymptom) => ({
+        id: item.symptom.id,
+        name: item.symptom.name,
       })),
     );
   };
