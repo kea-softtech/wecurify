@@ -1,4 +1,3 @@
- 
 "use client";
 import { createTreatment } from "@/src/app/api/doctorapi";
 import {
@@ -21,12 +20,14 @@ interface TreatmentModalProps {
   isOpen: boolean;
   onClose: () => void;
   doctorId: string;
+  onSuccess: () => void;
 }
 
 export default function TreatmentModal({
   isOpen,
   onClose,
   doctorId,
+  onSuccess,
 }: TreatmentModalProps) {
   const [treatment, setTreatment] = useState({
     name: "",
@@ -59,7 +60,7 @@ export default function TreatmentModal({
         name: "",
         fees: "",
       });
-
+      onSuccess();
       onClose();
     } catch (error) {
       console.error("Error saving treatment:", error);

@@ -34,10 +34,11 @@ export default function AppointmentsHistoryPage() {
   const [clinic, setClinic] = useState<ClinicPayload[]>([]);
   const [apt, setApt] = useState<AppointmentIB[]>([]);
   const router = useRouter();
-  const [selectedStatus, setSelectedStatus] = useState("ONGOING");
+  const [selectedStatus, setSelectedStatus] = useState("INPROGRESS");
+  console.log("selectedStatus-------", selectedStatus);
   const [selectedClinic, setSelectedClinic] = useState("");
-  const { setHeader } = useHeader();
-  const statuses = [
+  // const { setHeader } = useHeader();
+  const status = [
     { label: "INPROGRESS", value: "IN_PROGRESS" },
     { label: "INCOMPLETE", value: "INCOMPLETE" },
     { label: "DUE PAYMENTS", value: "DUEPAYMENT" },
@@ -124,8 +125,8 @@ export default function AppointmentsHistoryPage() {
         {/* <Sidebar doctorId={doctorId} /> */}
         <Box flex="1" p={6}>
           <Tabs
-            index={statuses.findIndex((s) => s.value === selectedStatus)}
-            onChange={(index) => setSelectedStatus(statuses[index].value)}
+            index={status.findIndex((s) => s.value === selectedStatus)}
+            onChange={(index) => setSelectedStatus(status[index].value)}
             variant="enclosed"
           >
             <TabList>
@@ -186,6 +187,7 @@ export default function AppointmentsHistoryPage() {
                     )
                   }
                   OnDelete={() => handleDelete(a.id)}
+                  status={selectedStatus}
                 />
               ))}
             </SimpleGrid>

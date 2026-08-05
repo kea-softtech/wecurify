@@ -19,8 +19,12 @@ import {
   createConsultationMedicine,
   getConsultationMedicine,
 } from "@/src/app/api/consultationapi";
-import { ConsultationMedicineIB, MedicineItem } from "../../constants/wecurify";
+
 import DataTable from "../../ui/table";
+import {
+  ConsultationMedicineIB,
+  MedicineItem,
+} from "../../interfaces/wecurify";
 
 interface Props {
   doctorId: string;
@@ -30,7 +34,7 @@ interface Props {
 export default function MedicinesTab({ doctorId, consultationId }: Props) {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
-  console.log("doctorId, consultationId",doctorId, consultationId)
+  console.log("doctorId, consultationId", doctorId, consultationId);
   const [medicineList, setMedicineList] = useState<MedicineItem[]>([]);
   const [data, setData] = useState<ConsultationMedicineIB[]>([]);
   const [loading, setLoading] = useState(true);

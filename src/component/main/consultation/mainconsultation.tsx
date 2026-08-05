@@ -1,4 +1,13 @@
-import { Box, Tab, TabList, TabPanel, TabPanels, Tabs } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+  useDisclosure,
+} from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import FollowUpTab from "./followuptab";
@@ -13,6 +22,7 @@ import Symptoms from "./symptomstab";
 import TreatmentTab from "./treatmenttab";
 import TestTab from "./testtab";
 import PremedicationTab from "./premedicationtab";
+import PaymentModal from "./paymentmodal";
 
 interface props {
   clinicId: string;
@@ -28,6 +38,8 @@ const ConsultationContainer = ({
   const router = useRouter();
   const doctorId = params?.id as string;
   const [tabValue, setTabValue] = useState(0);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [fee, setFee] = useState(0);
   const [apt, setapt] = useState<Appointment>();
   const handleChange = (index: number) => {
     setTabValue(index);
@@ -38,6 +50,11 @@ const ConsultationContainer = ({
       try {
         const res = await getAppointmetById(appointmentId!);
         setapt(res.data);
+        setFee(res?.data?.slot?.schedule?.consultationFee);
+        // console.log(
+        //   "slot-----------",
+        //   res?.data?.slot?.schedule?.consultationFee,
+        // );
       } catch (error) {
         console.log(error);
       }
@@ -111,14 +128,30 @@ const ConsultationContainer = ({
             </TabPanel>
             <TabPanel>
               {apt ? (
-                <PDFViewer width="100%" height="800">
-                  <PrescriptionPDF appointment={apt} />
-                </PDFViewer>
+                <>
+                  <Button colorScheme="green" onClick={onOpen} mb={4}>
+                    Pay Now
+                  </Button>
+                  <PDFViewer width="100%" height="800">
+                    <PrescriptionPDF appointment={apt} />
+                  </PDFViewer>
+                </>
               ) : null}
             </TabPanel>
           </TabPanels>
         </Tabs>
       </Box>
+
+      <PaymentModal
+        isOpen={isOpen}
+        onClose={onClose}
+        consultationFee={fee}
+        appointmentId={appointmentId!}
+        consultationId={consultationId!}
+        onCashPayment={(amount, extraFee) => {
+          console.log("Cash", amount, extraFee);
+        }}
+      />
     </>
   );
 };

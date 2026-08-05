@@ -52,6 +52,7 @@ const allowedModels = [
   "ConsultationTest",
   "LabTest",
   "Symptom",
+  "Payment",
 ];
 
 function validateModel(model: string) {
@@ -243,7 +244,11 @@ export async function GET(
           },
         },
         doctor: true,
-        slot: true,
+        slot: {
+          include: {
+            schedule: true,
+          },
+        },
         patient: true,
         followup: {
           include: {

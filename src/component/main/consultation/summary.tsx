@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import type { Appointment } from "../../interfaces/summary";
+import PaymentModal from "./paymentmodal";
 
 const styles = StyleSheet.create({
   page: {

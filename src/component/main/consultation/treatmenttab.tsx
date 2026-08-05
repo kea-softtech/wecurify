@@ -4,7 +4,10 @@ import { getConsultationTreatment } from "@/src/app/api/consultationapi";
 import { useDisclosure } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import DataTable from "../../ui/table";
-import { formatDate, type ConsultationTreatmentIB } from "../../interfaces/wecurify";
+import {
+  formatDate,
+  type ConsultationTreatmentIB,
+} from "../../interfaces/wecurify";
 import AddTreatmentModal from "./addtreatmentmodal";
 
 interface props {
@@ -22,7 +25,7 @@ export default function TreatmentTab({ doctorId, consultationId }: props) {
     try {
       setLoading(true);
       const res = await getConsultationTreatment(consultationId);
-
+      console.log("res", res.data);
       const formattedData = res.data.map(
         (treatment: ConsultationTreatmentIB) => ({
           ...treatment,

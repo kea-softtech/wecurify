@@ -45,7 +45,7 @@ const MedicineList = ({ docId }: props) => {
         status: "success",
         position: "top-right",
       });
-      fetch;
+      await fetch();
     } catch (error) {
       console.log(error);
     }
@@ -69,6 +69,10 @@ const MedicineList = ({ docId }: props) => {
         doctorId={docId}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
+        onSuccess={() => {
+          fetch();
+          setIsOpen(false);
+        }}
       />
     </>
   );
