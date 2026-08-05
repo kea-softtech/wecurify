@@ -1,8 +1,10 @@
 import type {
+  AppointmentStatus,
   DoctorDegree,
   doctors,
   LabTest,
   Medicine,
+  PaymentStatus,
   specialization,
   Symptom,
 } from "@/src/generated/prisma/client";
@@ -533,4 +535,18 @@ export interface ConsultationMedicineIB {
   duration: string;
   instructions: string;
   medicine?: MedicineIB;
+}
+
+export interface CashPayload {
+  paidAmount: number;
+  extraFee: number;
+  totalAmount: number;
+  paymentMethod: "CASH";
+  paymentStatus: PaymentStatus;
+  status: AppointmentStatus;
+  doctorId: string;
+  clinicId: string;
+  consultationId: string;
+  patientId: string;
+  appointmentId: string;
 }

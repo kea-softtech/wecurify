@@ -121,7 +121,6 @@ export default function AppointmentsHistoryPage() {
     <Flex minH="100vh" direction="column">
       <Flex flex="1">
         {" "}
-        hh
         {/* <Sidebar doctorId={doctorId} /> */}
         <Box flex="1" p={6}>
           <Tabs

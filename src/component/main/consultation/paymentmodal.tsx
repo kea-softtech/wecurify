@@ -1,5 +1,6 @@
 "use client";
 
+import { insertCashPayment, verifyPayment } from "@/src/app/api/paymentapi";
 import usePayment from "@/src/hooks/usePayment";
 import {
   Modal,
@@ -17,6 +18,7 @@ import {
   Divider,
   VStack,
   HStack,
+  useToast,
 } from "@chakra-ui/react";
 import { useMemo, useState } from "react";
 
@@ -48,6 +50,45 @@ export default function PaymentModal({
     0,
   );
   const { onlinePayment, loading } = usePayment();
+
+  const toast = useToast();
+
+  const handleCashPayment = async () => {
+    try {
+      console.log({
+        paymentMethod: "CASH",
+        appointmentId,
+        consultationId,
+        paidAmount: payAmount,
+        extraFee,
+        totalAmount,
+      });
+      await verifyPayment({
+        paymentMethod: "CASH",
+        appointmentId,
+        consultationId,
+        paidAmount: payAmount,
+        extraFee,
+        totalAmount,
+      });
+
+      toast({
+        title: "Cash Payment Successful",
+        status: "success",
+        position: "top-right",
+      });
+
+      onClose();
+    } catch (error) {
+      console.error(error);
+
+      toast({
+        title: "Cash Payment Failed",
+        status: "error",
+        position: "top-right",
+      });
+    }
+  };
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
       <ModalOverlay bg="blackAlpha.500" />
@@ -120,11 +161,7 @@ export default function PaymentModal({
         </ModalBody>
 
         <ModalFooter justifyContent="flex-start" gap={4}>
-          <Button
-            colorScheme="blue"
-            px={10}
-            onClick={() => onCashPayment(payAmount, extraFee)}
-          >
+          <Button colorScheme="blue" px={10} onClick={handleCashPayment}>
             Cash Payment
           </Button>
 

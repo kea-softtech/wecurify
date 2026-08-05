@@ -93,11 +93,18 @@ function PatientRegistrationForm({ patientId }: RegistrationProps) {
   ) => {
     const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-      age: calculateAge(value).toString(),
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: value,
+      };
+
+      if (name === "birthdate") {
+        updated.age = calculateAge(value).toString();
+      }
+
+      return updated;
+    });
   };
 
   const handleSubmit = async () => {
@@ -247,15 +254,7 @@ function PatientRegistrationForm({ patientId }: RegistrationProps) {
               type="date"
               name="birthdate"
               value={formData.birthdate}
-              onChange={(e) => {
-                const value = e.target.value;
-
-                setFormData((prev) => ({
-                  ...prev,
-                  birthdate: value,
-                  age: calculateAge(value).toString(),
-                }));
-              }}
+              onChange={handleChange}
             />
           </FormControl>
         </GridItem>
@@ -264,18 +263,7 @@ function PatientRegistrationForm({ patientId }: RegistrationProps) {
           <FormControl>
             <FormLabel>Age</FormLabel>
 
-            <Input
-              name="age"
-              maxLength={3}
-              value={formData.age}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  age: e.target.value.replace(/\D/g, ""),
-                }))
-              }
-              placeholder="25"
-            />
+            <Input name="age" value={formData.age} onChange={handleChange} />
           </FormControl>
         </GridItem>
 

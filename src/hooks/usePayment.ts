@@ -68,11 +68,15 @@ export default function usePayment() {
         handler: async (response: any) => {
           try {
             await verifyPayment({
+              paymentMethod: "ONLINE",
+
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
+
               appointmentId,
               consultationId,
+
               paidAmount,
               extraFee,
               totalAmount,

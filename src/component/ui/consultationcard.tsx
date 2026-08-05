@@ -18,7 +18,6 @@ import {
   formatTime,
   type FollowUpIB,
 } from "../interfaces/wecurify";
-import PaymentModal from "../main/consultation/paymentmodal";
 
 interface ConsultationProps {
   name: string;
@@ -55,6 +54,7 @@ export default function ConsultationCard({
 
   console.log("status:", JSON.stringify(status));
   const followupStartTime = nextFollowUp?.slots?.startTime;
+
   return (
     <>
       <Box
@@ -171,18 +171,6 @@ export default function ConsultationCard({
           )}
         </Flex>
       </Box>
-      <PaymentModal
-        isOpen={isOpen}
-        onClose={onClose}
-        consultationFee={100}
-        paidAmount={0}
-        onCashPayment={(amount, extraFee) => {
-          console.log("Cash", amount, extraFee);
-        }}
-        onOnlinePayment={(amount, extraFee) => {
-          console.log("Online", amount, extraFee);
-        }}
-      />
     </>
   );
 }

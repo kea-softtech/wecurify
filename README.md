@@ -46,3 +46,16 @@ src/app/api/paymentapi.tsx
 src/component/main/consultation/paymentmodal.tsx
 src/hooks/usePayment.ts
 =>created payment verify and order route and api. created hook for online payment handling.
+
+---
+
+modified: prisma/schema.prisma
+modified: src/app/api/payment/verify/route.ts
+modified: src/app/api/paymentapi.tsx
+modified: src/app/doctor/[id]/appointments/history/page.tsx
+modified: src/component/forms/patientRegister.tsx
+modified: src/component/interfaces/wecurify.ts
+modified: src/component/main/consultation/paymentmodal.tsx
+modified: src/component/ui/consultationcard.tsx
+modified: src/hooks/usePayment.ts
+=> changes for cash payment method

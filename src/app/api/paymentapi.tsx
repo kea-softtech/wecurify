@@ -1,3 +1,6 @@
+import { CashPayload } from "@/src/component/interfaces/wecurify";
+import apiRequest from "@/src/lib/apirequest";
+
 export const createPaymentOrder = async (amount: number) => {
   const response = await fetch("/api/payment/order", {
     method: "POST",
@@ -15,17 +18,21 @@ export const createPaymentOrder = async (amount: number) => {
 
   return response.json();
 };
+export interface VerifyPaymentPayload {
+  paymentMethod: "CASH" | "ONLINE";
 
-export const verifyPayment = async (payload: {
-  razorpay_order_id: string;
-  razorpay_payment_id: string;
-  razorpay_signature: string;
   appointmentId: string;
   consultationId: string;
+
   paidAmount: number;
   extraFee: number;
   totalAmount: number;
-}) => {
+
+  razorpay_order_id?: string;
+  razorpay_payment_id?: string;
+  razorpay_signature?: string;
+}
+export const verifyPayment = async (payload: VerifyPaymentPayload) => {
   const response = await fetch("/api/payment/verify", {
     method: "POST",
     headers: {
@@ -39,4 +46,8 @@ export const verifyPayment = async (payload: {
   }
 
   return response.json();
+};
+
+export const insertCashPayment = async (data: CashPayload) => {
+  apiRequest("Payment", "POST", data);
 };
