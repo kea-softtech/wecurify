@@ -13,6 +13,7 @@ import type {
 import LabDetailsModal from "@/src/component/labwork/LabDetailsModal";
 import LaboratoryFilterForLab from "@/src/component/labwork/LabFilters";
 import LaboratoryTable from "@/src/component/labwork/LabTable";
+import { useHeader } from "@/src/component/ui/headercontext";
 import { Box } from "@chakra-ui/react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -24,7 +25,7 @@ export default function LaboratoryWork() {
   const [startDate, setStartDate] = useState("");
   const [labs, setLabs] = useState<LaboratoryFilter[]>([]);
   const [endDate, setEndDate] = useState("");
-  const [laboratoryWork, setLaboratoryWork] = useState<LaboratoryWorkList[]>(
+  const [laboratoryWorks, setLaboratoryWork] = useState<LaboratoryWorkList[]>(
     [],
   );
   const [selectedWork, setSelectedWork] = useState<LaboratoryWorkList | null>(
@@ -32,13 +33,19 @@ export default function LaboratoryWork() {
   );
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { setHeader } = useHeader();
+
+  useEffect(() => {
+    setHeader({
+      title: "Laboratory Work",
+    });
+  }, []);
 
   useEffect(() => {
     const fetchLaboratoryWork = async () => {
       try {
         setLoading(true);
         const response = await getDoctorLaboratoryWork(doctorId);
-        console.log("Laboratory work fetched successfully:", response.data);
         setLaboratoryWork(response.data);
       } catch (error) {
         console.error(error);
@@ -49,7 +56,6 @@ export default function LaboratoryWork() {
     const getLabs = async () => {
       try {
         const res = await getDoctorLabs(doctorId);
-        console.log("Labs fetched successfully:", res.data);
         setLabs(res.data);
       } catch (err) {
         console.error("Error fetching labs:", err);
@@ -65,18 +71,13 @@ export default function LaboratoryWork() {
   const handleApplyFilter = async () => {
     try {
       setLoading(true);
-
       const response = await getDocLabWorkWithFilters(doctorId, {
         labId: selectedLab,
         startDate,
         endDate,
       });
-
-      console.log(response.data);
-
-      const labs = response.data.map((item: LaboratoryWorkList) => item.lab);
-
-      setLabs(labs);
+      // const labs = response.data.map((item: LaboratoryWorkList) => item.lab);
+      setLaboratoryWork(response.data);
     } catch (error) {
       console.error(error);
     } finally {
@@ -85,24 +86,15 @@ export default function LaboratoryWork() {
   };
 
   const handleExport = () => {
-    console.log(laboratoryWork);
-
-    // Export logic later
+    console.log(laboratoryWorks);
   };
 
   const handleViewDetails = async (id: string) => {
-    try {
-      const response = await getLaboratoryWork(id);
-
-      console.log("Lab work details:", response.data);
-
-      setSelectedWork(response.data);
-      setIsOpen(true);
-    } catch (error) {
-      console.log(error);
-    }
+    const response = await getLaboratoryWork(id);
+    setSelectedWork(response.data);
+    setIsOpen(true);
   };
-  
+
   return (
     <Box p={5}>
       <LaboratoryFilterForLab
@@ -123,7 +115,7 @@ export default function LaboratoryWork() {
       />
       <LaboratoryTable
         onViewDetails={handleViewDetails}
-        laboratoryWork={laboratoryWork}
+        laboratoryWork={laboratoryWorks}
         loading={loading}
       />
     </Box>

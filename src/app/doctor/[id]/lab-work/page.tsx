@@ -63,17 +63,17 @@ export default function LabWorkPage() {
       // const workres = await getDoctorWork(docId);
       // const labres = await getDoctorLabs(docId);
       const master_res = await getDoctorLaboratoryWork(docId);
-      const formatData: LaboratoryWork[] = master_res.data.map(
-        (lb: LaboratoryWork) => ({
-          ...lb,
-          workName: lb.workName,
-          price: lb.price,
-          clinicName: lb.clinic?.clinicName,
-          labName: lb.lab?.labName,
-          fullName: lb.patient?.fullName,
-        }),
-      );
-      setData(formatData);
+      // const formatData: LaboratoryWork[] = master_res.data.map(
+      //   (lb: LaboratoryWork) => ({
+      //     ...lb,
+      //     workName: lb.workName,
+      //     price: lb.price,
+      //     clinicName: lb.clinic?.clinicName,
+      //     labName: lb.lab?.labName,
+      //     fullName: lb.patient?.fullName,
+      //   }),
+      // );
+      setData(master_res.data);
       console.log(master_res);
     } catch (error) {
       console.log(error);
@@ -81,7 +81,7 @@ export default function LabWorkPage() {
   };
   const handleDelete = async (lab: LaboratoryWork) => {
     try {
-      await deleteLaboratoryWork(lab.id!);
+      await deleteLaboratoryWork(lab.id as string);
     } catch (error) {
       console.log(error);
     }
@@ -91,11 +91,29 @@ export default function LabWorkPage() {
   }, []);
 
   const labCol = [
-    { key: "workName", header: "Lab work" },
-    { key: "clinicName", header: "Clinic" },
-    { key: "fullName", header: "Patient name" },
-    { key: "labName", header: "Lab name" },
-    { key: "price", header: "Price" },
+    {
+      key: "workName",
+      header: "LAB WORK",
+    },
+    {
+      key: "clinic",
+      header: "CLINIC",
+      render: (_, row) => row.clinic?.clinicName ?? "-",
+    },
+    {
+      key: "patient",
+      header: "PATIENT NAME",
+      render: (_, row) => row.patient?.fullName ?? "-",
+    },
+    {
+      key: "lab",
+      header: "LAB NAME",
+      render: (_, row) => row.lab?.labName ?? "-",
+    },
+    {
+      key: "price",
+      header: "PRICE",
+    },
   ];
 
   return (
@@ -105,7 +123,7 @@ export default function LabWorkPage() {
         columns={labCol}
         data={data}
         addButton={{ label: "Add Lab work", onClick: onLabWorkOpen }}
-        onDelete={(row) => handleDelete(row.id)}
+        onDelete={(row) => handleDelete(row)}
       />
       <AddWorkModal
         isOpen={isWorkOpen}

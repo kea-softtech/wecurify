@@ -123,7 +123,7 @@ export default function LaboratoryTable({
   if (laboratoryWork.length === 0) {
     return <Text>No Laboratory Work Found</Text>;
   }
-
+  console.log("Laboratory Work Data:", laboratoryWork);
   return (
     <Table>
       <Thead>
@@ -153,6 +153,7 @@ export default function LaboratoryTable({
               <IconButton
                 aria-label="View details"
                 icon={<ViewIcon />}
+                color="app.primary"
                 size="sm"
                 onClick={() => onViewDetails(item.id)}
               />

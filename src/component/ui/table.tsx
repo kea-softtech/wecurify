@@ -2,28 +2,28 @@
 
 import { AddIcon } from "@chakra-ui/icons";
 import {
-  TableContainer,
-  Table as ChakraTable,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
-  IconButton,
-  useColorModeValue,
-  Text,
-  Flex,
-  Button,
-  HStack,
   Box,
-  VStack,
-  Tooltip,
-  useMediaQuery,
+  Button,
+  Table as ChakraTable,
+  Flex,
+  HStack,
+  IconButton,
   Spinner,
+  TableContainer,
+  Tbody,
+  Td,
+  Text,
+  Th,
+  Thead,
+  Tooltip,
+  Tr,
+  useColorModeValue,
+  useMediaQuery,
+  VStack,
 } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
-import { MdEdit, MdDelete, MdVisibility } from "react-icons/md";
 import { FaMoneyCheck } from "react-icons/fa";
+import { MdDelete, MdEdit, MdVisibility } from "react-icons/md";
 
 interface Column {
   key: string;
@@ -107,7 +107,8 @@ const DataTable = ({
         ) : addButton ? (
           <Button
             onClick={addButton.onClick}
-            colorScheme="blue"
+            backgroundColor="app.primary"
+            color="app.color"
             size={{ base: "sm", md: "md" }}
           >
             {addButton.label}

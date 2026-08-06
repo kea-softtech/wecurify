@@ -1,8 +1,7 @@
 "use client";
 import {
+  Divider,
   Grid,
-  GridItem,
-  HStack,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -11,28 +10,16 @@ import {
   ModalOverlay,
   Text,
 } from "@chakra-ui/react";
+import type { LaboratoryWorkList } from "../interfaces/wecurify";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  data: any | null;
+  data: LaboratoryWorkList | null;
 }
 
 export default function LabDetailsModal({ isOpen, onClose, data }: Props) {
   if (!data) return null;
-
-  const DetailRow = ({
-    label,
-    value,
-  }: {
-    label: string;
-    value: React.ReactNode;
-  }) => (
-    <>
-      <GridItem fontWeight="bold">{label}</GridItem>
-      <GridItem>{value || "-"}</GridItem>
-    </>
-  );
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -41,20 +28,43 @@ export default function LabDetailsModal({ isOpen, onClose, data }: Props) {
       <ModalContent>
         <ModalHeader>View Details</ModalHeader>
         <ModalCloseButton />
-
+        <Divider />
         <ModalBody pb={6}>
-          <Grid templateColumns="150px 1fr" gap={3}>
-            <HStack justify="space-between">
-              <Text fontWeight="600">Work Name</Text>
-              <Text>{data.workName}</Text>
-            </HStack>
+          <Grid templateColumns="140px 1fr" rowGap={4} columnGap={8}>
+            <Text fontWeight="600">Work Name</Text>
+            <Text>{data.workName}</Text>
 
-            <HStack justify="space-between">
-              <Text fontWeight="600">Lab Name</Text>
-              <Text>{data.lab?.labName}</Text>
-            </HStack>
+            <Text fontWeight="600">Lab Name</Text>
+            <Text>{data.lab?.labName}</Text>
 
-            {/* other fields */}
+            <Text fontWeight="600">Lab Contact</Text>
+            <Text>{data.lab?.labContact}</Text>
+
+            <Text fontWeight="600">Patient Name</Text>
+            <Text>{data.patient?.fullName}</Text>
+
+            <Text fontWeight="600">Clinic Name</Text>
+            <Text>{data.clinic?.clinicName}</Text>
+
+            <Text fontWeight="600">Tooth Number</Text>
+            <Text>{data.toothNumber.join(", ")}</Text>
+
+            <Text fontWeight="600">Given Date</Text>
+            <Text>
+              {data.givenDate
+                ? new Date(data.givenDate).toLocaleDateString()
+                : "-"}
+            </Text>
+
+            <Text fontWeight="600">Receive Date</Text>
+            <Text>
+              {data.receivedDate
+                ? new Date(data.receivedDate).toLocaleDateString()
+                : "-"}
+            </Text>
+
+            <Text fontWeight="600">Price</Text>
+            <Text>{data.price}</Text>
           </Grid>
         </ModalBody>
       </ModalContent>

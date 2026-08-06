@@ -1,26 +1,30 @@
 "use client";
 
-import { Button, HStack, Input, Select } from "@chakra-ui/react";
+import {
+  Button,
+  HStack,
+  IconButton,
+  Input,
+  Select,
+  Tooltip,
+} from "@chakra-ui/react";
+import { FiDownload } from "react-icons/fi";
 
 interface Lab {
-    id: string;
-    labName: string;
+  id: string;
+  labName: string;
 }
 
 interface Props {
-    labs: Lab[];
-
-    selectedLab: string;
-    setSelectedLab: (value: string) => void;
-
-    startDate: string;
-    setStartDate: (value: string) => void;
-
-    endDate: string;
-    setEndDate: (value: string) => void;
-
-    onApply: () => void;
-    onExport: () => void;
+  labs: Lab[];
+  selectedLab: string;
+  setSelectedLab: (value: string) => void;
+  startDate: string;
+  setStartDate: (value: string) => void;
+  endDate: string;
+  setEndDate: (value: string) => void;
+  onApply: () => void;
+  onExport: () => void;
 }
 export default function LaboratoryFilterForLab({
   labs,
@@ -47,28 +51,29 @@ export default function LaboratoryFilterForLab({
           </option>
         ))}
       </Select>
-
       <Input
         type="date"
         value={startDate}
         onChange={(e) => setStartDate(e.target.value)}
         maxW="180px"
       />
-
       <Input
         type="date"
         value={endDate}
         onChange={(e) => setEndDate(e.target.value)}
         maxW="180px"
       />
-
-      <Button colorScheme="teal" onClick={onApply}>
+      <Button color="app.color" backgroundColor="app.primary" onClick={onApply}>
         Apply Filter
       </Button>
-
-      <Button colorScheme="blue" onClick={onExport}>
-        Export CSV
-      </Button>
+      <Tooltip label="Export CSV" hasArrow>
+        <IconButton
+          aria-label="Export CSV"
+          icon={<FiDownload size={20} />}
+          color="app.primary"
+          onClick={onExport}
+        />
+      </Tooltip>
     </HStack>
   );
 }

@@ -19,7 +19,7 @@ import {
   VStack,
   useToast,
 } from "@chakra-ui/react";
-
+import { Select as ChakraSelect } from "chakra-react-select";
 import { useEffect, useState } from "react";
 
 import {
@@ -63,11 +63,19 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
     contact: "",
     patientId: "",
     clinicId: "",
+    toothNumber: [],
     givenDate: new Date(),
     receivedDate: new Date(),
     comment: "",
     doctorId: doctorId,
   });
+
+  const toothOptions = Array.from({ length: 4 }, (_, q) =>
+    Array.from({ length: 8 }, (_, t) => ({
+      label: `${q + 1},${t + 1}`,
+      value: `${q + 1},${t + 1}`,
+    })),
+  ).flat();
 
   const fetchData = async () => {
     try {
@@ -79,7 +87,6 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
         getAllWork(),
         getAllPatients(),
       ]);
-
       setLabs(labRes.data);
       setClinics(clinicRes.data);
       setWork(workRes.data);
@@ -133,6 +140,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
         contact: "",
         patientId: "",
         clinicId: "",
+        toothNumber: [],
         givenDate: new Date(),
         receivedDate: new Date(),
         comment: "",
@@ -152,6 +160,27 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
     } finally {
       setLoading(false);
     }
+  };
+  const handleWorkChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const workId = e.target.value;
+
+    const selectedWork = works.find((work) => work.id === workId);
+    setFormData((prev) => ({
+      ...prev,
+      workId,
+      price: selectedWork ? String(selectedWork.workPrice) : "",
+    }));
+  };
+  const handleLabChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const labId = e.target.value;
+
+    const selectedLab = labs.find((lab) => lab.id === labId);
+    console.log("Selected Lab:", selectedLab);
+    setFormData((prev) => ({
+      ...prev,
+      labId,
+      contact: selectedLab?.labContact || "",
+    }));
   };
 
   return (
@@ -179,7 +208,6 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
           <VStack spacing={4} align="stretch">
             <Grid templateColumns="repeat(2, 1fr)" gap={4}>
               {/* Work Name */}
-
               <GridItem>
                 <FormControl isRequired>
                   <FormLabel fontSize="13px" fontWeight="600">
@@ -196,7 +224,25 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   />
                 </FormControl>
               </GridItem>
-
+              <GridItem>
+                <FormControl isRequired>
+                  <FormLabel>Tooth Number</FormLabel>
+                  <ChakraSelect
+                    isMulti
+                    options={toothOptions}
+                    placeholder="Select Tooth"
+                    value={toothOptions.filter((option) =>
+                      formData.toothNumber.includes(option.value),
+                    )}
+                    onChange={(selected) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        toothNumber: selected.map((item) => item.value),
+                      }))
+                    }
+                  />
+                </FormControl>
+              </GridItem>
               {/* Work Type */}
 
               <GridItem>
@@ -208,7 +254,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Select
                     name="workId"
                     value={formData.workId}
-                    onChange={handleChange}
+                    onChange={handleWorkChange}
                     placeholder="Work type"
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
@@ -233,7 +279,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Select
                     name="labId"
                     value={formData.labId}
-                    onChange={handleChange}
+                    onChange={handleLabChange}
                     placeholder="Lab Name"
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
@@ -258,7 +304,8 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Input
                     name="price"
                     value={formData.price}
-                    onChange={handleChange}
+                    readOnly
+                    // onChange={handleChange}
                     placeholder="Price"
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
@@ -277,7 +324,8 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Input
                     name="contact"
                     value={formData.contact}
-                    onChange={handleChange}
+                    readOnly
+                    // onChange={handleChange}
                     placeholder="Contact"
                     borderColor="gray.300"
                     focusBorderColor="blue.400"

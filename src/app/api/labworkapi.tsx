@@ -15,7 +15,7 @@ export const getDoctorWork = async (did: string) => {
   return apiRequest(`Work?doctorId=${did}`, "GET");
 };
 export const getLaboratoryWork = async (labworkId: string) => {
-  return apiRequest(`LaboratoryWork?labworkId=${labworkId}`, "GET");
+  return apiRequest(`LaboratoryWork?id=${labworkId}`, "GET");
 };
 export const insertLaboratory = async (data: Laboratory) => {
   return apiRequest("Laboratory", "POST", data);

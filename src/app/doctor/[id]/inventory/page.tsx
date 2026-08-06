@@ -11,6 +11,7 @@ import { useHeader } from "@/src/component/ui/headercontext";
 import { useDisclosure } from "@chakra-ui/react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+
 export default function Inventory() {
   const params = useParams();
   const doctorId = params.id as string;

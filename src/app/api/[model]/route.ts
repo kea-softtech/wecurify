@@ -8,7 +8,6 @@ import {
 } from "@/src/lib/relationTransform";
 import ImageKit from "imagekit";
 import { NextRequest, NextResponse } from "next/server";
-
 const allowedModels = [
   "doctors",
   "ClinicService",
@@ -190,7 +189,32 @@ export async function GET(
       const v = url.searchParams.get(field);
       if (v) where[field] = v;
     });
+    if (validmodel === "LaboratoryWork") {
+      const labId = url.searchParams.get("labId");
+      const startDate = url.searchParams.get("startDate");
+      const endDate = url.searchParams.get("endDate");
 
+      if (labId) {
+        where.labId = labId;
+      }
+
+      if (startDate && endDate) {
+        const from = new Date(startDate);
+
+        const to = new Date(endDate);
+        to.setHours(23, 59, 59, 999);
+
+        where.givenDate = {
+          gte: from,
+        };
+
+        where.receivedDate = {
+          lte: to,
+        };
+      }
+
+      console.log("WHERE:", JSON.stringify(where, null, 2));
+    }
     const search = url.searchParams.get("search");
     if (search && validmodel === "Patient") {
       where.OR = [
@@ -413,7 +437,7 @@ export async function PUT(
     console.log("DATA RECEIVED:", data);
     const updatedData = data;
 
-        if (validmodel === "Clinic") {
+    if (validmodel === "Clinic") {
       const {
         services,
         schedules,
@@ -457,7 +481,7 @@ export async function PUT(
       const updatedClinic = await updateClinicServices(clinicId, serviceIds);
 
       return NextResponse.json(updatedClinic);
-    }    
+    }
     if (validmodel === "Assistant") {
       // Update assistant details
       const assistant = await prisma.assistant.update({

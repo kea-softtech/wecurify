@@ -57,12 +57,15 @@ export interface LaboratoryWork {
   lab?: Laboratory;
   clinic?: ClinicGeneralInfo;
   patient?: Patient;
+  toothNumber: string[];
 }
 
 export interface LaboratoryWorkList {
   id: string;
 
   workName: string;
+
+  toothNumber: string[];
 
   lab?: Laboratory;
 
