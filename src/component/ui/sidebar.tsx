@@ -98,12 +98,12 @@ export default function Sidebar({ doctorId }: SidebarProps) {
       children: [
         {
           label: "In Stock",
-          path: `/doctor/${doctorId}/inventory`,
+          path: `/doctor/${doctorId}/inventory/inwards`,
           icon: FiPackage,
         },
         {
           label: "Stock Report",
-          path: `/doctor/${doctorId}/inventory/stock-report`,
+          path: `/doctor/${doctorId}/inventory/outwards`,
           icon: FiArchive,
         },
       ],
@@ -171,7 +171,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
                           px={12}
                           bg={isChildActive ? "gray.100" : "transparent"}
                           color={isChildActive ? "blue.600" : "app.primary"}
-                          fontWeight={isChildActive ? "bold" : "medium"}
+                          // fontWeight={isChildActive ? "bold" : "medium"}
                         >
                           <HStack spacing={3}>
                             <ChildIcon size={16} />
@@ -210,7 +210,6 @@ export default function Sidebar({ doctorId }: SidebarProps) {
                   <Text>{link.label}</Text>
                 </HStack>
               </Link>
-
               {index < links.length - 1 && <Divider />}
             </Box>
           );

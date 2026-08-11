@@ -177,7 +177,7 @@ model doctors {
 }
 
 model Inventory {
-  id               String   @id @default(cuid())
+  id               String         @id @default(cuid())
   doctorId         String
   clinicId         String
   itemName         String
@@ -190,16 +190,26 @@ model Inventory {
   spoc             String
   inwardDate       DateTime
   expiryDate       DateTime
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
-  remainingStock   Int      @default(0)
-  totalUsedStock   Int      @default(0)
-  outward          String   @db.LongText
-  clinic           Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  doctor           doctors  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  remainingStock   Int            @default(0)
+  totalUsedStock   Int            @default(0)
+  clinic           Clinic         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  doctor           doctors        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  outwardStocks    OutwardStock[]
 
   @@index([doctorId])
   @@index([clinicId])
+}
+
+model OutwardStock {
+  id          String    @id @default(cuid())
+  inventoryId String
+  usedStock   Int
+  outwardDate DateTime  @default(now())
+  inventory   Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+
+  @@index([inventoryId])
 }
 
 model InventoryItem {
@@ -574,7 +584,7 @@ model Payment {
   totalAmount    Decimal?        @db.Decimal(10, 2)
   paymentMethod  PaymentMethod
   status         PaymentStatus
-    transactionStatus TransactionStatus?
+  transactionStatus TransactionStatus?
   orderId        String?
   paymentId      String?
   signature      String?

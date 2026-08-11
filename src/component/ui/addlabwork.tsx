@@ -36,6 +36,7 @@ import {
   getAllLabs,
   getAllWork,
   insertLaboratoryWork,
+  updateLaboratoryWork,
 } from "@/src/app/api/labworkapi";
 import { getAllPatients } from "@/src/app/api/patientApi";
 
@@ -43,9 +44,15 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   doctorId: string;
+  editData?: LaboratoryWork | null;
 };
 
-export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
+export default function AddLabWorkModal({
+  isOpen,
+  onClose,
+  doctorId,
+  editData,
+}: Props) {
   const toast = useToast();
 
   const [labs, setLabs] = useState<Laboratory[]>([]);
@@ -77,6 +84,29 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
     })),
   ).flat();
 
+  useEffect(() => {
+    if (editData) {
+      console.log(editData);
+    }
+  }, [editData]);
+  useEffect(() => {
+    if (!editData) return;
+
+    setFormData({
+      workName: editData.workName,
+      workId: editData.workId,
+      labId: editData.labId,
+      price: editData.price,
+      contact: editData.contact,
+      patientId: editData.patientId,
+      clinicId: editData.clinicId,
+      toothNumber: editData.toothNumber,
+      givenDate: new Date(editData.givenDate),
+      receivedDate: new Date(editData.receivedDate),
+      comment: editData.comment ?? "",
+      doctorId,
+    });
+  }, [editData]);
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -118,41 +148,43 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
           : value,
     }));
   };
-
+  const formatDateForInput = (date: Date) => {
+    return new Date(date).toISOString().split("T")[0];
+  };
   const handleSubmit = async () => {
     try {
       setLoading(true);
 
-      await insertLaboratoryWork(formData);
+      if (editData?.id) {
+        // UPDATE
+        await updateLaboratoryWork(editData.id, formData);
 
-      toast({
-        title: "Lab work added successfully",
-        status: "success",
-        position: "top-right",
-        duration: 3000,
-      });
+        toast({
+          title: "Lab work updated successfully",
+          status: "success",
+          position: "top-right",
+          duration: 3000,
+        });
+      } else {
+        // ADD
+        await insertLaboratoryWork(formData);
 
-      setFormData({
-        workName: "",
-        workId: "",
-        labId: "",
-        price: "",
-        contact: "",
-        patientId: "",
-        clinicId: "",
-        toothNumber: [],
-        givenDate: new Date(),
-        receivedDate: new Date(),
-        comment: "",
-        doctorId,
-      });
+        toast({
+          title: "Lab work added successfully",
+          status: "success",
+          position: "top-right",
+          duration: 3000,
+        });
+      }
 
       onClose();
     } catch (error) {
       console.log(error);
 
       toast({
-        title: "Failed to add lab work",
+        title: editData?.id
+          ? "Failed to update lab work"
+          : "Failed to add lab work",
         status: "error",
         position: "top-right",
         duration: 3000,
@@ -173,9 +205,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
   };
   const handleLabChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const labId = e.target.value;
-
     const selectedLab = labs.find((lab) => lab.id === labId);
-    console.log("Selected Lab:", selectedLab);
     setFormData((prev) => ({
       ...prev,
       labId,
@@ -199,7 +229,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
           color="gray.700"
           py={4}
         >
-          Add Lab Work
+          {editData?.id ? "Update Lab Work" : "Add Lab Work"}
         </ModalHeader>
 
         <ModalCloseButton mt={2} />
@@ -382,9 +412,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   </Select>
                 </FormControl>
               </GridItem>
-
               {/* Given Date */}
-
               <GridItem>
                 <FormControl>
                   <FormLabel fontSize="13px" fontWeight="600">
@@ -394,6 +422,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Input
                     name="givenDate"
                     type="date"
+                    value={formatDateForInput(formData.givenDate)}
                     onChange={handleChange}
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
@@ -412,6 +441,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
                   <Input
                     name="receivedDate"
                     type="date"
+                    value={formatDateForInput(formData.receivedDate)}
                     onChange={handleChange}
                     borderColor="gray.300"
                     focusBorderColor="blue.400"
@@ -460,7 +490,6 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
             </FormControl>
 
             {/* Submit */}
-
             <Button
               colorScheme="blue"
               alignSelf="center"
@@ -469,7 +498,7 @@ export default function AddLabWorkModal({ isOpen, onClose, doctorId }: Props) {
               onClick={handleSubmit}
               isLoading={loading}
             >
-              Save
+              {editData?.id ? "Update" : "Save"}
             </Button>
           </VStack>
         </ModalBody>

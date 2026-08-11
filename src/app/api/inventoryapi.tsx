@@ -22,6 +22,19 @@ export const updateInventory = async (
     data,
   });
 };
+export const extractInventoryStock = async (
+  id: string,
+  extractQuantity: number,
+) => {
+  return apiRequest("Inventory", "PUT", {
+    where: {
+      id,
+    },
+    data: {
+      extractQuantity,
+    },
+  });
+};
 // Manufacturer
 export const getManufacturers = async () => {
   return apiRequest("Manufacturer", "GET");

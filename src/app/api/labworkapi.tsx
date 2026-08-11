@@ -32,6 +32,18 @@ export const insertLaboratoryWork = async (data: LaboratoryWork) => {
   return apiRequest("LaboratoryWork", "POST", data);
 };
 
+export const updateLaboratoryWork = async (
+  id: string,
+  data: LaboratoryWork,
+) => {
+  return apiRequest("LaboratoryWork", "PUT", {
+    where: {
+      id,
+    },
+    data,
+    many: false,
+  });
+};
 export const getDoctorLaboratoryWork = async (id: string) => {
   return apiRequest(`LaboratoryWork?doctorId=${id}`, "GET");
 };

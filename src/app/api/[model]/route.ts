@@ -74,6 +74,17 @@ export async function POST(
       const clinic = await createClinic(body);
       return NextResponse.json({ data: clinic });
     }
+    if (validmodel === "Inventory") {
+      const created = await prisma.inventory.create({
+        data: {
+          ...body,
+          remainingStock: body.quantity,
+          totalUsedStock: 0,
+        },
+      });
+
+      return NextResponse.json({ data: created });
+    }
 
     if (validmodel === "Assistant") {
       const assistant = await prisma.assistant.create({
@@ -171,7 +182,6 @@ export async function GET(
     //   if (v) where[field] = v;
     // });
     const where: any = {};
-    console.log("--------", where);
     const queryFields = [
       "id",
       "clinicId",
@@ -342,6 +352,11 @@ export async function GET(
       },
       Inventory: {
         doctor: true,
+        outwardStocks: {
+          orderBy: {
+            outwardDate: "desc",
+          },
+        },
       },
     };
 
@@ -481,6 +496,86 @@ export async function PUT(
       const updatedClinic = await updateClinicServices(clinicId, serviceIds);
 
       return NextResponse.json(updatedClinic);
+    }
+    if (validmodel === "Inventory" && data?.extractQuantity !== undefined) {
+      const extractQuantity = Number(data.extractQuantity);
+
+      if (!where?.id) {
+        return NextResponse.json(
+          { message: "Inventory ID is required" },
+          { status: 400 },
+        );
+      }
+
+      if (!Number.isInteger(extractQuantity) || extractQuantity <= 0) {
+        return NextResponse.json(
+          { message: "Extract quantity must be greater than 0" },
+          { status: 400 },
+        );
+      }
+
+      try {
+        const result = await prisma.$transaction(async (tx) => {
+          const inventory = await tx.inventory.findUnique({
+            where: {
+              id: where.id,
+            },
+          });
+
+          if (!inventory) {
+            throw new Error("Inventory not found");
+          }
+
+          if (extractQuantity > inventory.remainingStock) {
+            throw new Error(
+              `Only ${inventory.remainingStock} stock is available`,
+            );
+          }
+
+          // Update Inventory
+          const updatedInventory = await tx.inventory.update({
+            where: {
+              id: where.id,
+            },
+            data: {
+              remainingStock: {
+                decrement: extractQuantity,
+              },
+              totalUsedStock: {
+                increment: extractQuantity,
+              },
+            },
+          });
+
+          // Create Outward Stock record
+          const outwardStock = await tx.outwardStock.create({
+            data: {
+              inventoryId: where.id,
+              usedStock: extractQuantity,
+            },
+          });
+
+          return {
+            updatedInventory,
+            outwardStock,
+          };
+        });
+
+        return NextResponse.json({
+          data: result.updatedInventory,
+          outwardStock: result.outwardStock,
+        });
+      } catch (error) {
+        return NextResponse.json(
+          {
+            message:
+              error instanceof Error
+                ? error.message
+                : "Failed to extract stock",
+          },
+          { status: 400 },
+        );
+      }
     }
     if (validmodel === "Assistant") {
       // Update assistant details

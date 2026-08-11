@@ -260,42 +260,68 @@ const DataTable = ({
                       <Td>
                         <HStack spacing={2}>
                           {onView && (
-                            <Tooltip label="View">
+                            <Tooltip
+                              color="app.primary"
+                              bg="app.hoverColor"
+                              label="View"
+                            >
                               <IconButton
                                 aria-label="View"
                                 icon={<MdVisibility />}
                                 size="sm"
+                                color="app.primary"
+                                _hover={{ bg: "app.hoverColor" }}
                                 onClick={() => onView(row)}
                                 variant="ghost"
                               />
                             </Tooltip>
                           )}
                           {onEdit && (
-                            <Tooltip label="Edit" fontSize="sm">
+                            <Tooltip
+                              color="app.primary"
+                              bg="app.hoverColor"
+                              label="Edit"
+                              fontSize="sm"
+                            >
                               <IconButton
                                 aria-label="Edit"
                                 icon={<MdEdit />}
                                 size="sm"
+                                color="app.primary"
                                 onClick={() => onEdit(row)}
                                 variant="ghost"
-                                _hover={{ bg: "blue.400", color: "white" }}
+                                _hover={{ bg: "app.hoverColor" }}
                               />
                             </Tooltip>
                           )}
                           {onDelete && (
-                            <Tooltip label="Delete" fontSize="sm">
+                            <Tooltip
+                              color="app.primary"
+                              bg="app.hoverColor"
+                              label="Delete"
+                              fontSize="sm"
+                            >
                               <IconButton
                                 aria-label="Delete"
                                 icon={<MdDelete />}
                                 size="sm"
                                 onClick={() => onDelete(row)}
                                 variant="ghost"
-                                _hover={{ bg: "red.400", color: "white" }}
+                                color="app.primary"
+                                _hover={{
+                                  bg: "app.hoverColor",
+                                  // color: "white",
+                                }}
                               />
                             </Tooltip>
                           )}
                           {onAdd && (
-                            <Tooltip label="Add Branch" fontSize="sm">
+                            <Tooltip
+                              color="app.primary"
+                              bg="app.hoverColor"
+                              label="Add Branch"
+                              fontSize="sm"
+                            >
                               <IconButton
                                 aria-label="Add Branch"
                                 icon={<AddIcon />}

@@ -62,27 +62,18 @@ export interface LaboratoryWork {
 
 export interface LaboratoryWorkList {
   id: string;
-
   workName: string;
-
   toothNumber: string[];
-
   lab?: Laboratory;
-
   price: string;
-
   contact: string;
-
   givenDate: string;
-
   receivedDate: string;
-
   comment?: string;
-
   clinic: ClinicGeneralInfo;
-
   patient: Patient;
 }
+
 export interface LaboratoryFilters {
   doctorId: string;
 

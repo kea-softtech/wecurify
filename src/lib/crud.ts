@@ -8,7 +8,6 @@ export const crud = {
   async create<T extends ModelName>(model: T, data: any) {
     console.log("ALL PRISMA KEYS:");
     console.log(Object.keys(prisma));
-
     console.log("CRUD MODEL:", model);
     console.log("PRISMA MODEL EXISTS:", prisma[model]);
 

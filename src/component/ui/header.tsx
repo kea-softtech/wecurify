@@ -12,6 +12,7 @@ export default function Header() {
             src="/images/logo/small_wecurify_logo@3x.png"
             alt="App Logo"
             maxH="40px"
+            width="auto"
             cursor="pointer"
           />
         </Link>
