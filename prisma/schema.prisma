@@ -90,8 +90,7 @@ model Clinic {
   services      ClinicService[]
   document      Document[]
   labwork       LaboratoryWork[]
-  payments            Payment[]
-
+  payments      Payment[]
 
   @@index([doctorId], map: "clinics_doctorId_fkey")
   @@map("clinics")
@@ -171,10 +170,8 @@ model doctors {
   childDoctors          doctors[]               @relation("DoctorHierarchy")
   labs                  Laboratory[]
   labwork               LaboratoryWork[]
-  payments              payments[]
+  payments              Payment[]
   work                  Work[]
-  payments            Payment[]
-
 
   @@index([parentDoctorId], map: "doctors_parentDoctorId_fkey")
 }
@@ -195,6 +192,9 @@ model Inventory {
   expiryDate       DateTime
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+  remainingStock   Int      @default(0)
+  totalUsedStock   Int      @default(0)
+  outward          String   @db.LongText
   clinic           Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
   doctor           doctors  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
@@ -336,8 +336,7 @@ model Patient {
   updatedAt        DateTime         @updatedAt
   appointments     Appointment[]
   labwork          LaboratoryWork[]
-  payments            Payment[]
-
+  payments         Payment[]
 
   @@map("patients")
 }
@@ -354,18 +353,18 @@ model subscriptionplans {
 }
 
 model Document {
-  id             String               @id @default(cuid())
-  entityType     documents_entityType
+  id             String        @id @default(cuid())
+  entityType     entityType
   clinicId       String?
   docType        String
   fileUrl        String
-  fileId         String               @unique
+  fileId         String        @unique
   fileName       String?
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
   consultationId String?
-  clinic         Clinic?              @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  consultation   Consultation?        @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  clinic         Clinic?       @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  consultation   Consultation? @relation(fields: [consultationId], references: [id], onDelete: Cascade)
 
   @@index([entityType])
   @@index([clinicId], map: "documents_clinicId_fkey")
@@ -416,10 +415,9 @@ model LaboratoryWork {
   comment      String?
   givenDate    DateTime
   workName     String
-  toothNumber  Json
   patientId    String
   doctorId     String
-  toothNumber  Json
+  toothNumber  String     @db.LongText
   clinic       Clinic     @relation(fields: [clinicId], references: [id], onDelete: Cascade)
   doctor       doctors    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   lab          Laboratory @relation(fields: [labId], references: [id], onDelete: Cascade)
@@ -462,19 +460,18 @@ model Appointment {
 }
 
 model Consultation {
-  id                    String                  @id @default(cuid())
-  appointmentId         String                  @unique
-  createdAt             DateTime                @default(now())
-  updatedAt             DateTime                 @updatedAt
-  appointment           Appointment             @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  medicines             ConsultationMedicine[]
-  symptoms              ConsultationSymptom[]
-  tests                 ConsultationTest[]
-  laboratoryWorks       LaboratoryWork[]
-  treatment             ConsultationTreatment[]
-  preMedication         Premedication?
-  document            Document[]
-  payments            Payment[]
+  id            String                  @id @default(cuid())
+  appointmentId String                  @unique
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  appointment   Appointment             @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  medicines     ConsultationMedicine[]
+  symptoms      ConsultationSymptom[]
+  tests         ConsultationTest[]
+  treatment     ConsultationTreatment[]
+  preMedication Premedication?
+  document      Document[]
+  payments      Payment[]
 
   @@index([appointmentId])
 }
@@ -570,75 +567,43 @@ model Premedication {
   consultation      Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
 }
 
-model payments {
-  id             String                 @id
-  paidAmount     Decimal?               @db.Decimal(10, 2)
-  extraFee       Decimal?               @db.Decimal(10, 2)
-  totalAmount    Decimal?               @db.Decimal(10, 2)
-  paymentMethod  payments_paymentMethod
-  status         payments_status
+model Payment {
+  id             String          @id @default(cuid())
+  paidAmount     Decimal?        @db.Decimal(10, 2)
+  extraFee       Decimal?        @db.Decimal(10, 2)
+  totalAmount    Decimal?        @db.Decimal(10, 2)
+  paymentMethod  PaymentMethod
+  status         PaymentStatus
+    transactionStatus TransactionStatus?
   orderId        String?
   paymentId      String?
   signature      String?
-  createAt       DateTime               @default(now())
-  updatedAt      DateTime
+  createAt       DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
   doctorId       String?
   clinicId       String?
   consultationId String?
   patientId      String?
-  appointmentId  String                 @unique
-  Appointment    Appointment            @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  clinics        Clinic?                @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  Consultation   Consultation?          @relation(fields: [consultationId], references: [id], onDelete: Cascade)
-  doctors        doctors?               @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  patients       Patient?               @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  appointmentId  String?
+  appointment    Appointment?    @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  clinic         Clinic?         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  consultation   Consultation?   @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  doctor         doctors?        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient        Patient?        @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
-  @@index([clinicId], map: "payments_clinicId_fkey")
   @@index([consultationId, patientId, doctorId, clinicId])
+  @@index([appointmentId], map: "payments_appointmentId_fkey")
+  @@index([clinicId], map: "payments_clinicId_fkey")
   @@index([doctorId], map: "payments_doctorId_fkey")
   @@index([patientId], map: "payments_patientId_fkey")
-}
-
-model Payment{
-  id String @id @default(cuid())
-  paidAmount Decimal? @db.Decimal(10,2)
-  extraFee Decimal? @db.Decimal(10,2)
-  totalAmount Decimal? @db.Decimal(10,2)
-  paymentMethod PaymentMethod
-  status        PaymentStatus
-  orderId       String?
-  paymentId     String?
-  signature     String?
-  createAt      DateTime @default(now())
-  updatedAt     DateTime  @updatedAt
-
-  doctorId String?
-  doctor   doctors? @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-
-  clinicId String?
-  clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-
-  consultationId String?
-  consultation   Consultation? @relation(fields: [consultationId], references: [id], onDelete: Cascade)
-
-  patientId String?
-  patient   Patient? @relation(fields: [patientId], references: [id], onDelete: Cascade)
-
-  appointmentId String?     
-  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-
-
-  @@index([consultationId,patientId,doctorId,clinicId])
   @@map("payments")
 }
-enum PaymentMethod{
-CASH
-ONLINE
+
+enum PaymentMethod {
+  CASH
+  ONLINE
 }
-enum PaymentStatus{
-  FULL 
-  PARTIAL
-}
+
 enum AppointmentStatus {
   INCOMPLETE
   IN_PROGRESS
@@ -665,18 +630,19 @@ enum DayOfWeek {
   SUNDAY
 }
 
-enum documents_entityType {
+enum entityType {
   CLINIC
   CONSULTATION
   DOCTOR
 }
 
-enum payments_paymentMethod {
-  CASH
-  ONLINE
-}
-
-enum payments_status {
+enum PaymentStatus {
   FULL
   PARTIAL
+}
+enum TransactionStatus {
+  CREATED
+  SUCCESS
+  FAILED
+  CANCELLED
 }

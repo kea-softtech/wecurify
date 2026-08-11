@@ -59,3 +59,16 @@ modified: src/component/main/consultation/paymentmodal.tsx
 modified: src/component/ui/consultationcard.tsx
 modified: src/hooks/usePayment.ts
 => changes for cash payment method
+
+---
+
+8/11/26:
+modified: .env
+modified: prisma/schema.prisma
+modified: src/app/api/payment/order/route.ts
+modified: src/app/api/payment/verify/route.ts
+modified: src/app/api/paymentapi.tsx
+modified: src/app/doctor/[id]/appointments/history/page.tsx
+modified: src/component/main/consultation/paymentmodal.tsx
+modified: src/hooks/usePayment.ts
+=> completed implementation for online mode when transaction status is cancelled/failed/success and when order is created accordingly changes in related route, ui, api funcation and prisma.schema

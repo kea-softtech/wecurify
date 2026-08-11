@@ -1,37 +1,46 @@
 import { CashPayload } from "@/src/component/interfaces/wecurify";
+//import { PaymentStatus } from "@/src/generated/prisma/enums";
 import apiRequest from "@/src/lib/apirequest";
 
-export const createPaymentOrder = async (amount: number) => {
+export async function createPaymentOrder(data: {
+  appointmentId: string;
+  consultationId: string;
+  paidAmount: number;
+  extraFee: number;
+  totalAmount: number;
+}) {
   const response = await fetch("/api/payment/order", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      amount,
-    }),
+    body: JSON.stringify(data),
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create payment order");
+    throw new Error("Unable to create payment order");
   }
 
   return response.json();
-};
+}
+export type PaymentStatus = "FULL" | "PARTIAL";
+
+export type TransactionStatus = "SUCCESS" | "FAILED" | "CANCELLED";
+
 export interface VerifyPaymentPayload {
   paymentMethod: "CASH" | "ONLINE";
-
   appointmentId: string;
   consultationId: string;
-
   paidAmount: number;
   extraFee: number;
   totalAmount: number;
-
-  razorpay_order_id?: string;
-  razorpay_payment_id?: string;
-  razorpay_signature?: string;
+  status?: PaymentStatus;
+  transactionStatus?: TransactionStatus;
+  razorpay_order_id?: string | null;
+  razorpay_payment_id?: string | null;
+  razorpay_signature?: string | null;
 }
+
 export const verifyPayment = async (payload: VerifyPaymentPayload) => {
   const response = await fetch("/api/payment/verify", {
     method: "POST",
@@ -41,11 +50,13 @@ export const verifyPayment = async (payload: VerifyPaymentPayload) => {
     body: JSON.stringify(payload),
   });
 
+  const data = await response.json();
+
   if (!response.ok) {
-    throw new Error("Payment verification failed");
+    throw new Error(data?.message || "Payment verification failed");
   }
 
-  return response.json();
+  return data;
 };
 
 export const insertCashPayment = async (data: CashPayload) => {

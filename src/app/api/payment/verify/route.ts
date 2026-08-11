@@ -129,13 +129,15 @@
 //   }
 // }
 
-import { prisma } from "@/src/lib/dbconnection";
-import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import crypto from "crypto";
+import { prisma } from "@/src/lib/dbconnection";
 
 export async function POST(req: NextRequest) {
+  let body: any = null;
+
   try {
-    const body = await req.json();
+    body = await req.json();
 
     const {
       paymentMethod,
@@ -147,9 +149,10 @@ export async function POST(req: NextRequest) {
       paidAmount,
       extraFee,
       totalAmount,
+      transactionStatus,
     } = body;
 
-    // Validate appointment
+    // console.log("Payment Verify Body:", body);
     const appointment = await prisma.appointment.findUnique({
       where: {
         id: appointmentId,
@@ -172,88 +175,227 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    console.log("paymentMethod-----------", body);
-    // Verify Razorpay only for online payment
     if (paymentMethod === "ONLINE") {
-      const expectedSignature = crypto
-        .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
-        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-        .digest("hex");
-
-      if (expectedSignature !== razorpay_signature) {
-        return NextResponse.json(
-          {
-            success: false,
-            message: "Invalid payment signature",
+      if (transactionStatus === "FAILED") {
+        const payment = await prisma.payment.create({
+          data: {
+            appointmentId,
+            consultationId,
+            doctorId: appointment.doctorId,
+            clinicId: appointment.clinicId,
+            patientId: appointment.patientId,
+            paidAmount: Number(paidAmount ?? 0),
+            extraFee: Number(extraFee ?? 0),
+            totalAmount: Number(totalAmount ?? 0),
+            paymentMethod: "ONLINE",
+            status: "PARTIAL",
+            transactionStatus: "FAILED",
+            orderId: razorpay_order_id ?? null,
+            paymentId: razorpay_payment_id ?? null,
+            signature: null,
           },
-          { status: 400 },
-        );
+        });
+
+        return NextResponse.json({
+          success: true,
+          message: "Failed payment recorded",
+          payment,
+        });
       }
+
+      if (transactionStatus === "CANCELLED") {
+        const payment = await prisma.payment.create({
+          data: {
+            appointmentId,
+            consultationId,
+            doctorId: appointment.doctorId,
+            clinicId: appointment.clinicId,
+            patientId: appointment.patientId,
+            paidAmount: Number(paidAmount ?? 0),
+            extraFee: Number(extraFee ?? 0),
+            totalAmount: Number(totalAmount ?? 0),
+            paymentMethod: "ONLINE",
+            status: "PARTIAL",
+            transactionStatus: "CANCELLED",
+            orderId: razorpay_order_id ?? null,
+            paymentId: razorpay_payment_id ?? null,
+            signature: null,
+          },
+        });
+
+        return NextResponse.json({
+          success: true,
+          message: "Payment cancellation recorded",
+          payment,
+        });
+      }
+
+      if (transactionStatus === "SUCCESS") {
+        if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Missing Razorpay payment details",
+            },
+            { status: 400 },
+          );
+        }
+
+        const expectedSignature = crypto
+          .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
+          .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+          .digest("hex");
+
+        if (expectedSignature !== razorpay_signature) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Invalid payment signature",
+            },
+            { status: 400 },
+          );
+        }
+
+        const previousPayments = await prisma.payment.findMany({
+          where: {
+            consultationId,
+            transactionStatus: "SUCCESS",
+          },
+          select: {
+            paidAmount: true,
+          },
+        });
+
+        const alreadyPaid = previousPayments.reduce(
+          (sum, payment) => sum + Number(payment.paidAmount ?? 0),
+          0,
+        );
+
+        const currentPaid = Number(paidAmount ?? 0);
+
+        const totalPaid = alreadyPaid + currentPaid;
+
+        const paymentStatus =
+          totalPaid >= Number(totalAmount) ? "FULL" : "PARTIAL";
+
+        const payment = await prisma.payment.create({
+          data: {
+            appointmentId,
+            consultationId,
+            doctorId: appointment.doctorId,
+            clinicId: appointment.clinicId,
+            patientId: appointment.patientId,
+            paidAmount: currentPaid,
+            extraFee: Number(extraFee ?? 0),
+            totalAmount: Number(totalAmount ?? 0),
+            paymentMethod: "ONLINE",
+            status: paymentStatus,
+            transactionStatus: "SUCCESS",
+            orderId: razorpay_order_id,
+            paymentId: razorpay_payment_id,
+            signature: razorpay_signature,
+          },
+        });
+
+        await prisma.appointment.update({
+          where: {
+            id: appointmentId,
+          },
+          data: {
+            status: paymentStatus === "FULL" ? "COMPLETED" : "DUEPAYMENT",
+          },
+        });
+
+        return NextResponse.json({
+          success: true,
+          message: "Payment successful",
+          payment,
+        });
+      }
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid payment status",
+        },
+        { status: 400 },
+      );
     }
 
-    // Calculate previous paid amount
-    const previousPayments = await prisma.payment.findMany({
-      where: {
-        consultationId,
-      },
-      select: {
-        paidAmount: true,
-      },
-    });
+    //cash payment
+    if (paymentMethod === "CASH") {
+      const previousPayments = await prisma.payment.findMany({
+        where: {
+          consultationId,
+          transactionStatus: "SUCCESS",
+        },
+        select: {
+          paidAmount: true,
+        },
+      });
 
-    const alreadyPaid = previousPayments.reduce(
-      (sum, payment) => sum + Number(payment.paidAmount),
-      0,
+      const alreadyPaid = previousPayments.reduce(
+        (sum, payment) => sum + Number(payment.paidAmount ?? 0),
+        0,
+      );
+
+      const currentPaid = Number(paidAmount ?? 0);
+
+      const totalPaid = alreadyPaid + currentPaid;
+
+      const paymentStatus =
+        totalPaid >= Number(totalAmount) ? "FULL" : "PARTIAL";
+
+      const payment = await prisma.payment.create({
+        data: {
+          appointmentId,
+          consultationId,
+
+          doctorId: appointment.doctorId,
+          clinicId: appointment.clinicId,
+          patientId: appointment.patientId,
+
+          paidAmount: currentPaid,
+          extraFee: Number(extraFee ?? 0),
+          totalAmount: Number(totalAmount ?? 0),
+
+          paymentMethod: "CASH",
+
+          status: paymentStatus,
+
+          transactionStatus: "SUCCESS",
+
+          orderId: null,
+          paymentId: null,
+          signature: null,
+        },
+      });
+
+      await prisma.appointment.update({
+        where: {
+          id: appointmentId,
+        },
+        data: {
+          status: paymentStatus === "FULL" ? "COMPLETED" : "DUEPAYMENT",
+        },
+      });
+
+      return NextResponse.json({
+        success: true,
+        message: "Cash payment successful",
+        payment,
+      });
+    }
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Invalid payment method",
+      },
+      { status: 400 },
     );
-
-    const currentPaid = Number(paidAmount);
-
-    const totalPaid = alreadyPaid + currentPaid;
-
-    const paymentStatus = totalPaid >= Number(totalAmount) ? "FULL" : "PARTIAL";
-
-    // Create payment
-    const payment = await prisma.payment.create({
-      data: {
-        appointmentId,
-        consultationId,
-
-        doctorId: appointment.doctorId,
-        clinicId: appointment.clinicId,
-        patientId: appointment.patientId,
-
-        paidAmount: currentPaid,
-        extraFee: Number(extraFee),
-        totalAmount: Number(totalAmount),
-
-        paymentMethod,
-        status: paymentStatus,
-
-        orderId: paymentMethod === "ONLINE" ? razorpay_order_id : null,
-
-        paymentId: paymentMethod === "ONLINE" ? razorpay_payment_id : null,
-
-        signature: paymentMethod === "ONLINE" ? razorpay_signature : null,
-      },
-    });
-
-    // Update appointment status
-    await prisma.appointment.update({
-      where: {
-        id: appointmentId,
-      },
-      data: {
-        status: paymentStatus === "FULL" ? "COMPLETED" : "DUEPAYMENT",
-      },
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: `${paymentMethod} payment successful`,
-      payment,
-    });
   } catch (error) {
-    console.error(error);
+    console.error("Payment API error:", error);
 
     return NextResponse.json(
       {

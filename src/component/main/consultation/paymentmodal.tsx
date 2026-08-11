@@ -49,20 +49,18 @@ export default function PaymentModal({
     totalAmount - (Number(paidAmount) + Number(payAmount)),
     0,
   );
-  const { onlinePayment, loading } = usePayment();
+  const { onlinePayment, loading } = usePayment({
+    appointmentId,
+    consultationId,
+    paidAmount,
+    extraFee,
+    totalAmount,
+  });
 
   const toast = useToast();
 
   const handleCashPayment = async () => {
     try {
-      console.log({
-        paymentMethod: "CASH",
-        appointmentId,
-        consultationId,
-        paidAmount: payAmount,
-        extraFee,
-        totalAmount,
-      });
       await verifyPayment({
         paymentMethod: "CASH",
         appointmentId,

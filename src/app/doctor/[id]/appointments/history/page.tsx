@@ -35,7 +35,7 @@ export default function AppointmentsHistoryPage() {
   const [apt, setApt] = useState<AppointmentIB[]>([]);
   const router = useRouter();
   const [selectedStatus, setSelectedStatus] = useState("INPROGRESS");
-  console.log("selectedStatus-------", selectedStatus);
+
   const [selectedClinic, setSelectedClinic] = useState("");
   // const { setHeader } = useHeader();
   const status = [
@@ -92,7 +92,7 @@ export default function AppointmentsHistoryPage() {
       }));
 
       setApt(formattedData);
-      console.log(data);
+      //  console.log(data);
     } catch (error) {
       console.log(error);
     } finally {
@@ -121,7 +121,7 @@ export default function AppointmentsHistoryPage() {
     <Flex minH="100vh" direction="column">
       <Flex flex="1">
         {" "}
-        {/* <Sidebar doctorId={doctorId} /> */}
+        k{/* <Sidebar doctorId={doctorId} /> */}
         <Box flex="1" p={6}>
           <Tabs
             index={status.findIndex((s) => s.value === selectedStatus)}
