@@ -328,6 +328,7 @@ export interface Treatment {
   doctorId: string;
 }
 export interface AddMedicine {
+  id?: string;
   name: string;
   mg: number;
   doctorId: string;

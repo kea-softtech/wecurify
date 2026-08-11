@@ -20,7 +20,7 @@ interface TreatmentModalProps {
   isOpen: boolean;
   onClose: () => void;
   doctorId: string;
-  onSuccess: () => void;
+  onSuccess?: () => void;
 }
 
 export default function TreatmentModal({
@@ -60,7 +60,7 @@ export default function TreatmentModal({
         name: "",
         fees: "",
       });
-      onSuccess();
+      onSuccess?.();
       onClose();
     } catch (error) {
       console.error("Error saving treatment:", error);

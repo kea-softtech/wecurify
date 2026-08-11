@@ -63,17 +63,17 @@ export default function LabWorkPage() {
       // const workres = await getDoctorWork(docId);
       // const labres = await getDoctorLabs(docId);
       const master_res = await getDoctorLaboratoryWork(docId);
-      // const formatData: LaboratoryWork[] = master_res.data.map(
-      //   (lb: LaboratoryWork) => ({
-      //     ...lb,
-      //     workName: lb.workName,
-      //     price: lb.price,
-      //     clinicName: lb.clinic?.clinicName,
-      //     labName: lb.lab?.labName,
-      //     fullName: lb.patient?.fullName,
-      //   }),
-      // );
-      setData(master_res.data);
+      const formatData: LaboratoryWork[] = master_res.data.map(
+        (lb: LaboratoryWork) => ({
+          ...lb,
+          workName: lb.workName,
+          price: lb.price,
+          clinicName: lb.clinic?.clinicName,
+          labName: lb.lab?.labName,
+          fullName: lb.patient?.fullName,
+        }),
+      );
+      setData(formatData);
       console.log(master_res);
     } catch (error) {
       console.log(error);
@@ -96,19 +96,19 @@ export default function LabWorkPage() {
       header: "LAB WORK",
     },
     {
-      key: "clinic",
+      key: "clinicName",
       header: "CLINIC",
-      render: (_, row) => row.clinic?.clinicName ?? "-",
+      // render: (_, row) => row.clinic?.clinicName ?? "-",
     },
     {
-      key: "patient",
+      key: "fullName",
       header: "PATIENT NAME",
-      render: (_, row) => row.patient?.fullName ?? "-",
+      // render: (_, row) => row.patient?.fullName ?? "-",
     },
     {
-      key: "lab",
+      key: "labName",
       header: "LAB NAME",
-      render: (_, row) => row.lab?.labName ?? "-",
+      // render: (_, row) => row.lab?.labName ?? "-",
     },
     {
       key: "price",

@@ -23,7 +23,7 @@ interface AddOptionModalProps {
   label: string;
   placeholder: string;
 
-  createFunction?: (value: string) => Promise<any>;
+  createFunction?: (value: string) => Promise<void>;
   onSuccess?: () => Promise<void> | void;
   onCreated?: (value: string) => void;
 }
@@ -55,7 +55,7 @@ export default function AddOptionModal({
     try {
       setLoading(true);
 
-      await createFunction(value);
+      await createFunction?.(value);
 
       await onSuccess?.();
 

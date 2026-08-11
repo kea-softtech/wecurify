@@ -60,8 +60,10 @@ export const inventorySchema = z.object({
 
   quantity: z
     .number({
-      required_error: "Quantity is required",
-      invalid_type_error: "Quantity must be a number",
+      error: (issue) =>
+        issue.input === undefined
+          ? "Quantity is required"
+          : "Quantity must be a number",
     })
     .min(1, "Quantity must be greater than 0"),
 
@@ -69,8 +71,8 @@ export const inventorySchema = z.object({
 
   cost: z
     .number({
-      required_error: "Cost is required",
-      invalid_type_error: "Cost must be a number",
+      error: (issue) =>
+        issue.input === undefined ? "Cost is required" : "Cost must be a number",
     })
     .min(1, "Cost must be greater than 0"),
 
@@ -79,11 +81,17 @@ export const inventorySchema = z.object({
   clinicId: z.string().trim().min(1, "Please select clinic"),
 
   inwardDate: z.date({
-    required_error: "Inward Date is required",
+    error: (issue) =>
+      issue.input === undefined
+        ? "Inward Date is required"
+        : "Inward Date must be a valid date",
   }),
 
   expiryDate: z.date({
-    required_error: "Expiry Date is required",
+    error: (issue) =>
+      issue.input === undefined
+        ? "Expiry Date is required"
+        : "Expiry Date must be a valid date",
   }),
 });
 

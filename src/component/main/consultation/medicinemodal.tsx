@@ -21,7 +21,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { getDocotorMedicine } from "@/src/app/api/medicineapi";
-import { AddMedicine } from "../../constants/wecurify";
+import { AddMedicine } from "../../interfaces/wecurify";
 
 interface Props {
   isOpen: boolean;

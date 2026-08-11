@@ -20,7 +20,7 @@ interface MedicineModalProps {
   isOpen: boolean;
   onClose: () => void;
   doctorId: string;
-  onSuccess: () => void;
+  onSuccess?: () => void;
 }
 
 export default function MedicineModal({
@@ -55,7 +55,7 @@ export default function MedicineModal({
         status: "success",
         position: "top-right",
       });
-      onSuccess();
+      onSuccess?.();
       onClose();
       setMedicine({ name: "", mg: "" });
     } catch (error) {

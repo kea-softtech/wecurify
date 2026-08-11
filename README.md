@@ -72,3 +72,17 @@ modified: src/app/doctor/[id]/appointments/history/page.tsx
 modified: src/component/main/consultation/paymentmodal.tsx
 modified: src/hooks/usePayment.ts
 => completed implementation for online mode when transaction status is cancelled/failed/success and when order is created accordingly changes in related route, ui, api funcation and prisma.schema
+
+---
+
+        modified:   src/app/doctor/[id]/lab-work/page.tsx
+        modified:   src/component/common/AddOptionModal.tsx
+        modified:   src/component/common/SearchableSelectField.tsx
+        modified:   src/component/forms/addClinicform.tsx
+        modified:   src/component/interfaces/wecurify.ts
+        modified:   src/component/main/consultation/medicinemodal.tsx
+        modified:   src/doctor/modalbox/medicinemodal.tsx
+        modified:   src/doctor/modalbox/treatmentmodal.tsx
+        modified:   src/lib/utils/inventorySchema.ts
+
+=> resolved build error from above files

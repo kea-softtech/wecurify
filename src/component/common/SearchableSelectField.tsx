@@ -31,7 +31,7 @@ interface SearchableSelectFieldProps<T extends FieldValues> {
   options: SelectOption[];
   error?: string;
 
-  createFunction?: (value: string) => Promise<unknown>;
+  createFunction?: (value: string) => Promise<void>;
   refresh?: () => Promise<void> | void;
 }
 
