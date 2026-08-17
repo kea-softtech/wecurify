@@ -76,7 +76,6 @@ export default function LaboratoryWork() {
         startDate,
         endDate,
       });
-      // const labs = response.data.map((item: LaboratoryWorkList) => item.lab);
       setLaboratoryWork(response.data);
     } catch (error) {
       console.error(error);

@@ -4,7 +4,11 @@ import {
   deleteLaboratoryWork,
   getDoctorLaboratoryWork,
 } from "@/src/app/api/labworkapi";
-import { LaboratoryWork } from "@/src/component/interfaces/wecurify";
+import {
+  LaboratoryWork,
+  type LaboratoryWorkList,
+} from "@/src/component/interfaces/wecurify";
+import LabDetailsModal from "@/src/component/labwork/LabDetailsModal";
 import AddLabModal from "@/src/component/ui/addlabmodal";
 import AddLabWorkModal from "@/src/component/ui/addlabwork";
 import AddWorkModal from "@/src/component/ui/addwork";
@@ -14,13 +18,18 @@ import DataTable from "@/src/component/ui/table";
 import { useDisclosure } from "@chakra-ui/react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-
 export default function LabWorkPage() {
   const {
     isOpen: isWorkOpen,
     onOpen: onWorkOpen,
     onClose: onWorkClose,
   } = useDisclosure();
+  const {
+    isOpen: isViewOpen,
+    onOpen: onViewOpen,
+    onClose: onViewClose,
+  } = useDisclosure();
+
   const {
     isOpen: isLabOpen,
     onOpen: onLabOpen,
@@ -36,7 +45,9 @@ export default function LabWorkPage() {
   const docId = params.id as string;
   const { setHeader } = useHeader();
   const [data, setData] = useState<LaboratoryWork[]>([]);
-
+  const [editLabWork, setEditLabWork] = useState<LaboratoryWork | null>(null);
+  const [selectedLabWork, setSelectedLabWork] =
+    useState<LaboratoryWorkList | null>(null);
   const openLabModal = () => onLabOpen();
   const openWorkModal = () => onWorkOpen();
 
@@ -60,21 +71,8 @@ export default function LabWorkPage() {
 
   const fetchLabwork = async () => {
     try {
-      // const workres = await getDoctorWork(docId);
-      // const labres = await getDoctorLabs(docId);
       const master_res = await getDoctorLaboratoryWork(docId);
-      const formatData: LaboratoryWork[] = master_res.data.map(
-        (lb: LaboratoryWork) => ({
-          ...lb,
-          workName: lb.workName,
-          price: lb.price,
-          clinicName: lb.clinic?.clinicName,
-          labName: lb.lab?.labName,
-          fullName: lb.patient?.fullName,
-        }),
-      );
-      setData(formatData);
-      console.log(master_res);
+      setData(master_res.data);
     } catch (error) {
       console.log(error);
     }
@@ -85,6 +83,10 @@ export default function LabWorkPage() {
     } catch (error) {
       console.log(error);
     }
+  };
+  const handleEdit = (row: LaboratoryWork) => {
+    setEditLabWork(row);
+    onLabWorkOpen();
   };
   useEffect(() => {
     fetchLabwork();
@@ -115,7 +117,10 @@ export default function LabWorkPage() {
       header: "PRICE",
     },
   ];
-
+  const handleView = (row: LaboratoryWork) => {
+    setSelectedLabWork(row);
+    onViewOpen();
+  };
   return (
     <>
       <DataTable
@@ -124,6 +129,13 @@ export default function LabWorkPage() {
         data={data}
         addButton={{ label: "Add Lab work", onClick: onLabWorkOpen }}
         onDelete={(row) => handleDelete(row)}
+        onEdit={handleEdit}
+        onView={handleView}
+      />
+      <LabDetailsModal
+        isOpen={isViewOpen}
+        onClose={onViewClose}
+        data={selectedLabWork}
       />
       <AddWorkModal
         isOpen={isWorkOpen}
@@ -135,6 +147,7 @@ export default function LabWorkPage() {
         isOpen={isLabWorkOpen}
         onClose={onLabWorkClose}
         doctorId={docId}
+        editData={editLabWork}
       />
     </>
   );

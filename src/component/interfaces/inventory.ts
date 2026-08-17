@@ -47,6 +47,16 @@ export interface CreateInventoryPayload {
   expiryDate: Date;
 }
 
+export interface OutwardStock {
+  id: string;
+  inventoryId: string;
+  usedStock: number;
+  outwardDate: string;
+}
+
 export interface Inventory extends CreateInventoryPayload {
   id: string;
+  remainingStock: number;
+  totalUsedStock: number;
+  outwardStocks: OutwardStock[];
 }

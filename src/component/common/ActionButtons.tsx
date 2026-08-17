@@ -1,44 +1,42 @@
 "use client";
 
-import {
-  HStack,
-  IconButton,
-  Tooltip,
-} from "@chakra-ui/react";
-import {
-  ViewIcon,
-  EditIcon,
-  DeleteIcon,
-} from "@chakra-ui/icons";
+import { HStack, IconButton, Tooltip } from "@chakra-ui/react";
+import { ViewIcon, EditIcon, DeleteIcon, MinusIcon } from "@chakra-ui/icons";
 
 interface ActionButtonsProps {
   onView?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
-
+  onExtract?: () => void;
   isViewDisabled?: boolean;
   isEditDisabled?: boolean;
   isDeleteDisabled?: boolean;
+  isExtractDisabled?: boolean;
 }
 
 export default function ActionButtons({
   onView,
   onEdit,
   onDelete,
+  onExtract,
   isViewDisabled = false,
   isEditDisabled = false,
   isDeleteDisabled = false,
+  isExtractDisabled = false,
 }: ActionButtonsProps) {
   return (
     <HStack spacing={2}>
       {onView && (
-        <Tooltip label="View">
+        <Tooltip color="app.primary" bg="app.hoverColor" label="View">
           <IconButton
             aria-label="View"
             icon={<ViewIcon />}
             size="sm"
             variant="ghost"
-            colorScheme="blue"
+            color="app.primary"
+            _hover={{
+              bg: "app.hoverColor",
+            }}
             onClick={onView}
             isDisabled={isViewDisabled}
           />
@@ -46,27 +44,48 @@ export default function ActionButtons({
       )}
 
       {onEdit && (
-        <Tooltip label="Edit">
+        <Tooltip color="app.primary" bg="app.hoverColor" label="Edit">
           <IconButton
             aria-label="Edit"
             icon={<EditIcon />}
             size="sm"
             variant="ghost"
-            colorScheme="green"
+            color="app.primary"
+            _hover={{
+              bg: "app.hoverColor",
+            }}
             onClick={onEdit}
             isDisabled={isEditDisabled}
           />
         </Tooltip>
       )}
-
+      {onExtract && (
+        <Tooltip color="app.primary" bg="app.hoverColor" label="Extract Stock">
+          <IconButton
+            aria-label="Extract Stock"
+            icon={<MinusIcon />}
+            size="sm"
+            variant="ghost"
+            color="app.primary"
+            _hover={{
+              bg: "app.hoverColor",
+            }}
+            onClick={onExtract}
+            isDisabled={isExtractDisabled}
+          />
+        </Tooltip>
+      )}
       {onDelete && (
-        <Tooltip label="Delete">
+        <Tooltip color="app.primary" bg="app.hoverColor" label="Delete">
           <IconButton
             aria-label="Delete"
             icon={<DeleteIcon />}
             size="sm"
             variant="ghost"
-            colorScheme="red"
+            color="app.primary"
+            _hover={{
+              bg: "app.hoverColor",
+            }}
             onClick={onDelete}
             isDisabled={isDeleteDisabled}
           />

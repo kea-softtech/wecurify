@@ -194,16 +194,26 @@ model Inventory {
   spoc             String
   inwardDate       DateTime
   expiryDate       DateTime
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
-  remainingStock   Int            @default(0)
-  totalUsedStock   Int            @default(0)
-  clinic           Clinic         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  doctor           doctors        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  OutwardStock     OutwardStock[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  remainingStock   Int      @default(0)
+  totalUsedStock   Int      @default(0)
+  outward          String   @db.LongText
+  clinic           Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  doctor           doctors  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId])
   @@index([clinicId])
+}
+
+model OutwardStock {
+  id          String    @id @default(cuid())
+  inventoryId String
+  usedStock   Int
+  outwardDate DateTime  @default(now())
+  inventory   Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+
+  @@index([inventoryId])
 }
 
 model InventoryItem {
@@ -572,28 +582,28 @@ model Premedication {
 }
 
 model Payment {
-  id                String             @id @default(cuid())
-  paidAmount        Decimal?           @db.Decimal(10, 2)
-  extraFee          Decimal?           @db.Decimal(10, 2)
-  totalAmount       Decimal?           @db.Decimal(10, 2)
-  paymentMethod     PaymentMethod
-  status            PaymentStatus
-  orderId           String?
-  paymentId         String?
-  signature         String?
-  createAt          DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  doctorId          String?
-  clinicId          String?
-  consultationId    String?
-  patientId         String?
-  appointmentId     String?
-  transactionStatus TransactionStatus?
-  appointment       Appointment?       @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  clinic            Clinic?            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  consultation      Consultation?      @relation(fields: [consultationId], references: [id], onDelete: Cascade)
-  doctor            doctors?           @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  patient           Patient?           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  id             String          @id @default(cuid())
+  paidAmount     Decimal?        @db.Decimal(10, 2)
+  extraFee       Decimal?        @db.Decimal(10, 2)
+  totalAmount    Decimal?        @db.Decimal(10, 2)
+  paymentMethod  PaymentMethod
+  status         PaymentStatus
+    transactionStatus TransactionStatus?
+  orderId        String?
+  paymentId      String?
+  signature      String?
+  createAt       DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  doctorId       String?
+  clinicId       String?
+  consultationId String?
+  patientId      String?
+  appointmentId  String?
+  appointment    Appointment?    @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  clinic         Clinic?         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  consultation   Consultation?   @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  doctor         doctors?        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient        Patient?        @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   @@index([consultationId, patientId, doctorId, clinicId])
   @@index([appointmentId], map: "payments_appointmentId_fkey")
