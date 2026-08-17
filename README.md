@@ -86,3 +86,33 @@ modified: src/hooks/usePayment.ts
         modified:   src/lib/utils/inventorySchema.ts
 
 => resolved build error from above files
+
+---
+
+17/8/26
+modified: .env
+modified: package.json
+modified: prisma/schema.prisma
+modified: src/app/api/[model]/route.ts
+modified: src/app/doctor/[id]/edit/page.tsx
+deleted: src/component/interfaces/summary.tsx
+modified: src/component/main/consultation/mainconsultation.tsx
+modified: src/component/main/consultation/summary.tsx
+modified: src/lib/apirequest.ts
+
+---
+
+package-lock.json
+scripts/cron.ts
+src/app/api/billingapi.tsx
+src/app/api/prescription/
+src/component/interfaces/billing.ts
+src/component/interfaces/summary.ts
+src/component/main/consultation/doctorbilling.tsx
+src/component/main/consultation/paybillinginvoice.tsx
+src/component/main/consultation/pdfusagecard.tsx
+src/component/main/consultation/prescriptionviewer.tsx
+src/lib/prescriptionhelper.ts
+src/lib/razorpay.ts
+=> completed billing for pdf generation when doctor downloads.
+src/app/api/prescription/ under this route consist business logic for generate invoices, payment and download for prescription billing. creates helper function and respective UI for this requirement. created cron functionality to generate monthly invoices

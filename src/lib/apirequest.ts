@@ -1,7 +1,5 @@
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL; // relative path (Next.js handles it)
 async function apiRequest(model: string, method: string, body?: any) {
-  console.log("BODY:", body);
-
   // Build URL
   const url =
     body && method === "GET"

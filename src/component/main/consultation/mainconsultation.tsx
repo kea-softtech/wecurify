@@ -23,6 +23,7 @@ import TreatmentTab from "./treatmenttab";
 import TestTab from "./testtab";
 import PremedicationTab from "./premedicationtab";
 import PaymentModal from "./paymentmodal";
+import PrescriptionViewer from "./prescriptionviewer";
 
 interface props {
   clinicId: string;
@@ -35,7 +36,6 @@ const ConsultationContainer = ({
   appointmentId,
 }: props) => {
   const params = useParams();
-  const router = useRouter();
   const doctorId = params?.id as string;
   const [tabValue, setTabValue] = useState(0);
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -51,17 +51,12 @@ const ConsultationContainer = ({
         const res = await getAppointmetById(appointmentId!);
         setapt(res.data);
         setFee(res?.data?.slot?.schedule?.consultationFee);
-        // console.log(
-        //   "slot-----------",
-        //   res?.data?.slot?.schedule?.consultationFee,
-        // );
       } catch (error) {
         console.log(error);
       }
     };
     data();
   }, []);
-  console.log("ConsultationContainer", consultationId);
 
   const goToEducation = () => setTabValue(1);
   const goToExperience = () => setTabValue(2);
@@ -132,9 +127,10 @@ const ConsultationContainer = ({
                   <Button colorScheme="green" onClick={onOpen} mb={4}>
                     Pay Now
                   </Button>
-                  <PDFViewer width="100%" height="800">
+                  {/* <PDFViewer width="100%" height="800">
                     <PrescriptionPDF appointment={apt} />
-                  </PDFViewer>
+                  </PDFViewer> */}
+                  <PrescriptionViewer appointment={apt} />
                 </>
               ) : null}
             </TabPanel>

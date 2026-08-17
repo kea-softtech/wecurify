@@ -52,6 +52,9 @@ const allowedModels = [
   "LabTest",
   "Symptom",
   "Payment",
+  "PdfUsage",
+  "BillingInvoice",
+  "BillingPayment",
 ];
 
 function validateModel(model: string) {
@@ -267,7 +270,16 @@ export async function GET(
             document: true,
           },
         },
-        doctor: true,
+        doctor: {
+          include: {
+            doctorEducations: {
+              include: {
+                specialization: true,
+                degree: true,
+              },
+            },
+          },
+        },
         slot: {
           include: {
             schedule: true,
