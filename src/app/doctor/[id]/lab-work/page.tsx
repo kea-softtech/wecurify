@@ -100,17 +100,17 @@ export default function LabWorkPage() {
     {
       key: "clinicName",
       header: "CLINIC",
-      // render: (_, row) => row.clinic?.clinicName ?? "-",
+      render: (_, row) => row.clinic?.clinicName ?? "-",
     },
     {
       key: "fullName",
       header: "PATIENT NAME",
-      // render: (_, row) => row.patient?.fullName ?? "-",
+      render: (_, row) => row.patient?.fullName ?? "-",
     },
     {
       key: "labName",
       header: "LAB NAME",
-      // render: (_, row) => row.lab?.labName ?? "-",
+      render: (_, row) => row.lab?.labName ?? "-",
     },
     {
       key: "price",
