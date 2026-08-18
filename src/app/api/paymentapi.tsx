@@ -40,6 +40,14 @@ export interface VerifyPaymentPayload {
   razorpay_payment_id?: string | null;
   razorpay_signature?: string | null;
 }
+export interface PaymentReport {
+  label: string;
+  amount: number;
+}
+
+interface PaymentReportResponse {
+  data: PaymentReport[];
+}
 
 export const verifyPayment = async (payload: VerifyPaymentPayload) => {
   const response = await fetch("/api/payment/verify", {
@@ -61,4 +69,38 @@ export const verifyPayment = async (payload: VerifyPaymentPayload) => {
 
 export const insertCashPayment = async (data: CashPayload) => {
   apiRequest("Payment", "POST", data);
+};
+
+export const getPaymentReport = async ({
+  doctorId,
+  year,
+  type,
+  month,
+}: {
+  doctorId: string;
+  year: number;
+  type: "monthly" | "yearly";
+  month?: number;
+}): Promise<PaymentReport[]> => {
+  const params = new URLSearchParams({
+    doctorId,
+    year: String(year),
+    type,
+  });
+
+  if (month) {
+    params.append("month", String(month));
+  }
+
+  const response = await fetch(
+    `/api/payment/report?${params.toString()}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch payment report");
+  }
+
+  const result: PaymentReportResponse = await response.json();
+
+  return result.data;
 };

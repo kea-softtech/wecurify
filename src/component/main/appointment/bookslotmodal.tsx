@@ -32,18 +32,11 @@ export default function BookingConfirmationModal({
   loading = false,
 }: BookingConfirmationModalProps) {
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      isCentered
-      size="md"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} isCentered size="md">
       <ModalOverlay bg="blackAlpha.500" />
 
       <ModalContent borderRadius="xl">
-        <ModalHeader fontSize="2xl">
-          Confirm Appointment
-        </ModalHeader>
+        <ModalHeader fontSize="2xl">Confirm Appointment</ModalHeader>
 
         <ModalBody>
           <Box
@@ -54,9 +47,7 @@ export default function BookingConfirmationModal({
             borderColor="blue.100"
           >
             <VStack align="start" spacing={2}>
-              <Text fontWeight="600">
-                You are about to book this slot:
-              </Text>
+              <Text fontWeight="600">You are about to book this slot:</Text>
 
               <Text>
                 <strong>Clinic:</strong> {clinicName}
@@ -71,15 +62,13 @@ export default function BookingConfirmationModal({
 
         <ModalFooter>
           <HStack spacing={3}>
-            <Button
-              variant="outline"
-              onClick={onClose}
-            >
+            <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
 
             <Button
-              colorScheme="blue"
+              bgColor="app.primary"
+              color="app.color"
               onClick={onConfirm}
               isLoading={loading}
               loadingText="Booking..."

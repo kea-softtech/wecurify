@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Clinic } from "../interfaces/wecurify";
 import ClinicCard from "../ui/cliniccard";
+import { useHeader } from "../ui/headercontext";
 interface props {
   dId?: string;
   pId?: string;
@@ -12,7 +13,12 @@ interface props {
 const DoctorClinicList = ({ dId, pId }: props) => {
   const router = useRouter();
   const [clinics, setClinics] = useState<Clinic[]>([]);
-
+  const { setHeader } = useHeader();
+  useEffect(() => {
+    setHeader({
+      title: "Clinic List",
+    });
+  }, []);
   useEffect(() => {
     const fetch = async () => {
       try {

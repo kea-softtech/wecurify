@@ -1,19 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useState } from "react";
 import { getDoctor } from "../app/api/doctorapi";
 import type { ClinicPayload } from "../component/interfaces/wecurify";
 
-export const useDoctor = (doctorId: string) => {
+export const useDoctor = () => {
   const [clinics, setClinics] = useState<ClinicPayload[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const fetchDoctor = async () => {
+  const fetchDoctor = async (doctorId:string) => {
     try {
       setLoading(true);
-
       const response = await getDoctor(doctorId);
-      console.log("response===========", response);
       setClinics(response.result?.[0]?.clinicList || []);
     } catch (error) {
       console.error(error);
@@ -21,12 +19,6 @@ export const useDoctor = (doctorId: string) => {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (doctorId) {
-      fetchDoctor();
-    }
-  }, [doctorId]);
 
   return {
     clinics,

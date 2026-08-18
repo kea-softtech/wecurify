@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   getCategories,
   getInventoryItems,
@@ -45,10 +45,7 @@ export const useInventory = () => {
     }
   };
 
-  useEffect(() => {
-    fetchInventoryData();
-  }, []);
-
+  
   return {
     loading,
     inventoryItems,

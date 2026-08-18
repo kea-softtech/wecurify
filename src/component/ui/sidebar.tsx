@@ -82,7 +82,7 @@ export default function Sidebar({ doctorId }: SidebarProps) {
         },
         {
           label: "Reports",
-          path: `/doctor/${doctorId}/reports`,
+          path: `/doctor/${doctorId}/reports/reportchart`,
           icon: FiFileText,
         },
       ],
