@@ -1,19 +1,30 @@
 "use client";
+import { getDocorClinics } from "@/src/app/api/clinicapi";
 import {
   deleteInventory,
   getInventoryByDoctor,
 } from "@/src/app/api/inventoryapi";
 import DeleteConfirmationModal from "@/src/component/common/deleteConfirmationModal";
 import type { Inventory } from "@/src/component/interfaces/inventory";
+import type { ClinicPayload } from "@/src/component/interfaces/wecurify";
 import AddInventoryModal from "@/src/component/inventory/AddInventoryModal";
 import ExtractStockModal from "@/src/component/inventory/ExtractStockModal";
 import ViewInventoryModal from "@/src/component/inventory/ViewInventoryModal";
 import { useHeader } from "@/src/component/ui/headercontext";
 import DataTable from "@/src/component/ui/table";
 import { MinusIcon } from "@chakra-ui/icons";
-import { IconButton, Text, Tooltip, useDisclosure } from "@chakra-ui/react";
+import {
+  Box,
+  Heading,
+  IconButton,
+  Text,
+  Tooltip,
+  useDisclosure,
+} from "@chakra-ui/react";
+import { Select } from "chakra-react-select";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+
 export default function Inventory() {
   const params = useParams();
   const doctorId = params.id as string;
@@ -35,6 +46,8 @@ export default function Inventory() {
   } = useDisclosure();
 
   const { setHeader } = useHeader();
+  const [clinics, setClinics] = useState<ClinicPayload[]>([]);
+  const [selectedClinicId, setSelectedClinicId] = useState("");
   const [inventory, setInventory] = useState<Inventory[]>([]);
   const [selectedInventory, setSelectedInventory] = useState<Inventory | null>(
     null,
@@ -43,10 +56,15 @@ export default function Inventory() {
     const data = await getInventoryByDoctor(doctorId);
     setInventory(data.data || []);
   };
+  const filteredInventory = selectedClinicId
+    ? inventory.filter((item) => item.clinicId === selectedClinicId)
+    : inventory;
+
   const handleExtract = (item: Inventory) => {
     setSelectedInventory(item);
     onExtractOpen();
   };
+
   useEffect(() => {
     setHeader({
       title: "Inward Report",
@@ -62,6 +80,21 @@ export default function Inventory() {
     });
     getInward();
   }, []);
+
+  useEffect(() => {
+    const fetchClinics = async () => {
+      try {
+        const response = await getDocorClinics(doctorId);
+        setClinics(response.data);
+      } catch (error) {
+        console.error("Failed to fetch clinics:", error);
+      }
+    };
+
+    if (doctorId) {
+      fetchClinics();
+    }
+  }, [doctorId]);
 
   const handleView = (item: Inventory) => {
     setSelectedInventory(item);
@@ -124,10 +157,35 @@ export default function Inventory() {
 
   return (
     <>
+      <Box mb={4} width="300px">
+        <Heading size="sm" mb={2}>
+          {" "}
+          Search data by clinic
+        </Heading>
+        <Select
+          placeholder="Select Clinic"
+          value={
+            clinics
+              .map((clinic) => ({
+                label: clinic.clinicName,
+                value: clinic.id || "",
+              }))
+              .find((option) => option.value === selectedClinicId) || null
+          }
+          options={clinics.map((clinic) => ({
+            label: clinic.clinicName,
+            value: clinic.id || "",
+          }))}
+          onChange={(selectedOption) => {
+            setSelectedClinicId(selectedOption?.value || "");
+          }}
+        />
+      </Box>
+
       <DataTable
         title=""
         columns={columns}
-        data={inventory}
+        data={filteredInventory}
         // loading={loading}
         onView={handleView}
         onEdit={handleEdit}
