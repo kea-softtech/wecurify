@@ -11,16 +11,61 @@ export interface Appointment {
   appointmentDate: string;
   createdAt: string;
   updatedAt: string;
-
-  doctor: doctors;
+  doctor: IBdoctor;
   patient: Patient;
-  clinic: Clinic;
+  clinic: SummaryClinic;
   slot: ClinicSlots;
   generalInfo?: GeneralInfo | null;
   consultations?: Consultation | null;
   followup: FollowUp[];
 }
-
+export interface IBdoctor {
+  name: string | null;
+  id: string;
+  mobile: string;
+  mpin: string;
+  createdAt: Date;
+  updatedAt: Date;
+  address: string | null;
+  bio: string | null;
+  gender: string | null;
+  namespace: string | null;
+  personalEmail: string | null;
+  photo: string | null;
+  parentDoctorId: string | null;
+  doctorEducations?: {
+    id: string;
+    specialization: specialization[];
+    degree: degree;
+  }[];
+}
+export interface specialization {
+  id: string;
+  specialization: string;
+}
+export interface degree {
+  id: string;
+  name: string;
+}
+export interface SummaryClinic {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date | null;
+  address: string | null;
+  clinicName: string;
+  clinicNumber: string | null;
+  accountNumber: string | null;
+  IFSCcode: string | null;
+  doctorId: string | null;
+  document?: {
+    id: string;
+    docType: string;
+    entityType: string;
+    fileId: string;
+    fileName: string;
+    fileUrl: string;
+  }[];
+}
 export interface Consultation {
   id: string;
   appointmentId: string;
@@ -71,7 +116,6 @@ export interface ConsultationTest {
   id: string;
   consultationId: string;
   testId: string;
-
   test: LabTest;
 }
 

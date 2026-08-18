@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import {
   Box,
@@ -17,6 +16,7 @@ import TreatmentList from "@/src/component/lists/treatmentlist";
 import DoctorEducationList from "@/src/component/lists/educationlist";
 import ExperienceList from "@/src/component/lists/experiencelist";
 import ClinicList from "@/src/component/lists/cliniclist";
+import BillingPage from "@/src/component/main/consultation/doctorbilling";
 
 export default function EditDoctor() {
   const params = useParams();
@@ -76,6 +76,7 @@ export default function EditDoctor() {
             <Tab>Clinic</Tab>
             <Tab>Treatment</Tab>
             <Tab>Medicine</Tab>
+            <Tab>Billing</Tab>
           </TabList>
 
           <TabPanels>
@@ -107,6 +108,9 @@ export default function EditDoctor() {
             <TabPanel>
               {/* <AddMedicineScreen doctorId={doctorId} /> */}
               <MedicineList docId={doctorId} />
+            </TabPanel>
+            <TabPanel>
+              <BillingPage doctorId={doctorId} />
             </TabPanel>
           </TabPanels>
         </Tabs>
