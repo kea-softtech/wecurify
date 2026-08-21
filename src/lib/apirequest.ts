@@ -22,12 +22,6 @@ async function apiRequest(model: string, method: string, body?: any) {
   }
 
   const result = await res.json();
-  // console.log("api request", result.data.data ?? result.data ?? result);
-  // return result.data.data ?? result.data ?? result;
-
-  // Safely access nested data without crashing
-  // const primary = result?.data?.data ?? result?.data ?? result ?? [];
-
   return result;
 }
 

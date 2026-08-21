@@ -128,6 +128,7 @@ export type ClinicPayload = {
   accountNumber?: string;
   IFSCcode?: string;
   services: string[];
+  clinicEmail?: string;
   doctorId: string;
   documents?: {
     entityType: "CLINIC";

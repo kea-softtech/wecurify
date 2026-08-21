@@ -50,6 +50,7 @@ const defaultForm: ClinicPayload = {
   IFSCcode: "",
   services: [],
   doctorId: "",
+  clinicEmail: "",
 };
 
 export default function ClinicForm({
@@ -272,6 +273,14 @@ export default function ClinicForm({
                   placeholder="Enter Clinic Address"
                   value={form.address}
                   onChange={(e) => handleChange("address", e.target.value)}
+                />
+                <FormLabel>Clinic Email</FormLabel>
+
+                <Input
+                  size="lg"
+                  placeholder="Enter mail"
+                  value={form.clinicEmail}
+                  onChange={(e) => handleChange("clinicEmail", e.target.value)}
                 />
               </FormControl>
               <FormControl>

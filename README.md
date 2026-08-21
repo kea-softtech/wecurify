@@ -116,3 +116,14 @@ src/lib/prescriptionhelper.ts
 src/lib/razorpay.ts
 => completed billing for pdf generation when doctor downloads.
 src/app/api/prescription/ under this route consist business logic for generate invoices, payment and download for prescription billing. creates helper function and respective UI for this requirement. created cron functionality to generate monthly invoices
+
+21/8/26
+modified: .env
+modified: prisma/schema.prisma
+modified: src/app/api/payment/order/route.ts
+modified: src/component/forms/clinicform.tsx
+modified: src/component/interfaces/wecurify.ts
+modified: src/lib/apirequest.ts
+modified: src/lib/relationTransform.ts
+src/lib/razorpayLinkedAccount.ts
+=> implemented billing for pdf usage . created razorpayLinkedAccount for create virtual razorpay acc.
