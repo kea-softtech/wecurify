@@ -66,7 +66,7 @@ export default function PatientCard({ patient, onBook }: PatientCardProps) {
         </HStack>
 
         <Button colorScheme="blue" size="md" borderRadius="lg" onClick={onBook}>
-          Book Appointment
+          Next
         </Button>
       </Flex>
     </Box>

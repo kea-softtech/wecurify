@@ -97,11 +97,12 @@ export default function ClinicCard({ clinic, onBook }: ClinicCardProps) {
           </HStack>
 
           <Button
-            colorScheme="blue"
+            bgColor="app.primary"
+            color="app.color"
             size="md"
             onClick={() => onBook(clinic.id)}
           >
-            Book Appointment
+            Select Slot
           </Button>
         </HStack>
       </CardBody>

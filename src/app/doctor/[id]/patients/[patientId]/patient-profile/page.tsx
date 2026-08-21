@@ -11,6 +11,7 @@ const PatientProfilePage = () => {
   const docId = params.id as string;
   const [patient, setPatient] = useState<Patient | null>(null);
 
+
   useEffect(() => {
     const fetch = async () => {
       try {

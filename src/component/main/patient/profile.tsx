@@ -4,6 +4,7 @@ import {
   Avatar,
   Badge,
   Box,
+  Button,
   Card,
   CardBody,
   Flex,
@@ -19,8 +20,7 @@ import {
   Tooltip,
   VStack,
 } from "@chakra-ui/react";
-import type { ElementType } from "react";
-import { FaRegCalendarPlus } from "react-icons/fa";
+import { useEffect, type ElementType } from "react";
 
 import {
   FiCalendar,
@@ -32,6 +32,7 @@ import {
   FiUser,
 } from "react-icons/fi";
 import { Patient } from "../../interfaces/wecurify";
+import { useHeader } from "../../ui/headercontext";
 
 interface Props {
   patient: Patient;
@@ -59,9 +60,14 @@ const InfoRow = ({
 );
 
 export default function PatientProfile({ patient, onEdit, onBooking }: Props) {
+  const { setHeader } = useHeader();
+  useEffect(() => {
+    setHeader({
+      title: "Patient Info",
+    });
+  }, []);
   return (
     <Stack spacing={6}>
-      {/* Header Card */}
       <Card shadow="md">
         <CardBody>
           <Flex justify="space-between" align="center" wrap="wrap" gap={6}>
@@ -93,7 +99,8 @@ export default function PatientProfile({ patient, onEdit, onBooking }: Props) {
                 <IconButton
                   aria-label="Edit Profile"
                   icon={<FiEdit />}
-                  colorScheme="blue"
+                  bgColor="app.primary"
+                  color="app.color"
                   onClick={onEdit}
                 />
               </Tooltip>
@@ -104,14 +111,13 @@ export default function PatientProfile({ patient, onEdit, onBooking }: Props) {
               >
                 Book Appointment
               </Button> */}
-              <Tooltip label="Book appointment">
-                <IconButton
-                  aria-label="Book appointment"
-                  icon={<FaRegCalendarPlus />}
-                  colorScheme="blue"
-                  onClick={onBooking}
-                />
-              </Tooltip>
+              <Button
+                bgColor="app.primary"
+                color="app.color"
+                onClick={onBooking}
+              >
+                Select Clinic
+              </Button>
             </HStack>
           </Flex>
         </CardBody>

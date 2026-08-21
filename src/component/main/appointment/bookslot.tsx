@@ -14,7 +14,9 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { createAppointment, getClinicById } from "@/src/app/api/clinicapi";
+import { useRouter } from "next/navigation";
 import { Schedule } from "../../interfaces/wecurify";
+import { useHeader } from "../../ui/headercontext";
 import BookingConfirmationModal from "./bookslotmodal";
 
 interface Props {
@@ -26,10 +28,9 @@ interface Props {
 export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
   const [clinic, setClinic] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-
   const [selectedDay, setSelectedDay] = useState<any>(null);
   const [selectedSlot, setSelectedSlot] = useState<any>(null);
-
+  const router = useRouter();
   const [selectedDate, setSelectedDate] = useState<{
     date: Date;
     schedule: Schedule;
@@ -39,6 +40,13 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
 
   const [bookingLoading, setBookingLoading] = useState(false);
   const [weekOffset, setWeekOffset] = useState(0);
+
+  const { setHeader } = useHeader();
+  useEffect(() => {
+    setHeader({
+      title: "Clinic slots",
+    });
+  }, []);
 
   const fetchClinic = async () => {
     try {
@@ -160,6 +168,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
       setSelectedSlot(null);
 
       fetchClinic();
+      router.push(`/doctor/${doctorId}/appointments`);
     } catch (error) {
       console.error(error);
     } finally {
@@ -242,8 +251,8 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
                   borderRadius="lg"
                   border="1px solid"
                   borderColor={isSelected ? "blue.500" : "gray.200"}
-                  bg={isSelected ? "blue.500" : "white"}
-                  color={isSelected ? "white" : "black"}
+                  bgColor={isSelected ? "app.primary" : "white"}
+                  color={isSelected ? "app.color" : "black"}
                   cursor={item.isAvailable ? "pointer" : "not-allowed"}
                   opacity={item.isAvailable ? 1 : 0.5}
                   onClick={() => {
@@ -289,7 +298,7 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
             <Box
               mt={8}
               p={5}
-              bg="blue.50"
+              bgColor="blue.50"
               borderRadius="xl"
               border="1px solid"
               borderColor="blue.100"
@@ -313,7 +322,13 @@ export default function BookSlotPage({ clinicId, doctorId, patientId }: Props) {
                 {formatTime(selectedSlot.endTime)}
               </Text>
 
-              <Button mt={4} colorScheme="blue" size="lg" onClick={onOpen}>
+              <Button
+                mt={4}
+                bgColor="app.primary"
+                color="app.color"
+                size="lg"
+                onClick={onOpen}
+              >
                 Book Appointment
               </Button>
             </Box>

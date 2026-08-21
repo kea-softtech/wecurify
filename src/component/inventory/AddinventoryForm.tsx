@@ -47,7 +47,6 @@ export default function AddInventoryForm({
   inventory,
   isViewMode,
 }: Props) {
-  console.log("doctorId----------", doctorId);
   const toast = useToast();
 
   const [loading, setLoading] = useState(false);
