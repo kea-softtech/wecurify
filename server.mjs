@@ -43,6 +43,12 @@ nextApp
       swaggerUi.serveFiles(null, swaggerOptions),
       swaggerUi.setup(null, swaggerOptions),
     );
+    server.use((req, _res, next) => {
+      if (req.hostname === "mcp.wecurify.com" && req.path === "/") {
+        req.url = `/mcp${req.url.slice(1)}`;
+      }
+      next();
+    });
     server.use((req, res) => {
       nextHandler(req, res).catch((error) => {
         console.error("Next.js request failed:", error);
@@ -54,7 +60,7 @@ nextApp
     });
 
     server.listen(port, hostname, () => {
-      console.log(`> Server listening at http://${hostname}:${port}`);
+      console.log(`----- Server listening at http://${hostname}:${port}`);
     });
   })
   .catch((error) => {
