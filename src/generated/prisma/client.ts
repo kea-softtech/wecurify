@@ -50,6 +50,11 @@ path.join(process.cwd(), "src/generated/prisma/query_engine-windows.dll.node")
  */
 export type DoctorDegree = Prisma.DoctorDegreeModel
 /**
+ * Model FAQ
+ * 
+ */
+export type FAQ = Prisma.FAQModel
+/**
  * Model LabTest
  * 
  */

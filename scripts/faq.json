@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is WeCurify?",
+    "answer": "WeCurify helps doctors manage their clinic information, appointment schedules, patients, and laboratory work in one place."
+  },
+  {
+    "question": "Who can use WeCurify?",
+    "answer": "WeCurify supports doctors and patients. Doctors can manage practice information, while patients can use the appointment and patient-record workflows available to them."
+  },
+  {
+    "question": "How do I log in?",
+    "answer": "Log in with your registered mobile number and six-digit MPIN. Choose the appropriate doctor or patient login flow."
+  },
+  {
+    "question": "How do I create an account or MPIN?",
+    "answer": "Use the Create Account option on the login screen and follow the prompts to register and set up your MPIN."
+  },
+  {
+    "question": "What should I do if I forget my MPIN?",
+    "answer": "Choose Forgot MPIN on the login screen and follow the instructions to reset it."
+  },
+  {
+    "question": "Where can a doctor see upcoming appointments?",
+    "answer": "The doctor dashboard includes an appointment calendar for viewing scheduled appointments."
+  },
+  {
+    "question": "How can I update my doctor profile?",
+    "answer": "Open the doctor dashboard and select Edit Profile to update the profile information available in your account."
+  },
+  {
+    "question": "How can a doctor add a clinic?",
+    "answer": "Use the clinic section of the doctor workspace to add a clinic and provide its details, such as its name and address."
+  },
+  {
+    "question": "Can I add services offered at my clinic?",
+    "answer": "Yes. Clinic services can be associated with a clinic so patients and staff can see what services it offers."
+  },
+  {
+    "question": "How do I set clinic opening days and hours?",
+    "answer": "Configure a schedule for each clinic day, then add shifts with start and end times and a slot duration."
+  },
+  {
+    "question": "Why are no appointment times available for a date?",
+    "answer": "A date may be unavailable if the clinic has no schedule for that day, or if all displayed appointment slots have already been booked."
+  },
+  {
+    "question": "How can a patient book an appointment?",
+    "answer": "Choose an available clinic date and an open time slot, then confirm the appointment."
+  },
+  {
+    "question": "Can I choose a specific appointment time?",
+    "answer": "Yes. Available times are shown as slots for the clinic's configured shifts. Select an open slot before confirming."
+  },
+  {
+    "question": "Where can a doctor find patient records?",
+    "answer": "Use the Patients section in the doctor workspace to view patient records and open an individual patient profile."
+  },
+  {
+    "question": "What information can be kept in a patient profile?",
+    "answer": "A patient profile can include contact details and information such as date of birth, gender, blood group, address, height, weight, and an emergency contact."
+  },
+  {
+    "question": "Where can I review previous appointments?",
+    "answer": "Open the appointment history section in the doctor workspace to review past appointment records."
+  },
+  {
+    "question": "How can a doctor manage laboratory work?",
+    "answer": "In the Lab Work section, doctors can manage labs and work types and record laboratory work associated with a patient and clinic."
+  },
+  {
+    "question": "What details are recorded for laboratory work?",
+    "answer": "A laboratory work record can include the work, laboratory, patient, clinic, price, contact information, received date, given date, and an optional comment."
+  },
+  {
+    "question": "Can doctors save treatments and medicines?",
+    "answer": "Yes. Doctor records can include treatments with fees and medicines with dosage information."
+  },
+  {
+    "question": "Where can I see subscription options?",
+    "answer": "Available subscription plans are shown on the Subscription Plans page. Plan names, prices, and features depend on the options currently configured for the service."
+  }
+]

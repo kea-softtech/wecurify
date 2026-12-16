@@ -50,6 +50,7 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 export const ModelName = {
   DoctorDegree: 'DoctorDegree',
+  FAQ: 'FAQ',
   LabTest: 'LabTest',
   Allergy: 'Allergy',
   Medicine: 'Medicine',
@@ -97,6 +98,17 @@ export const DoctorDegreeScalarFieldEnum = {
 } as const
 
 export type DoctorDegreeScalarFieldEnum = (typeof DoctorDegreeScalarFieldEnum)[keyof typeof DoctorDegreeScalarFieldEnum]
+
+
+export const FAQScalarFieldEnum = {
+  id: 'id',
+  question: 'question',
+  answer: 'answer',
+  created: 'created',
+  modified: 'modified'
+} as const
+
+export type FAQScalarFieldEnum = (typeof FAQScalarFieldEnum)[keyof typeof FAQScalarFieldEnum]
 
 
 export const LabTestScalarFieldEnum = {
@@ -419,6 +431,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const FAQOrderByRelevanceFieldEnum = {
+  id: 'id',
+  question: 'question',
+  answer: 'answer'
+} as const
+
+export type FAQOrderByRelevanceFieldEnum = (typeof FAQOrderByRelevanceFieldEnum)[keyof typeof FAQOrderByRelevanceFieldEnum]
 
 
 export const LabTestOrderByRelevanceFieldEnum = {

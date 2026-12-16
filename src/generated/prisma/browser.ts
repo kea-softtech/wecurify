@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type DoctorDegree = Prisma.DoctorDegreeModel
 /**
+ * Model FAQ
+ * 
+ */
+export type FAQ = Prisma.FAQModel
+/**
  * Model LabTest
  * 
  */

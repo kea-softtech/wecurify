@@ -38,6 +38,7 @@ const allowedModels = [
   "Treatment",
   "DoctorMedicine",
   "Appointment",
+  "FAQ",
 ];
 
 function validateModel(model: string) {

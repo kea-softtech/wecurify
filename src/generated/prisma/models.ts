@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/DoctorDegree'
+export type * from './models/FAQ'
 export type * from './models/LabTest'
 export type * from './models/Allergy'
 export type * from './models/Medicine'

@@ -1,0 +1,199 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WeCurify Public API",
+    "version": "1.0.0",
+    "description": "Read-only endpoints for public doctor profiles and frequently asked questions. Doctor credentials, contact details, and private address fields are not returned."
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "API base path on the current host"
+    }
+  ],
+  "paths": {
+    "/doctors": {
+      "get": {
+        "operationId": "getDoctors",
+        "summary": "Get all doctors",
+        "description": "Returns public profiles for doctor accounts. Credential and personal contact fields are excluded.",
+        "responses": {
+          "200": {
+            "description": "List of public doctor profiles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PublicDoctor"
+                      }
+                    }
+                  },
+                  "required": ["data"]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/doctors/{id}": {
+      "get": {
+        "operationId": "getDoctorById",
+        "summary": "Get a doctor by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Doctor record ID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public doctor profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PublicDoctor"
+                    }
+                  },
+                  "required": ["data"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No doctor exists with this ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/faq": {
+      "get": {
+        "operationId": "getFaq",
+        "summary": "Get frequently asked questions",
+        "description": "Returns the available FAQ entries, including each question and answer.",
+        "responses": {
+          "200": {
+            "description": "List of FAQ entries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Faq"
+                      }
+                    }
+                  },
+                  "required": ["data"]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PublicDoctor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": ["string", "null"]
+          },
+          "gender": {
+            "type": ["string", "null"]
+          },
+          "role": {
+            "type": "string"
+          },
+          "bio": {
+            "type": ["string", "null"]
+          },
+          "photo": {
+            "type": ["string", "null"],
+            "format": "uri"
+          }
+        },
+        "required": ["id", "name", "gender", "role", "bio", "photo"]
+      },
+      "Faq": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "created": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          },
+          "modified": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          }
+        },
+        "required": ["id", "question", "answer", "created", "modified"]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": ["error"]
+      }
+    },
+    "responses": {
+      "ServerError": {
+        "description": "The request failed because of a server error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

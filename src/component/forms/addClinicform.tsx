@@ -335,7 +335,7 @@ export default function ClinicForm({
         </Box>
 
         {/* SCHEDULES */}
-
+        {/* 
         <Box borderWidth="1px" borderRadius="lg" p={5}>
           <Stack spacing={6}>
             <Heading size="md">Clinic Schedules</Heading>
@@ -443,7 +443,7 @@ export default function ClinicForm({
               </Box>
             ))}
           </Stack>
-        </Box>
+        </Box> */}
 
         <Flex gap={4} mt={6}>
           <Button colorScheme="blue" size="lg" onClick={handleSubmit}>
