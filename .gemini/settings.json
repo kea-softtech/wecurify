@@ -1,0 +1,9 @@
+{
+    "mcpservers":{
+        "wecurify":{
+            "httpUrl":"http://localhost:3000/mcp",
+             "timeout":30000,
+             "trust":false
+        }
+    }
+}
