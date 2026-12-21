@@ -7,7 +7,7 @@
     "build": "npx prisma generate && next build",
     "start": "node server.mjs",
     "lint": "eslint",
-    "seed:all": "npx tsx scripts/faq.ts"
+    "seed:all": "npx tsx scripts/allergies.ts && npx tsx scripts/doctorDegree.ts && npx tsx scripts/labtest.ts && npx tsx scripts/medicines.ts && npx tsx scripts/services.ts && npx tsx scripts/specialization_master.ts && npx tsx scripts/subscriptionPlans.ts && npx tsx scripts/symptoms.ts && npx tsx scripts/faq.ts"
   },
   "dependencies": {
     "@chakra-ui/icons": "^2.2.4",
